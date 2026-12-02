@@ -89,14 +89,29 @@ function renderItem(line: CartLine, slot: Slot, base: string): HTMLElement {
     glyph.textContent = line.item.emoji;
     body.append(glyph);
   }
-  if (line.qty > 1) {
-    const qty = document.createElement('span');
-    qty.className = 'qty';
-    qty.textContent = `×${line.qty}`;
-    body.append(qty);
-  }
   el.append(body);
   return el;
+}
+
+/** Drop timing, shared with the shopping list so each line is written as its item lands. */
+export const DROP_STAGGER = 150;
+export const DROP_DURATION = 720;
+/** Milliseconds from the start of the drop until item i touches down. */
+export const landingDelay = (i: number): number => Math.round(i * DROP_STAGGER + DROP_DURATION * 0.68);
+
+/**
+ * The ×N sticker sits in its own layer above the cart, so the basket rails
+ * never cover it, and is slapped on as its item lands.
+ */
+function renderSticker(line: CartLine, slot: Slot, i: number): HTMLElement {
+  const sticker = document.createElement('span');
+  sticker.className = 'qty';
+  sticker.textContent = `×${line.qty}`;
+  sticker.style.left = `${(slot.x + ITEM_SIZE * 0.42) * 100}%`;
+  sticker.style.top = `${(slot.y + ITEM_SIZE * ASPECT * 0.4) * 100}%`;
+  sticker.style.setProperty('--tilt', `${(slot.rot * 0.25).toFixed(1)}deg`);
+  sticker.style.setProperty('--d', `${landingDelay(i)}ms`);
+  return sticker;
 }
 
 export const reducedMotion = (): boolean =>
@@ -108,6 +123,7 @@ export const reducedMotion = (): boolean =>
  */
 export async function dropItems(
   pile: HTMLElement,
+  stickers: HTMLElement,
   lines: CartLine[],
   rng: Rng,
   base: string,
@@ -116,10 +132,13 @@ export async function dropItems(
   const slots = pileSlots(lines.length, rng);
   const els = lines.map((line, i) => renderItem(line, slots[i], base));
   pile.append(...els);
+  stickers.replaceChildren(
+    ...lines.flatMap((line, i) => (line.qty > 1 ? [renderSticker(line, slots[i], i)] : [])),
+  );
   if (reducedMotion()) return;
 
-  const stagger = 150;
-  const duration = 720;
+  const stagger = DROP_STAGGER;
+  const duration = DROP_DURATION;
   const animations = els.map((el, i) => {
     const body = el.firstElementChild as HTMLElement;
     const rect = el.getBoundingClientRect();

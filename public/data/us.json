@@ -68,7 +68,8 @@
    "price": 2.48,
    "emoji": "🧀",
    "category": "dairy",
-   "maxQty": 1
+   "maxQty": 1,
+   "art": "art/items/cream-cheese.svg"
   },
   {
    "id": "oat-milk",
@@ -77,7 +78,8 @@
    "price": 4.29,
    "emoji": "🥛",
    "category": "dairy",
-   "maxQty": 1
+   "maxQty": 1,
+   "art": "art/items/oat-milk.svg"
   },
   {
    "id": "bread-white",
@@ -348,9 +350,10 @@
    "name": "Deli turkey",
    "unit": "9 oz",
    "price": 4.48,
-   "emoji": "🦃",
+   "emoji": "🥪",
    "category": "meat",
-   "maxQty": 1
+   "maxQty": 1,
+   "art": "art/items/deli-turkey.svg"
   },
   {
    "id": "steak",
@@ -359,7 +362,8 @@
    "price": 15.98,
    "emoji": "🥩",
    "category": "meat",
-   "maxQty": 1
+   "maxQty": 1,
+   "art": "art/items/steak.svg"
   },
   {
    "id": "pasta",
@@ -422,7 +426,8 @@
    "price": 4.98,
    "emoji": "🥣",
    "category": "pantry",
-   "maxQty": 2
+   "maxQty": 2,
+   "art": "art/items/cereal.svg"
   },
   {
    "id": "canned-soup",
@@ -440,7 +445,8 @@
    "price": 0.98,
    "emoji": "🥫",
    "category": "pantry",
-   "maxQty": 4
+   "maxQty": 4,
+   "art": "art/items/canned-beans.svg"
   },
   {
    "id": "olive-oil",
@@ -467,16 +473,18 @@
    "price": 2.98,
    "emoji": "🍅",
    "category": "pantry",
-   "maxQty": 2
+   "maxQty": 2,
+   "art": "art/items/pasta-sauce.svg"
   },
   {
    "id": "maple-syrup",
    "name": "Maple syrup",
    "unit": "12 oz",
    "price": 7.98,
-   "emoji": "🍁",
+   "emoji": "🥞",
    "category": "pantry",
-   "maxQty": 1
+   "maxQty": 1,
+   "art": "art/items/maple-syrup.svg"
   },
   {
    "id": "chips",
@@ -485,7 +493,8 @@
    "price": 4.48,
    "emoji": "🥔",
    "category": "snacks",
-   "maxQty": 2
+   "maxQty": 2,
+   "art": "art/items/chips.svg"
   },
   {
    "id": "popcorn",
@@ -548,7 +557,8 @@
    "price": 3.28,
    "emoji": "🥜",
    "category": "snacks",
-   "maxQty": 1
+   "maxQty": 1,
+   "art": "art/items/granola-bars.svg"
   },
   {
    "id": "orange-juice",
@@ -584,7 +594,8 @@
    "price": 4.98,
    "emoji": "🫧",
    "category": "drinks",
-   "maxQty": 1
+   "maxQty": 1,
+   "art": "art/items/sparkling.svg"
   },
   {
    "id": "tea",
@@ -620,7 +631,8 @@
    "price": 11.98,
    "emoji": "🧻",
    "category": "household",
-   "maxQty": 1
+   "maxQty": 1,
+   "art": "art/items/paper-towels.svg"
   },
   {
    "id": "toilet-paper",
@@ -665,7 +677,8 @@
    "price": 3.98,
    "emoji": "🪥",
    "category": "household",
-   "maxQty": 1
+   "maxQty": 1,
+   "art": "art/items/toothpaste.svg"
   },
   {
    "id": "sponges",

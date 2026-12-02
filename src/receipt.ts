@@ -24,6 +24,12 @@ function el<K extends keyof HTMLElementTagNameMap>(
   return node;
 }
 
+/** One sentence for screen readers once the receipt is graded. */
+export function summary(input: Pick<ReceiptInput, 'cart' | 'guess' | 'result' | 'money' | 'locale'>): string {
+  const { cart, guess, result, money, locale } = input;
+  return `Total ${money.format(cart.total)}. You guessed ${money.format(guess)}. ${result.score} out of 100, ${result.tier}. ${verdict(result, locale)}`;
+}
+
 export function verdict(result: ScoreResult, locale: string): string {
   const off = Math.abs(result.diff);
   if (off < 0.005) return 'Right on the money.';
@@ -44,13 +50,14 @@ export function buildReceipt(input: ReceiptInput): { node: HTMLElement; play: ()
   for (const line of cart.lines) {
     const li = el('li', 'r-line');
     const name = el('span', 'r-name');
-    name.append(el('span', 'r-emoji', line.item.emoji), document.createTextNode(` ${line.item.name}`));
-    const detail = el(
-      'span',
-      'r-detail',
-      line.qty > 1 ? `${line.item.unit}  ${line.qty} @ ${money.format(line.item.price)}` : line.item.unit,
+    name.append(
+      el('span', 'r-emoji', line.item.emoji),
+      document.createTextNode(` ${line.item.name} `),
+      el('span', 'r-unit', line.item.unit),
     );
-    li.append(name, el('span', 'r-price', money.format(line.lineTotal)), detail);
+    li.append(name, el('span', 'r-price', money.format(line.lineTotal)));
+    // Like a real till: the quantity line only prints for multiples.
+    if (line.qty > 1) li.append(el('span', 'r-detail', `${line.qty} @ ${money.format(line.item.price)}`));
     list.append(li);
   }
   paper.append(list);

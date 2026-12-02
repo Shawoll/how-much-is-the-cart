@@ -4,13 +4,17 @@ import { randomSeed, rngFromSeed } from './rng';
 import { generateCart } from './cart';
 import { parseGuess, scoreGuess } from './score';
 import { money as makeMoney, type Money } from './format';
-import { dropItems, reducedMotion } from './drop';
-import { buildReceipt } from './receipt';
+import { dropItems, landingDelay, reducedMotion } from './drop';
+import { buildReceipt, summary } from './receipt';
+import { renderList } from './list';
 
 const BASE = import.meta.env.BASE_URL;
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const pile = $<HTMLDivElement>('pile');
+const stickers = $<HTMLDivElement>('stickers');
+const list = $<HTMLUListElement>('list');
+const announce = $<HTMLParagraphElement>('announce');
 const form = $<HTMLFormElement>('guess-form');
 const input = $<HTMLInputElement>('guess');
 const symbol = $<HTMLSpanElement>('symbol');
@@ -65,6 +69,20 @@ function renderTally() {
       : `Best ${s.best}. Average ${Math.round(s.sum / s.count)} over ${s.count === 1 ? 'one cart' : `${s.count} carts`}.`;
 }
 
+const scrollBehavior = (): ScrollBehavior => (reducedMotion() ? 'auto' : 'smooth');
+
+/** Scroll down just enough that `node` (plus `reserve` px below it) is fully on screen. */
+function bringIntoView(node: HTMLElement, reserve = 0) {
+  const bottom = window.scrollY + node.getBoundingClientRect().bottom + reserve - window.innerHeight;
+  if (bottom > window.scrollY + 1) window.scrollTo({ top: bottom, behavior: scrollBehavior() });
+}
+
+function setError(message: string) {
+  error.textContent = message;
+  if (message) input.setAttribute('aria-invalid', 'true');
+  else input.removeAttribute('aria-invalid');
+}
+
 function seedFromHash(): string | null {
   const m = /seed=([A-Za-z0-9_-]{1,32})/.exec(location.hash);
   return m ? m[1] : null;
@@ -84,15 +102,19 @@ async function startRound(newSeed: string) {
   cart = generateCart(country.items, rngFromSeed(seed));
   phase = 'dropping';
   document.body.dataset.phase = phase;
+  status.textContent = 'Filling the cart…';
+  // Next cart hides itself below; park focus on the status line so it isn't lost.
+  if (document.activeElement === next) status.focus({ preventScroll: true });
   slot.replaceChildren();
   next.hidden = true;
+  announce.textContent = '';
   input.value = '';
   input.disabled = true;
   check.disabled = true;
-  error.textContent = '';
-  status.textContent = 'Filling the cart…';
+  setError('');
+  renderList(list, cart.lines, reducedMotion() ? undefined : landingDelay);
 
-  await dropItems(pile, cart.lines, rngFromSeed(`${seed}:pile`), BASE);
+  await dropItems(pile, stickers, cart.lines, rngFromSeed(`${seed}:pile`), BASE);
   if (thisRound !== round) return;
 
   phase = 'guessing';
@@ -102,6 +124,8 @@ async function startRound(newSeed: string) {
   input.disabled = false;
   check.disabled = false;
   input.focus({ preventScroll: true });
+  // On small screens the list and tag sit below the cart: bring the tag up.
+  bringIntoView(form, 16);
 }
 
 async function reveal(guess: number) {
@@ -121,11 +145,14 @@ async function reveal(guess: number) {
   const thisRound = round;
   const receipt = buildReceipt({ cart, guess, result, money, locale: country.locale, seed });
   slot.replaceChildren(receipt.node);
+  // Keep the total and the grade in view while they play, with room for Next cart below.
+  bringIntoView(receipt.node, next.offsetHeight || 96);
   await receipt.play();
   if (thisRound !== round) return;
+  announce.textContent = summary({ cart, guess, result, money, locale: country.locale });
   next.hidden = false;
   next.focus({ preventScroll: true });
-  next.scrollIntoView({ block: 'nearest', behavior: reducedMotion() ? 'auto' : 'smooth' });
+  bringIntoView(next, 16);
 }
 
 form.addEventListener('submit', (e) => {
@@ -133,19 +160,22 @@ form.addEventListener('submit', (e) => {
   if (phase !== 'guessing') return;
   const guess = parseGuess(input.value, country.locale);
   if (guess === null) {
-    error.textContent = `Type an amount, like ${money.format(42.5)}.`;
+    setError(`Type an amount, like ${money.format(42.5)}.`);
     input.focus();
     return;
   }
-  error.textContent = '';
+  setError('');
   void reveal(guess);
 });
 
 input.addEventListener('input', () => {
-  if (error.textContent) error.textContent = '';
+  if (error.textContent) setError('');
 });
 
-next.addEventListener('click', () => void startRound(randomSeed()));
+next.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: scrollBehavior() });
+  void startRound(randomSeed());
+});
 
 copy.addEventListener('click', async () => {
   try {

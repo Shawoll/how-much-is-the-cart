@@ -2,15 +2,15 @@
   --paper: #f4f5ef;
   --rule: #d4deeb;
   --ink: #26315a;
-  --ink-soft: #5b6487;
+  --ink-soft: #535c7f;
   --tag: #ffd54a;
-  --tag-edge: #e2b62a;
-  --pen: #d93a2f;
+  --pen: #b02a22;
   --thermal: #fffffe;
   --thermal-ink: #4b4757;
 
   --hand: 'Kalam', 'Bradley Hand', 'Segoe Print', cursive;
   --mono: 'Courier Prime', 'Courier New', monospace;
+  --emoji: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
 
   /* Ruled-pad rhythm: everything sits on 2rem lines. */
   --line: 2rem;
@@ -56,6 +56,23 @@ input {
   border-radius: 4px;
 }
 
+::selection {
+  background: var(--tag);
+  color: var(--ink);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* ---------- Masthead: written on the pad ---------- */
 
 .masthead {
@@ -73,6 +90,7 @@ h1 {
   font-size: clamp(2.4rem, 6vw, 3.9rem);
   line-height: calc(var(--line) * 2);
   letter-spacing: -0.01em;
+  text-wrap: balance;
   transform: rotate(-1.2deg);
   transform-origin: left bottom;
 }
@@ -98,15 +116,30 @@ h1 {
 
 /* ---------- Counter: cart + checkout ---------- */
 
+/* Cart, then the list of what's in it, then the tag: read left to right on
+   wide screens; the list tucks under the cart in between; all stacked on phones. */
 .counter {
   display: grid;
   grid-template-columns: minmax(0, 1.5fr) minmax(18rem, 1fr);
-  gap: clamp(1.5rem, 4vw, 4rem);
+  grid-template-areas:
+    'stage checkout'
+    'list checkout';
+  grid-template-rows: auto 1fr;
+  column-gap: clamp(1.5rem, 4vw, 4rem);
   align-items: start;
   padding-block: calc(var(--line) * 1);
 }
 
+@media (min-width: 1100px) {
+  .counter {
+    grid-template-columns: minmax(0, 1.3fr) minmax(11rem, 0.62fr) minmax(19rem, 1fr);
+    grid-template-areas: 'stage list checkout';
+    grid-template-rows: auto;
+  }
+}
+
 .stage {
+  grid-area: stage;
   position: relative;
   width: 100%;
   max-width: 40rem;
@@ -159,29 +192,110 @@ h1 {
 .glyph {
   font-size: 13cqw;
   line-height: 1;
-  font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+  font-family: var(--emoji);
   filter: drop-shadow(0 2px 0 rgb(38 49 90 / 0.18));
+}
+
+/* ×N stickers live above the cart so the basket rails never hide them. */
+.stickers {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
 }
 
 .qty {
   position: absolute;
-  right: -6%;
-  bottom: -4%;
+  translate: -50% -50%;
+  rotate: var(--tilt, 0deg);
   padding: 0 0.35em;
   font-family: var(--hand);
   font-weight: 700;
-  font-size: max(0.8rem, 3.2cqw);
+  font-size: max(0.85rem, 3.2cqw);
   line-height: 1.35;
   color: var(--ink);
   background: var(--tag);
   border: 2px solid var(--ink);
   border-radius: 0.6em 0.4em 0.7em 0.35em;
-  rotate: calc(var(--rot, 0deg) * -1);
+  animation: stick 240ms cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms) both;
+}
+
+@keyframes stick {
+  from {
+    opacity: 0;
+    scale: 1.6;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+/* ---------- The list: what's in the cart, written on the pad ---------- */
+
+.list {
+  grid-area: list;
+  margin-top: var(--line);
+  min-width: 0;
+}
+
+.list-title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: var(--line);
+}
+
+.list-lines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  columns: 2 13rem;
+  column-gap: 2rem;
+  font-size: 1rem;
+  line-height: var(--line);
+}
+
+.list-lines li {
+  break-inside: avoid;
+  padding-left: 1.1em;
+  text-indent: -1.1em;
+  animation: write-in 420ms cubic-bezier(0.25, 0.8, 0.3, 1) var(--d, 0ms) both;
+}
+
+/* A pencil dash, the way lists get written. */
+.list-lines li::before {
+  content: '–';
+  display: inline-block;
+  width: 1.1em;
+  text-indent: 0;
+  color: var(--ink-soft);
+}
+
+.l-amount {
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+@keyframes write-in {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@media (min-width: 1100px) {
+  .list-lines {
+    columns: auto;
+  }
 }
 
 /* ---------- Checkout column ---------- */
 
 .checkout {
+  grid-area: checkout;
   display: grid;
   gap: var(--line);
   align-content: start;
@@ -193,6 +307,10 @@ h1 {
 .status {
   margin: 0;
   color: var(--ink-soft);
+}
+
+.status:focus {
+  outline: none;
 }
 
 .status:empty {
@@ -272,8 +390,11 @@ h1 {
   outline: none;
 }
 
+/* Lighter weight, not lighter ink: the hint still reads at 4.5:1 on the tag. */
 #guess::placeholder {
-  color: rgb(38 49 90 / 0.28);
+  color: rgb(38 49 90 / 0.76);
+  font-weight: 300;
+  opacity: 1;
 }
 
 #guess:disabled {
@@ -286,9 +407,14 @@ h1 {
   outline-offset: 7px;
 }
 
+/* Not your turn yet: the tag hangs crooked and a little washed out. */
 [data-phase='dropping'] .tag {
   rotate: -3deg;
-  opacity: 0.6;
+  filter: saturate(0.45);
+}
+
+[data-phase='revealed'] #check {
+  display: none;
 }
 
 button[type='submit'],
@@ -332,6 +458,7 @@ button[type='submit']:disabled {
 
 .next {
   justify-self: start;
+  scroll-margin-bottom: 1rem;
   background: transparent;
   color: var(--ink);
   font-size: 1.4rem;
@@ -415,12 +542,21 @@ button[type='submit']:disabled {
   padding: 0.15rem 0;
 }
 
+/* Wrapped pack sizes hang under the name, in line with the "2 @" detail. */
 .r-name {
   overflow-wrap: anywhere;
+  padding-left: 1.6em;
+  text-indent: -1.6em;
 }
 
 .r-emoji {
-  font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+  font-family: var(--emoji);
+}
+
+.r-unit {
+  font-size: 0.85rem;
+  opacity: 0.8;
+  white-space: nowrap;
 }
 
 .r-price {
@@ -432,8 +568,7 @@ button[type='submit']:disabled {
   grid-column: 1 / -1;
   padding-left: 1.6em;
   font-size: 0.85rem;
-  opacity: 0.75;
-  white-space: pre;
+  opacity: 0.8;
 }
 
 .r-totals {
@@ -568,6 +703,16 @@ button[type='submit']:disabled {
   cursor: pointer;
 }
 
+.link:hover {
+  color: var(--ink);
+}
+
+@media (pointer: coarse) {
+  .link {
+    padding-block: 0.6rem;
+  }
+}
+
 /* ---------- Small screens ---------- */
 
 @media (max-width: 760px) {
@@ -597,11 +742,25 @@ button[type='submit']:disabled {
 
   .counter {
     grid-template-columns: 1fr;
+    grid-template-areas:
+      'stage'
+      'list'
+      'checkout';
+    grid-template-rows: auto;
     gap: var(--line);
   }
 
   .stage {
     margin-top: 0;
+  }
+
+  .list {
+    margin-top: 0;
+  }
+
+  .list-lines {
+    columns: 2 12rem;
+    column-gap: 1.5rem;
   }
 
   #guess {
