@@ -1,0 +1,268 @@
+---
+name: How much is the cart?
+description: Guess in pencil on a ruled pad; the till prints the truth; red pen grades it.
+colors:
+  paper: "#f4f5ef"
+  rule: "#d4deeb"
+  ink: "#26315a"
+  ink-soft: "#5b6487"
+  tag: "#ffd54a"
+  pen: "#d93a2f"
+  thermal: "#fffffe"
+  thermal-ink: "#4b4757"
+typography:
+  display:
+    fontFamily: "Kalam, Bradley Hand, Segoe Print, cursive"
+    fontSize: "clamp(2.4rem, 6vw, 3.9rem)"
+    fontWeight: 700
+    lineHeight: "4rem"
+    letterSpacing: "-0.01em"
+  headline:
+    fontFamily: "Kalam, Bradley Hand, Segoe Print, cursive"
+    fontSize: "3.2rem"
+    fontWeight: 700
+    lineHeight: 1.3
+    letterSpacing: "0.01em"
+  title:
+    fontFamily: "Kalam, Bradley Hand, Segoe Print, cursive"
+    fontSize: "1.6rem"
+    fontWeight: 700
+    lineHeight: 1.2
+  body:
+    fontFamily: "Kalam, Bradley Hand, Segoe Print, cursive"
+    fontSize: "1.125rem"
+    fontWeight: 400
+    lineHeight: "2rem"
+  body-light:
+    fontFamily: "Kalam, Bradley Hand, Segoe Print, cursive"
+    fontSize: "1.125rem"
+    fontWeight: 300
+    lineHeight: "2rem"
+  label:
+    fontFamily: "Kalam, Bradley Hand, Segoe Print, cursive"
+    fontSize: "1rem"
+    fontWeight: 400
+    lineHeight: "1.5rem"
+  receipt:
+    fontFamily: "Courier Prime, Courier New, monospace"
+    fontSize: "0.95rem"
+    fontWeight: 400
+    lineHeight: 1.35
+    fontFeature: "\"tnum\""
+  receipt-total:
+    fontFamily: "Courier Prime, Courier New, monospace"
+    fontSize: "1.35rem"
+    fontWeight: 700
+    lineHeight: 1.6
+  receipt-store:
+    fontFamily: "Courier Prime, Courier New, monospace"
+    fontSize: "1.1rem"
+    fontWeight: 700
+    letterSpacing: "0.08em"
+rounded:
+  none: "0"
+  focus: "4px"
+  button: "0.5rem 0.7rem 0.45rem 0.65rem"
+  tag: "0.9rem 0.5rem 0.8rem 0.6rem / 0.6rem 0.9rem 0.5rem 0.8rem"
+  sticker: "0.6em 0.4em 0.7em 0.35em"
+spacing:
+  line: "2rem"
+  half-line: "1rem"
+  gutter-inline: "clamp(1rem, 4vw, 3rem)"
+  gutter-margin: "clamp(3.5rem, 6vw, 5rem)"
+  column-gap: "clamp(1.5rem, 4vw, 4rem)"
+components:
+  button-primary:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.paper}"
+    typography: "{typography.body}"
+    rounded: "{rounded.button}"
+    padding: "0.25rem 1.1rem"
+  button-primary-disabled:
+    backgroundColor: "transparent"
+    textColor: "{colors.ink-soft}"
+    rounded: "{rounded.button}"
+    padding: "0.25rem 1.1rem"
+  button-next:
+    backgroundColor: "transparent"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.button}"
+    padding: "0.25rem 1.4rem"
+  button-next-hover:
+    backgroundColor: "{colors.tag}"
+    textColor: "{colors.ink}"
+  shelf-tag:
+    backgroundColor: "{colors.tag}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.tag}"
+    padding: "1.1rem 1.25rem 0.9rem 2.6rem"
+  guess-input:
+    backgroundColor: "transparent"
+    textColor: "{colors.ink}"
+    typography: "{typography.headline}"
+    rounded: "{rounded.none}"
+  qty-sticker:
+    backgroundColor: "{colors.tag}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.sticker}"
+    padding: "0 0.35em"
+  receipt:
+    backgroundColor: "{colors.thermal}"
+    textColor: "{colors.thermal-ink}"
+    typography: "{typography.receipt}"
+    rounded: "{rounded.none}"
+    padding: "1.25rem"
+  link-button:
+    backgroundColor: "transparent"
+    textColor: "{colors.ink-soft}"
+    typography: "{typography.label}"
+---
+
+# Design System: How much is the cart?
+
+## Overview
+
+**Creative North Star: "Pencil vs. the Till"**
+
+The page is a two-way contest. The player's side is handwritten: Kalam in ballpoint navy on a ruled notepad with a red margin line, a yellow shelf tag to write the guess on, and a cart drawn in the same wobbly ink. The truth comes from a machine: a Courier thermal receipt that slides out of a slot, counts the total up, and tears off with a jagged edge. A red pen settles it, circling the score and writing the tier by hand. Every new surface should know which side it is on. What the player knows, guesses or does is written by hand. What the shop says is printed.
+
+The mood is warm, scrappy and honest. Things are a little crooked on purpose: the title tilts −1.2°, the tag −1.5°, items land at random angles, and corners differ on every side. The numbers, though, are never sloppy. Prices sit in tabular figures, totals add up to the cent, and the receipt's columns are aligned. The playfulness lives in the hand and the props, never in the arithmetic.
+
+It should feel like objects on a table, not an app. A few loud things (the tag, the receipt, the red grade) sit on a quiet ruled page. Density is low and everything lands on the 2rem ruled line.
+
+**Key Characteristics:**
+- Two voices: handwriting (Kalam) for the player and the page, machine type (Courier Prime) for the receipt and the cart id.
+- A single ink colour (ballpoint navy) for text, outlines, art strokes and hard shadows.
+- A 2rem ruled-pad rhythm drawn into the background and followed by the layout.
+- Hand-cut, chunky shapes: thick ink outlines, uneven radii, hard offset shadows.
+- Deliberate small tilts; numbers stay straight and tabular.
+- Red pen is reserved for judging: the score, the tier, the verdict and errors.
+
+## Colors
+
+A cool, near-monochrome notebook (off-white paper, pale-blue rules, navy ink) with one warm yellow prop and one red pen.
+
+### Primary
+- **Ballpoint Navy** (`ink`): the only ink. Every heading, the body text, input text, tag and button outlines, the 5px offset shadows, and the stroke colour of every SVG in `public/art/`. It is also the solid fill of the primary Check button.
+
+### Secondary
+- **Shelf-Tag Yellow** (`tag`): the shelf tag that holds the guess, the ×N quantity stickers on items in the cart, and the hover fill of "Next cart". It means "a price lives here". The bananas illustration reuses the same yellow.
+
+### Tertiary
+- **Grading Red** (`pen`): the teacher's pen. Used for the score, the hand-drawn circle around it, the tier, the verdict and the inline error message. The notebook's margin line uses it at 28% opacity.
+
+### Neutral
+- **Pad Paper** (`paper`): the page background, warm off-white. It is also the fill behind the cart's wheels and inside the tag's punch hole, so the paper shows through.
+- **Ruled Blue** (`rule`): the 1px horizontal ruling every 2rem across the page.
+- **Faded Ink** (`ink-soft`): secondary text such as the lede, tally, status line, footer and disabled button.
+- **Thermal White** (`thermal`): the receipt paper, a touch brighter than the pad so it reads as a separate sheet.
+- **Thermal Grey** (`thermal-ink`): receipt print, a faded violet-grey like real thermal ink, never full navy.
+
+### Named Rules
+**The One Ink Rule.** Everything drawn or written on the pad is Ballpoint Navy: text, outlines, shadows and illustration strokes. A second stroke colour means the element doesn't belong.
+
+**The Red Pen Rule.** Grading Red is only for judgment (score, tier, verdict, error) plus the faint margin line. It never decorates, and it is never a button or brand colour.
+
+**The Two Papers Rule.** The pad is `paper` and the receipt is `thermal`. They are different stocks. Don't print receipt content on the pad, and don't write by hand on the receipt (the grade block below the dashed rule is the pen writing *on* the receipt).
+
+## Typography
+
+**Display Font:** Kalam (with Bradley Hand, Segoe Print, cursive)
+**Body Font:** Kalam
+**Label/Mono Font:** Courier Prime (with Courier New, monospace)
+
+**Character:** Kalam is a confident felt-tip hand that stays legible at body size. Courier Prime is a typewriter face with real weight, standing in for a till printer. Together they are the North Star's two sides.
+
+### Hierarchy
+- **Display** (700, clamp(2.4rem, 6vw, 3.9rem), two ruled lines tall): the masthead title only, tilted −1.2° from its bottom-left corner. On mobile it's 2.5rem on 1.5 lines.
+- **Headline** (700, 3.2rem, 1.3): the guess as you type it on the tag, with the currency symbol at 2.6rem beside it. On mobile, 2.6rem and 2.2rem.
+- **Title** (700, 1.6rem, 1.2): the tier written in red pen ("Bullseye"). The score itself is 3rem/700, tilted −4°.
+- **Body** (400, 1.125rem, 2rem line): status, tally and general copy. The lede uses the 300 weight in Faded Ink.
+- **Label** (400, 1rem, 1.5rem): the tag's label, the error and the footer.
+- **Receipt** (Courier Prime 400, 0.95rem, 1.35; tabular figures): line items. Per-unit detail is 0.85rem at 75% opacity with preserved whitespace. The total is 700/1.35rem. The store name is 700/1.1rem with 0.08em tracking.
+
+### Named Rules
+**The Who's Talking Rule.** Choose the face by who is speaking. The player or the page: Kalam. The shop, till or system record (receipt lines, cart id): Courier Prime. Never mix them in one line.
+
+**The Straight Numbers Rule.** Prices in columns use tabular figures and are right-aligned. Handwriting may tilt; a price column never does.
+
+## Layout
+
+The page is a sheet of ruled notepad. The body draws the ruling itself (a repeating 1px line every `line`, 2rem) plus a red margin line 2.75rem from the left edge (1.75rem on mobile). The left padding (`gutter-margin`) keeps content to the right of that margin. Vertical spacing is in whole or half lines (`line`, `half-line`) so text sits on the rules. Prefer multiples of `line` to arbitrary rem values.
+
+The structure is a three-row grid: masthead, counter, colophon. The masthead puts the title and lede on the left and the tally on the right, aligned to the bottom. The counter is two columns, `minmax(0, 1.5fr)` for the cart stage and `minmax(18rem, 1fr)` for checkout, separated by `column-gap`. The stage is a 4:3 container (max 40rem, matching `cart.svg`'s 400×300 viewBox) using container-query units, so items scale with the cart. The checkout column tops out at 26rem.
+
+At 760px and below, everything stacks into one column: the title shrinks, the tally moves under the lede and is left-aligned, and the stage loses its top offset.
+
+## Elevation & Depth
+
+Depth here is hard and graphic, not ambient. Interactive props (the tag, the Next button) cast a solid offset shadow in Ballpoint Navy, with no blur, like a cut-out lifted off the page. Illustrations get a 2px ink drop at 18% opacity. The receipt is the one exception: it's a real loose sheet, so it gets a soft, low shadow. Nothing else floats.
+
+### Shadow Vocabulary
+- **Cut-out lift** (`box-shadow: 5px 6px 0 var(--ink)`): the shelf tag.
+- **Button lift** (`box-shadow: 4px 4px 0 var(--ink)`): the Next cart button.
+- **Ink drop** (`filter: drop-shadow(0 2px 0 rgb(38 49 90 / 0.18))`): every item in the cart, art or emoji.
+- **Loose sheet** (`box-shadow: 0 1px 0 rgb(38 49 90 / 0.08), 0 10px 18px -12px rgb(38 49 90 / 0.45)`): the receipt only.
+
+### Named Rules
+**The No-Blur Rule.** Props cast hard, unblurred ink shadows. Soft blur is reserved for the receipt, which is the only loose sheet of paper on the page.
+
+## Shapes
+
+The shapes look hand-cut. Corners are deliberately unequal: each corner of a button or tag gets its own radius (for example `rounded.tag` uses elliptical, asymmetric values) so nothing looks machine-perfect. Outlines are thick ink: 2.5px on the tag and buttons, a 3px underline on the input, and 5–6px strokes in the cart art, roughened by an SVG turbulence filter. The shelf tag has a punched hook hole filled with the paper colour. The receipt is the opposite: square corners and a mask-cut torn zigzag along the bottom (`--tooth: 0.7rem`), because it came out of a machine.
+
+### Named Rules
+**The Hand-Cut Rule.** Anything the player touches gets uneven radii, a thick ink outline and a hard shadow. Uniform radii (`8px` all round) and hairline borders read as a different, generic app.
+
+## Components
+
+The feel is hand-cut and chunky, like thick ink outlines on cardboard.
+
+### Buttons
+- **Shape:** uneven, hand-cut corners (`rounded.button`) with a 2.5px ink border.
+- **Primary ("Check"):** solid Ballpoint Navy with Pad Paper text, Kalam 700 at 1.25rem, sitting inline on the tag beside the input.
+- **Hover / Focus:** lifts 2px (`translate: 0 -2px`, 120ms ease). Focus is the global 3px ink outline offset 3px.
+- **Disabled:** transparent with a Faded Ink border and text. No greyed-out fill.
+- **Secondary ("Next cart"):** transparent with ink text and a `4px 4px 0` ink shadow, 1.4rem. Hover fills it Shelf-Tag Yellow and lifts it.
+- **Link button ("Copy link to this cart"):** bare text, underlined with a 3px offset. Changes its own label to "Link copied" on success.
+
+### Shelf Tag (signature component)
+The guess form is a yellow shelf price tag: Shelf-Tag Yellow fill, 2.5px ink border, uneven corners, a punch hole on the left, a `5px 6px 0` ink shadow, rotated −1.5°. While the cart fills it tilts to −3° at 60% opacity, then swings to −1.5° when it's your turn (300ms). It's the one loud thing in the checkout column.
+
+### Inputs / Fields
+- **Style:** no box. A transparent field over a 3px ink underline, like writing on a dotted line. The guess is Headline type, and the currency symbol sits before it (or after, for locales that write it after the amount).
+- **Focus:** the whole tag gets a 2px dashed ink outline, offset 7px; the input itself has no outline.
+- **Placeholder:** "0.00" in ink at 28% opacity.
+- **Error:** Grading Red, Kalam 700 1rem, directly under the tag; it clears on the next keystroke.
+- **Disabled:** text stays full ink (it shows the locked-in guess after the reveal).
+
+### Cart Stage & Items
+Items are hand-drawn SVGs (same ink, turbulence-roughened strokes, flat fills) or emoji as a fallback, sized at 16cqw. They are dropped into the basket with a stagger (150ms apart, 720ms each, a fall with a small bounce at the end) and come to rest at random tilts up to ±17°. Quantity >1 shows a ×N **qty sticker**: a yellow, ink-bordered, uneven blob counter-rotated to stay level.
+
+**Product photos (planned):** photos join the cart as cut-out stickers: background removed, a thin paper-white edge around the silhouette, and the same ink drop shadow as the art, so they read as clippings stuck into a drawn cart.
+
+### Receipt (signature component)
+Thermal White paper, Thermal Grey Courier Prime, 1.25rem padding, a torn zigzag bottom edge and the soft "loose sheet" shadow. It's laid out as a centred store header ("The Cart Market", cart id), a dashed rule, line items (emoji, name, right-aligned price, then indented unit and qty × price detail), a dashed rule, then count, **Total** and your guess.
+
+The reveal: the receipt prints down out of its slot in 18 steps over 1400ms, then the total counts up from zero over 900ms (ease-out cubic). Below a final dashed rule, the red-pen grade fades in: the score tilted −4°, a hand-drawn circle stroked around it over 600ms, then the tier and the "You were X% under/over" verdict.
+
+### Navigation
+There is none: one page, one loop. The footer colophon holds the price source and the cart's share link in Faded Ink. The cart id is set in Courier Prime.
+
+## Do's and Don'ts
+
+### Do:
+- **Do** draw new illustrations in the house style: Ballpoint Navy strokes (3.5px on 100×100 items, 5–6px on large art), round caps and joins, flat fills, and the shared `feTurbulence` + `feDisplacementMap` (scale 3) roughening filter.
+- **Do** keep vertical spacing on the 2rem ruled line, in multiples of `line` or `half-line`.
+- **Do** give anything clickable a thick ink outline, uneven corners and a hard, unblurred ink shadow or lift.
+- **Do** set every price, total and column of figures with tabular numerals, right-aligned.
+- **Do** keep tilts small and purposeful: between −4° and 2° for type and props. Random tilts are only for items landing in the pile.
+- **Do** treat product photos as cut-out stickers: background removed, a thin paper-white edge, and the 2px ink drop shadow.
+- **Do** keep each animation a physical metaphor (drop, print, count, circle) and honour `prefers-reduced-motion` by skipping straight to the end state.
+
+### Don't:
+- **Don't** drift into cartoon mobile-game styling: no bubbly 3D icons, glossy gradients, coins, stars, power-ups or bouncy reward bursts.
+- **Don't** use Grading Red for anything but judgment and the margin line.
+- **Don't** introduce a second ink colour, soft blurred card shadows, or uniform rounded rectangles.
+- **Don't** set receipt content in Kalam, or the player's own words in Courier Prime.
+- **Don't** tilt numbers inside the receipt or any price column.
