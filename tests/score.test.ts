@@ -1,0 +1,62 @@
+import { describe, expect, it } from 'vitest';
+import { parseGuess, scoreGuess, tierFor } from '../src/score';
+
+describe('parseGuess', () => {
+  it.each([
+    ['42', 42],
+    ['42.5', 42.5],
+    ['$42.50', 42.5],
+    ['1,042.50', 1042.5],
+    ['$1,042.50', 1042.5],
+    ['  87 ', 87],
+    ['.99', 0.99],
+    ['0', 0],
+  ])('parses %s', (input, expected) => {
+    expect(parseGuess(input)).toBe(expected);
+  });
+
+  it.each(['', 'abc', '$', '.', '1.2.3', '-5'])('rejects %s', (input) => {
+    expect(parseGuess(input)).toBeNull();
+  });
+
+  it('respects other locales', () => {
+    expect(parseGuess('1.042,50 €', 'de-DE')).toBe(1042.5);
+  });
+});
+
+describe('scoreGuess', () => {
+  it('gives 100 for an exact guess', () => {
+    expect(scoreGuess(50, 50)).toEqual({ score: 100, diff: 0, tier: 'Bullseye' });
+  });
+
+  it('gives 0 at 50% off either way', () => {
+    expect(scoreGuess(25, 50).score).toBe(0);
+    expect(scoreGuess(75, 50).score).toBe(0);
+  });
+
+  it('is linear in between', () => {
+    expect(scoreGuess(45, 50).score).toBe(80); // 10% under
+    expect(scoreGuess(55, 50).score).toBe(80); // 10% over
+  });
+
+  it('signs the diff', () => {
+    expect(scoreGuess(45, 50).diff).toBeCloseTo(-0.1);
+    expect(scoreGuess(60, 50).diff).toBeCloseTo(0.2);
+  });
+
+  it('floors at 0 for a guess of 0 and for huge guesses', () => {
+    expect(scoreGuess(0, 50).score).toBe(0);
+    expect(scoreGuess(1e9, 50).score).toBe(0);
+  });
+
+  it('maps scores to tiers', () => {
+    expect(tierFor(100)).toBe('Bullseye');
+    expect(tierFor(95)).toBe('Bullseye');
+    expect(tierFor(94)).toBe('Close');
+    expect(tierFor(80)).toBe('Close');
+    expect(tierFor(79)).toBe('Ballpark');
+    expect(tierFor(50)).toBe('Ballpark');
+    expect(tierFor(49)).toBe('Way off');
+    expect(tierFor(0)).toBe('Way off');
+  });
+});

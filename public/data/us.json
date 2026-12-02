@@ -1,0 +1,689 @@
+{
+ "country": "us",
+ "currency": "USD",
+ "locale": "en-US",
+ "asOf": "2026-11",
+ "source": "BLS Average Price Data (Oct 2026) for eggs, milk, bread and ground beef; typical US big-box shelf prices for the rest",
+ "items": [
+  {
+   "id": "milk-gal",
+   "name": "Whole milk",
+   "unit": "1 gal",
+   "price": 4.1,
+   "emoji": "🥛",
+   "category": "dairy",
+   "maxQty": 2,
+   "art": "art/items/milk.svg"
+  },
+  {
+   "id": "eggs-dozen",
+   "name": "Large eggs, Grade A",
+   "unit": "1 dozen",
+   "price": 2.32,
+   "emoji": "🥚",
+   "category": "dairy",
+   "maxQty": 2,
+   "art": "art/items/eggs.svg"
+  },
+  {
+   "id": "butter",
+   "name": "Salted butter",
+   "unit": "1 lb",
+   "price": 4.79,
+   "emoji": "🧈",
+   "category": "dairy",
+   "maxQty": 2
+  },
+  {
+   "id": "cheddar",
+   "name": "Sharp cheddar",
+   "unit": "8 oz block",
+   "price": 2.98,
+   "emoji": "🧀",
+   "category": "dairy",
+   "maxQty": 2
+  },
+  {
+   "id": "yogurt",
+   "name": "Greek yogurt",
+   "unit": "32 oz tub",
+   "price": 5.48,
+   "emoji": "🥣",
+   "category": "dairy",
+   "maxQty": 2
+  },
+  {
+   "id": "ice-cream",
+   "name": "Vanilla ice cream",
+   "unit": "48 oz",
+   "price": 4.98,
+   "emoji": "🍨",
+   "category": "dairy",
+   "maxQty": 1
+  },
+  {
+   "id": "cream-cheese",
+   "name": "Cream cheese",
+   "unit": "8 oz",
+   "price": 2.48,
+   "emoji": "🧀",
+   "category": "dairy",
+   "maxQty": 1
+  },
+  {
+   "id": "oat-milk",
+   "name": "Oat milk",
+   "unit": "64 oz",
+   "price": 4.29,
+   "emoji": "🥛",
+   "category": "dairy",
+   "maxQty": 1
+  },
+  {
+   "id": "bread-white",
+   "name": "White bread",
+   "unit": "1 lb loaf",
+   "price": 1.83,
+   "emoji": "🍞",
+   "category": "bakery",
+   "maxQty": 2,
+   "art": "art/items/bread.svg"
+  },
+  {
+   "id": "bagels",
+   "name": "Plain bagels",
+   "unit": "6 ct",
+   "price": 3.48,
+   "emoji": "🥯",
+   "category": "bakery",
+   "maxQty": 1
+  },
+  {
+   "id": "croissants",
+   "name": "Butter croissants",
+   "unit": "4 ct",
+   "price": 4.98,
+   "emoji": "🥐",
+   "category": "bakery",
+   "maxQty": 1
+  },
+  {
+   "id": "tortillas",
+   "name": "Flour tortillas",
+   "unit": "10 ct",
+   "price": 2.78,
+   "emoji": "🫓",
+   "category": "bakery",
+   "maxQty": 1
+  },
+  {
+   "id": "baguette",
+   "name": "French baguette",
+   "unit": "each",
+   "price": 2.49,
+   "emoji": "🥖",
+   "category": "bakery",
+   "maxQty": 2
+  },
+  {
+   "id": "muffins",
+   "name": "Blueberry muffins",
+   "unit": "4 ct",
+   "price": 4.48,
+   "emoji": "🧁",
+   "category": "bakery",
+   "maxQty": 1
+  },
+  {
+   "id": "pie",
+   "name": "Apple pie",
+   "unit": "8 in",
+   "price": 7.98,
+   "emoji": "🥧",
+   "category": "bakery",
+   "maxQty": 1
+  },
+  {
+   "id": "bananas",
+   "name": "Bananas",
+   "unit": "per lb",
+   "price": 0.67,
+   "emoji": "🍌",
+   "category": "produce",
+   "maxQty": 3,
+   "art": "art/items/bananas.svg"
+  },
+  {
+   "id": "apples",
+   "name": "Gala apples",
+   "unit": "3 lb bag",
+   "price": 4.47,
+   "emoji": "🍎",
+   "category": "produce",
+   "maxQty": 1,
+   "art": "art/items/apple.svg"
+  },
+  {
+   "id": "oranges",
+   "name": "Navel oranges",
+   "unit": "4 lb bag",
+   "price": 5.98,
+   "emoji": "🍊",
+   "category": "produce",
+   "maxQty": 1
+  },
+  {
+   "id": "avocado",
+   "name": "Hass avocado",
+   "unit": "each",
+   "price": 1.18,
+   "emoji": "🥑",
+   "category": "produce",
+   "maxQty": 4
+  },
+  {
+   "id": "strawberries",
+   "name": "Strawberries",
+   "unit": "1 lb",
+   "price": 3.48,
+   "emoji": "🍓",
+   "category": "produce",
+   "maxQty": 2
+  },
+  {
+   "id": "grapes",
+   "name": "Red grapes",
+   "unit": "2 lb",
+   "price": 5.18,
+   "emoji": "🍇",
+   "category": "produce",
+   "maxQty": 1
+  },
+  {
+   "id": "lemons",
+   "name": "Lemons",
+   "unit": "each",
+   "price": 0.68,
+   "emoji": "🍋",
+   "category": "produce",
+   "maxQty": 4
+  },
+  {
+   "id": "tomatoes",
+   "name": "Roma tomatoes",
+   "unit": "per lb",
+   "price": 1.48,
+   "emoji": "🍅",
+   "category": "produce",
+   "maxQty": 2
+  },
+  {
+   "id": "potatoes",
+   "name": "Russet potatoes",
+   "unit": "5 lb bag",
+   "price": 4.27,
+   "emoji": "🥔",
+   "category": "produce",
+   "maxQty": 1
+  },
+  {
+   "id": "onions",
+   "name": "Yellow onions",
+   "unit": "3 lb bag",
+   "price": 3.48,
+   "emoji": "🧅",
+   "category": "produce",
+   "maxQty": 1
+  },
+  {
+   "id": "carrots",
+   "name": "Carrots",
+   "unit": "2 lb bag",
+   "price": 1.98,
+   "emoji": "🥕",
+   "category": "produce",
+   "maxQty": 1
+  },
+  {
+   "id": "broccoli",
+   "name": "Broccoli crowns",
+   "unit": "per lb",
+   "price": 2.28,
+   "emoji": "🥦",
+   "category": "produce",
+   "maxQty": 2
+  },
+  {
+   "id": "lettuce",
+   "name": "Romaine hearts",
+   "unit": "3 ct",
+   "price": 3.97,
+   "emoji": "🥬",
+   "category": "produce",
+   "maxQty": 1
+  },
+  {
+   "id": "bell-pepper",
+   "name": "Red bell pepper",
+   "unit": "each",
+   "price": 1.48,
+   "emoji": "🫑",
+   "category": "produce",
+   "maxQty": 3
+  },
+  {
+   "id": "watermelon",
+   "name": "Seedless watermelon",
+   "unit": "each",
+   "price": 5.98,
+   "emoji": "🍉",
+   "category": "produce",
+   "maxQty": 1
+  },
+  {
+   "id": "garlic",
+   "name": "Garlic",
+   "unit": "3 ct",
+   "price": 1.48,
+   "emoji": "🧄",
+   "category": "produce",
+   "maxQty": 1
+  },
+  {
+   "id": "ground-beef",
+   "name": "Ground beef",
+   "unit": "per lb",
+   "price": 6.76,
+   "emoji": "🥩",
+   "category": "meat",
+   "maxQty": 2
+  },
+  {
+   "id": "chicken-breast",
+   "name": "Chicken breast, boneless",
+   "unit": "per lb",
+   "price": 4.18,
+   "emoji": "🍗",
+   "category": "meat",
+   "maxQty": 3
+  },
+  {
+   "id": "bacon",
+   "name": "Sliced bacon",
+   "unit": "1 lb",
+   "price": 7.28,
+   "emoji": "🥓",
+   "category": "meat",
+   "maxQty": 1
+  },
+  {
+   "id": "salmon",
+   "name": "Atlantic salmon fillet",
+   "unit": "per lb",
+   "price": 10.98,
+   "emoji": "🐟",
+   "category": "meat",
+   "maxQty": 1
+  },
+  {
+   "id": "shrimp",
+   "name": "Frozen shrimp",
+   "unit": "2 lb bag",
+   "price": 12.97,
+   "emoji": "🍤",
+   "category": "meat",
+   "maxQty": 1
+  },
+  {
+   "id": "hot-dogs",
+   "name": "Beef hot dogs",
+   "unit": "8 ct",
+   "price": 4.98,
+   "emoji": "🌭",
+   "category": "meat",
+   "maxQty": 1
+  },
+  {
+   "id": "deli-turkey",
+   "name": "Deli turkey",
+   "unit": "9 oz",
+   "price": 4.48,
+   "emoji": "🦃",
+   "category": "meat",
+   "maxQty": 1
+  },
+  {
+   "id": "steak",
+   "name": "Ribeye steak",
+   "unit": "per lb",
+   "price": 15.98,
+   "emoji": "🥩",
+   "category": "meat",
+   "maxQty": 1
+  },
+  {
+   "id": "pasta",
+   "name": "Spaghetti",
+   "unit": "1 lb",
+   "price": 1.38,
+   "emoji": "🍝",
+   "category": "pantry",
+   "maxQty": 3
+  },
+  {
+   "id": "rice",
+   "name": "Long grain white rice",
+   "unit": "2 lb",
+   "price": 2.12,
+   "emoji": "🍚",
+   "category": "pantry",
+   "maxQty": 1
+  },
+  {
+   "id": "flour",
+   "name": "All-purpose flour",
+   "unit": "5 lb",
+   "price": 3.12,
+   "emoji": "🌾",
+   "category": "pantry",
+   "maxQty": 1
+  },
+  {
+   "id": "sugar",
+   "name": "Granulated sugar",
+   "unit": "4 lb",
+   "price": 3.78,
+   "emoji": "🧂",
+   "category": "pantry",
+   "maxQty": 1
+  },
+  {
+   "id": "peanut-butter",
+   "name": "Peanut butter",
+   "unit": "16 oz",
+   "price": 2.68,
+   "emoji": "🥜",
+   "category": "pantry",
+   "maxQty": 1
+  },
+  {
+   "id": "honey",
+   "name": "Clover honey",
+   "unit": "12 oz bear",
+   "price": 4.48,
+   "emoji": "🍯",
+   "category": "pantry",
+   "maxQty": 1
+  },
+  {
+   "id": "cereal",
+   "name": "Honey nut cereal",
+   "unit": "18 oz box",
+   "price": 4.98,
+   "emoji": "🥣",
+   "category": "pantry",
+   "maxQty": 2
+  },
+  {
+   "id": "canned-soup",
+   "name": "Tomato soup",
+   "unit": "10.75 oz can",
+   "price": 1.28,
+   "emoji": "🥫",
+   "category": "pantry",
+   "maxQty": 4
+  },
+  {
+   "id": "canned-beans",
+   "name": "Black beans",
+   "unit": "15 oz can",
+   "price": 0.98,
+   "emoji": "🥫",
+   "category": "pantry",
+   "maxQty": 4
+  },
+  {
+   "id": "olive-oil",
+   "name": "Extra virgin olive oil",
+   "unit": "500 ml",
+   "price": 8.98,
+   "emoji": "🫒",
+   "category": "pantry",
+   "maxQty": 1
+  },
+  {
+   "id": "coffee",
+   "name": "Ground coffee",
+   "unit": "12 oz bag",
+   "price": 9.48,
+   "emoji": "☕",
+   "category": "pantry",
+   "maxQty": 1
+  },
+  {
+   "id": "pasta-sauce",
+   "name": "Marinara sauce",
+   "unit": "24 oz jar",
+   "price": 2.98,
+   "emoji": "🍅",
+   "category": "pantry",
+   "maxQty": 2
+  },
+  {
+   "id": "maple-syrup",
+   "name": "Maple syrup",
+   "unit": "12 oz",
+   "price": 7.98,
+   "emoji": "🍁",
+   "category": "pantry",
+   "maxQty": 1
+  },
+  {
+   "id": "chips",
+   "name": "Potato chips",
+   "unit": "8 oz bag",
+   "price": 4.48,
+   "emoji": "🥔",
+   "category": "snacks",
+   "maxQty": 2
+  },
+  {
+   "id": "popcorn",
+   "name": "Microwave popcorn",
+   "unit": "3 ct",
+   "price": 3.68,
+   "emoji": "🍿",
+   "category": "snacks",
+   "maxQty": 1
+  },
+  {
+   "id": "cookies",
+   "name": "Chocolate chip cookies",
+   "unit": "13 oz",
+   "price": 4.28,
+   "emoji": "🍪",
+   "category": "snacks",
+   "maxQty": 2
+  },
+  {
+   "id": "chocolate",
+   "name": "Milk chocolate bar",
+   "unit": "1.55 oz",
+   "price": 1.68,
+   "emoji": "🍫",
+   "category": "snacks",
+   "maxQty": 4
+  },
+  {
+   "id": "pretzels",
+   "name": "Pretzel twists",
+   "unit": "16 oz",
+   "price": 3.98,
+   "emoji": "🥨",
+   "category": "snacks",
+   "maxQty": 1
+  },
+  {
+   "id": "candy",
+   "name": "Gummy bears",
+   "unit": "5 oz bag",
+   "price": 1.98,
+   "emoji": "🍬",
+   "category": "snacks",
+   "maxQty": 2
+  },
+  {
+   "id": "frozen-pizza",
+   "name": "Frozen pepperoni pizza",
+   "unit": "each",
+   "price": 5.98,
+   "emoji": "🍕",
+   "category": "snacks",
+   "maxQty": 2
+  },
+  {
+   "id": "granola-bars",
+   "name": "Granola bars",
+   "unit": "8 ct",
+   "price": 3.28,
+   "emoji": "🥜",
+   "category": "snacks",
+   "maxQty": 1
+  },
+  {
+   "id": "orange-juice",
+   "name": "Orange juice",
+   "unit": "52 oz",
+   "price": 4.48,
+   "emoji": "🧃",
+   "category": "drinks",
+   "maxQty": 1
+  },
+  {
+   "id": "soda",
+   "name": "Cola",
+   "unit": "12 pk cans",
+   "price": 8.48,
+   "emoji": "🥤",
+   "category": "drinks",
+   "maxQty": 1
+  },
+  {
+   "id": "water",
+   "name": "Bottled water",
+   "unit": "24 pk",
+   "price": 4.98,
+   "emoji": "💧",
+   "category": "drinks",
+   "maxQty": 1
+  },
+  {
+   "id": "sparkling",
+   "name": "Sparkling water",
+   "unit": "8 pk cans",
+   "price": 4.98,
+   "emoji": "🫧",
+   "category": "drinks",
+   "maxQty": 1
+  },
+  {
+   "id": "tea",
+   "name": "Black tea bags",
+   "unit": "100 ct",
+   "price": 4.48,
+   "emoji": "🍵",
+   "category": "drinks",
+   "maxQty": 1
+  },
+  {
+   "id": "beer",
+   "name": "Lager beer",
+   "unit": "6 pk bottles",
+   "price": 9.98,
+   "emoji": "🍺",
+   "category": "drinks",
+   "maxQty": 1
+  },
+  {
+   "id": "wine",
+   "name": "Red wine",
+   "unit": "750 ml",
+   "price": 11.98,
+   "emoji": "🍷",
+   "category": "drinks",
+   "maxQty": 1
+  },
+  {
+   "id": "paper-towels",
+   "name": "Paper towels",
+   "unit": "6 rolls",
+   "price": 11.98,
+   "emoji": "🧻",
+   "category": "household",
+   "maxQty": 1
+  },
+  {
+   "id": "toilet-paper",
+   "name": "Toilet paper",
+   "unit": "12 rolls",
+   "price": 13.98,
+   "emoji": "🧻",
+   "category": "household",
+   "maxQty": 1
+  },
+  {
+   "id": "dish-soap",
+   "name": "Dish soap",
+   "unit": "19 oz",
+   "price": 3.48,
+   "emoji": "🧴",
+   "category": "household",
+   "maxQty": 1
+  },
+  {
+   "id": "laundry",
+   "name": "Laundry detergent",
+   "unit": "92 oz",
+   "price": 12.97,
+   "emoji": "🧺",
+   "category": "household",
+   "maxQty": 1
+  },
+  {
+   "id": "trash-bags",
+   "name": "Kitchen trash bags",
+   "unit": "40 ct",
+   "price": 9.48,
+   "emoji": "🗑️",
+   "category": "household",
+   "maxQty": 1
+  },
+  {
+   "id": "toothpaste",
+   "name": "Toothpaste",
+   "unit": "4.8 oz",
+   "price": 3.98,
+   "emoji": "🪥",
+   "category": "household",
+   "maxQty": 1
+  },
+  {
+   "id": "sponges",
+   "name": "Kitchen sponges",
+   "unit": "3 ct",
+   "price": 3.28,
+   "emoji": "🧽",
+   "category": "household",
+   "maxQty": 1
+  },
+  {
+   "id": "batteries",
+   "name": "AA batteries",
+   "unit": "8 pk",
+   "price": 8.97,
+   "emoji": "🔋",
+   "category": "household",
+   "maxQty": 1
+  }
+ ]
+}

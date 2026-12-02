@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>How Much Is the Cart?</title>
+    <meta name="description" content="Watch a shopping cart fill up, then guess the total at the register." />
+    <link rel="icon" href="/art/cart.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Kalam:wght@300;400;700&display=swap"
+    />
+  </head>
+  <body data-phase="dropping">
+    <header class="masthead">
+      <h1>How much is the cart?</h1>
+      <p class="lede">Watch what lands in the cart, then guess the total.</p>
+      <p class="tally" id="tally" aria-live="polite"></p>
+    </header>
+
+    <main class="counter">
+      <div class="stage" id="stage">
+        <div class="pile" id="pile"></div>
+        <img class="cart" src="/art/cart.svg" alt="" draggable="false" />
+      </div>
+
+      <div class="checkout">
+        <p class="status" id="status" aria-live="polite"></p>
+        <form class="tag" id="guess-form" novalidate>
+          <label for="guess">Your guess for the whole cart</label>
+          <div class="tag-row">
+            <span class="field">
+              <span class="symbol" id="symbol" aria-hidden="true">$</span>
+              <input id="guess" name="guess" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="0.00" disabled />
+            </span>
+            <button type="submit" id="check" disabled>Check</button>
+          </div>
+          <p class="error" id="error" role="alert"></p>
+        </form>
+        <div class="receipt-slot" id="receipt-slot" aria-live="polite"></div>
+        <button type="button" class="next" id="next" hidden>Next cart</button>
+      </div>
+    </main>
+
+    <footer class="colophon">
+      <p class="source" id="source"></p>
+      <p class="share">Cart <span id="cart-id"></span>. <button type="button" class="link" id="copy-link">Copy link to this cart</button></p>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
