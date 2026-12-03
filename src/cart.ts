@@ -61,3 +61,31 @@ export function generateCart(items: Item[], rng: Rng): Cart {
   const total = roundCents(lines.reduce((s, l) => s + l.lineTotal, 0));
   return { lines, total };
 }
+
+/**
+ * The cheapest and dearest any cart of `count` units could be, from the price
+ * list alone: every unit costs at least the cheapest item and at most the
+ * dearest. It says nothing about this cart's real total, so it can sanity-check
+ * a guess without giving the answer away.
+ */
+export function possibleRange(items: Item[], count: number): { min: number; max: number; cheapest: number; dearest: number } {
+  const prices = items.map((i) => i.price);
+  const cheapest = Math.min(...prices);
+  const dearest = Math.max(...prices);
+  return { min: roundCents(cheapest * count), max: roundCents(dearest * count), cheapest, dearest };
+}
+
+/** Units bought: pounds for "per lb" items, pieces or packs otherwise. This is what prices multiply by. */
+export function unitCount(lines: CartLine[]): number {
+  return lines.reduce((n, l) => n + l.qty, 0);
+}
+
+/** Things in the cart as a shopper counts them: 3 lb of bananas is one item, four lemons are four. */
+export function itemCount(lines: CartLine[]): number {
+  return lines.reduce((n, l) => n + (/^per\s/.test(l.item.unit) ? 1 : l.qty), 0);
+}
+
+/** The line that cost the most: where the money went. First one wins a tie. */
+export function biggestLine(lines: CartLine[]): CartLine | undefined {
+  return lines.reduce<CartLine | undefined>((top, l) => (!top || l.lineTotal > top.lineTotal ? l : top), undefined);
+}

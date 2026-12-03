@@ -1,12 +1,13 @@
 import './style.css';
 import type { Cart, CountryData, CountryEntry } from './types';
 import { randomSeed, rngFromSeed } from './rng';
-import { generateCart } from './cart';
+import { generateCart, itemCount, possibleRange, unitCount } from './cart';
 import { parseGuess, scoreGuess } from './score';
 import { money as makeMoney, type Money } from './format';
 import { dropItems, landingDelay, reducedMotion } from './drop';
 import { buildReceipt, summary } from './receipt';
 import { renderList } from './list';
+import { outcomeLine, type Stats } from './stats';
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -26,13 +27,10 @@ const next = $<HTMLButtonElement>('next');
 const tally = $<HTMLParagraphElement>('tally');
 const cartLabel = $<HTMLSpanElement>('cart-id');
 const copy = $<HTMLButtonElement>('copy-link');
+const skip = $<HTMLButtonElement>('skip');
+const outcome = $<HTMLParagraphElement>('outcome');
+const currencyName = $<HTMLSpanElement>('currency-name');
 const source = $<HTMLParagraphElement>('source');
-
-interface Stats {
-  best: number;
-  sum: number;
-  count: number;
-}
 
 let country: CountryData;
 let money: Money;
@@ -40,17 +38,44 @@ let seed = '';
 let cart: Cart | null = null;
 let phase: 'dropping' | 'guessing' | 'revealed' = 'dropping';
 let round = 0;
+/** The out-of-range guess the player was warned about; checking it again keeps it. */
+let warnedFor = '';
 
 const statsKey = () => `how-much-is-the-cart:stats:${country.country}`;
+const playedKey = () => `how-much-is-the-cart:played:${country.country}`;
+/** How many played carts to remember. Older ones may count again, which is harmless. */
+const PLAYED_LIMIT = 500;
 
 function loadStats(): Stats {
   try {
-    const raw = localStorage.getItem(statsKey());
-    if (raw) return JSON.parse(raw) as Stats;
+    const s = JSON.parse(localStorage.getItem(statsKey()) ?? 'null') as Partial<Stats> | null;
+    const ok = (n: unknown): n is number => typeof n === 'number' && Number.isFinite(n) && n >= 0;
+    if (s && ok(s.best) && ok(s.sum) && ok(s.count)) return { best: s.best, sum: s.sum, count: s.count };
   } catch {
     /* storage blocked or corrupt: start fresh */
   }
   return { best: 0, sum: 0, count: 0 };
+}
+
+function loadPlayed(): string[] {
+  try {
+    const list: unknown = JSON.parse(localStorage.getItem(playedKey()) ?? '[]');
+    return Array.isArray(list) ? list.filter((x): x is string => typeof x === 'string') : [];
+  } catch {
+    return [];
+  }
+}
+
+/** Record this cart as played; true if it was played before (a replay, which doesn't count). */
+function markPlayed(cartSeed: string): boolean {
+  const played = loadPlayed();
+  if (played.includes(cartSeed)) return true;
+  try {
+    localStorage.setItem(playedKey(), JSON.stringify([...played, cartSeed].slice(-PLAYED_LIMIT)));
+  } catch {
+    /* storage blocked: every cart counts */
+  }
+  return false;
 }
 
 function saveStats(s: Stats) {
@@ -71,9 +96,13 @@ function renderTally() {
 
 const scrollBehavior = (): ScrollBehavior => (reducedMotion() ? 'auto' : 'smooth');
 
-/** Scroll down just enough that `node` (plus `reserve` px below it) is fully on screen. */
+/**
+ * Scroll down just enough that `node` (plus `reserve` px below it) is fully on
+ * screen. Measures the visual viewport, so an open phone keyboard counts.
+ */
 function bringIntoView(node: HTMLElement, reserve = 0) {
-  const bottom = window.scrollY + node.getBoundingClientRect().bottom + reserve - window.innerHeight;
+  const visible = window.visualViewport?.height ?? window.innerHeight;
+  const bottom = window.scrollY + node.getBoundingClientRect().bottom + reserve - visible;
   if (bottom > window.scrollY + 1) window.scrollTo({ top: bottom, behavior: scrollBehavior() });
 }
 
@@ -92,10 +121,14 @@ function shareUrl(): string {
   return `${location.origin}${location.pathname}#seed=${seed}`;
 }
 
-async function startRound(newSeed: string) {
+/**
+ * Start a cart. `push` adds it to the history so Back returns to the cart
+ * before; the first cart of a visit replaces the entry instead.
+ */
+async function startRound(newSeed: string, push = false) {
   const thisRound = ++round;
   seed = newSeed;
-  if (seedFromHash() !== seed) history.replaceState(null, '', `#seed=${seed}`);
+  if (seedFromHash() !== seed) history[push ? 'pushState' : 'replaceState'](null, '', `#seed=${seed}`);
   cartLabel.textContent = seed;
   copy.textContent = 'Copy link to this cart';
 
@@ -103,9 +136,10 @@ async function startRound(newSeed: string) {
   phase = 'dropping';
   document.body.dataset.phase = phase;
   status.textContent = 'Filling the cart…';
-  // Next cart hides itself below; park focus on the status line so it isn't lost.
-  if (document.activeElement === next) status.focus({ preventScroll: true });
+  // Next cart and Skip hide themselves; park focus on the status line so it isn't lost.
+  if (document.activeElement === next || document.activeElement === skip) status.focus({ preventScroll: true });
   slot.replaceChildren();
+  outcome.textContent = '';
   next.hidden = true;
   announce.textContent = '';
   input.value = '';
@@ -119,8 +153,8 @@ async function startRound(newSeed: string) {
 
   phase = 'guessing';
   document.body.dataset.phase = phase;
-  const count = cart.lines.reduce((s, l) => s + l.qty, 0);
-  status.textContent = `${count} items in the cart. What's the total?`;
+  const count = itemCount(cart.lines);
+  status.textContent = `${count} ${count === 1 ? 'item' : 'items'} in the cart. What's the total?`;
   input.disabled = false;
   check.disabled = false;
   input.focus({ preventScroll: true });
@@ -138,18 +172,25 @@ async function reveal(guess: number) {
   status.textContent = '';
 
   const result = scoreGuess(guess, cart.total);
-  const s = loadStats();
-  saveStats({ best: Math.max(s.best, result.score), sum: s.sum + result.score, count: s.count + 1 });
-  renderTally();
+  // Only the first guess at a cart counts: replaying a link you've seen is a free 100.
+  const replay = markPlayed(seed);
+  const before = loadStats();
+  let after: Stats | null = null;
+  if (!replay) {
+    after = { best: Math.max(before.best, result.score), sum: before.sum + result.score, count: before.count + 1 };
+    saveStats(after);
+    renderTally();
+  }
 
   const thisRound = round;
-  const receipt = buildReceipt({ cart, guess, result, money, locale: country.locale, seed });
+  const receipt = buildReceipt({ cart, guess, result, money, locale: country.locale, seed, replay });
   slot.replaceChildren(receipt.node);
   // Keep the total and the grade in view while they play, with room for Next cart below.
   bringIntoView(receipt.node, next.offsetHeight || 96);
   await receipt.play();
   if (thisRound !== round) return;
-  announce.textContent = summary({ cart, guess, result, money, locale: country.locale });
+  outcome.textContent = outcomeLine(before, after, result.score);
+  announce.textContent = `${summary({ cart, guess, result, money, locale: country.locale })} ${outcome.textContent}`;
   next.hidden = false;
   next.focus({ preventScroll: true });
   bringIntoView(next, 16);
@@ -162,6 +203,24 @@ form.addEventListener('submit', (e) => {
   if (guess === null) {
     setError(`Type an amount, like ${money.format(42.5)}.`);
     input.focus();
+    bringIntoView(error, 16);
+    return;
+  }
+  // A typo like an extra zero would sink the average for good, so question any
+  // guess no cart this size could cost. Checking the same amount again keeps it.
+  const lines = cart?.lines ?? [];
+  const range = possibleRange(country.items, unitCount(lines));
+  const count = itemCount(lines);
+  const outside = guess > range.max || guess < range.min;
+  if (outside && warnedFor !== input.value) {
+    warnedFor = input.value;
+    const limit =
+      guess > range.max ? `over ${money.format(range.dearest)}` : `under ${money.format(range.cheapest)}`;
+    setError(
+      `${money.format(guess)} for ${count} ${count === 1 ? 'item' : 'items'}? Nothing here is ${limit}. Check again to keep it.`,
+    );
+    input.focus();
+    bringIntoView(error, 16);
     return;
   }
   setError('');
@@ -169,18 +228,29 @@ form.addEventListener('submit', (e) => {
 });
 
 input.addEventListener('input', () => {
+  warnedFor = '';
   if (error.textContent) setError('');
 });
 
 next.addEventListener('click', () => {
   window.scrollTo({ top: 0, behavior: scrollBehavior() });
-  void startRound(randomSeed());
+  void startRound(randomSeed(), true);
+});
+
+// A cart you'd rather not guess: nothing is recorded, since only a reveal counts.
+skip.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: scrollBehavior() });
+  void startRound(randomSeed(), true);
 });
 
 copy.addEventListener('click', async () => {
   try {
     await navigator.clipboard.writeText(shareUrl());
     copy.textContent = 'Link copied';
+    const copiedFor = seed;
+    setTimeout(() => {
+      if (seed === copiedFor) copy.textContent = 'Copy link to this cart';
+    }, 2500);
   } catch {
     copy.textContent = shareUrl();
   }
@@ -202,6 +272,11 @@ async function boot() {
   }
   money = makeMoney(country.locale, country.currency);
   symbol.textContent = money.symbol;
+  // The symbol is drawn, not read: tell screen readers the currency in words.
+  const name = new Intl.NumberFormat(country.locale, { style: 'currency', currency: country.currency, currencyDisplay: 'name' })
+    .formatToParts(2)
+    .find((p) => p.type === 'currency')?.value;
+  currencyName.textContent = name ? `, in ${name}` : '';
   document.body.classList.toggle('symbol-after', !money.symbolFirst);
   const asOf = new Date(`${country.asOf}-01T00:00:00`).toLocaleDateString(country.locale, {
     month: 'long',

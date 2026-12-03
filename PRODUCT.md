@@ -24,11 +24,12 @@ A small browser game. A shopping cart fills up with 6–14 everyday groceries. T
 
 ## Operating Context
 
-- One round: items drop into the cart → the player types a guess in the local currency → a receipt prints with the total count-up, score out of 100, a tier (Bullseye / Close / Ballpark / Way off) and "You were X% under/over" → Next cart.
-- Score is 100 for an exact guess, falling linearly to 0 at 50% off.
-- Best and average scores are kept per country in this browser only (localStorage).
+- One round: items drop into the cart (a handwritten list names them) → the player types a guess in the local currency → a receipt prints with the total count-up, a score out of 100, a tier (Bullseye / Close / Ballpark / Way off), the gap in money and percent ("$5.59 under, 12% off."), and a note on where the money went (the dearest line, underlined) → a pencil line says what the round did to the stats → Next cart. "Skip this cart" is available until the reveal and records nothing. Next and Skip add a history entry, so Back returns to the previous cart.
+- Score is 100 for an exact guess, falling linearly to 0 at 50% off. The receipt's fine print says so.
+- Best and average scores are kept per country in this browser only (localStorage). Only the first guess at a cart counts: a replayed seed is graded but marked "Reprint" and not counted.
 - "Copy link to this cart" shares the seeded URL.
-- Played on desktop and mobile browsers. Guess input accepts locale-aware formats ("42", "$42.50", "1,042.50"; later "1.042,50").
+- Played on desktop and mobile browsers. The guess input accepts "42", "$42.50", "1,042.50", "42,50", "1.042,50" and "1 042,50"; only a lone separator before exactly three digits ("1,042") is settled by the locale. Exponents, negatives and malformed groups are rejected.
+- A guess no cart of that size could cost (above every unit at the dearest price, or below every unit at the cheapest) gets a warning first; checking the same amount again keeps it. The bound comes from the price list alone, so it never hints at the real total.
 
 ## Capabilities and Constraints
 
@@ -51,7 +52,7 @@ A small browser game. A shopping cart fills up with 6–14 everyday groceries. T
 ## Evidence on Hand
 
 - `public/data/us.json`: about 75 US items. Eggs, milk, white bread and ground beef come from BLS Average Price Data (October 2026). The rest are typical US big-box shelf prices, as of 2026-11.
-- Hand-drawn SVG art: `public/art/cart.svg`, plus `public/art/items/` (apple, bananas, bread, eggs, milk). All other items fall back to emoji.
+- Hand-drawn SVG art: `public/art/cart.svg`, plus 31 items in `public/art/items/`: apple, bananas, beer, bread, canned beans, cereal, chips, coffee, cream cheese, deli turkey, eggs, flour, granola bars, ground beef, laundry detergent, maple syrup, milk, oat milk, olive oil, orange juice, paper towels, pasta sauce, salmon, soda, sparkling water, steak, sugar, tea, toothpaste, trash bags, water. The other 44 items fall back to emoji, which the receipt prints in thermal grey. Drawn first: items whose emoji showed the wrong product or pack.
 - There are no product photos, player counts, testimonials or press yet. Do not fabricate any, and do not invent prices or sources.
 
 ## Product Principles
@@ -64,4 +65,11 @@ A small browser game. A shopping cart fills up with 6–14 everyday groceries. T
 
 ## Accessibility & Inclusion
 
-No standard was set beyond what the shipped code already does, which future work should keep: reduced-motion support (the drop and receipt animations are skipped), `aria-live` status, tally and receipt, a labelled guess input with an inline error, and visible keyboard focus.
+No formal standard was set. The shipped baseline, which future work should keep:
+
+- Text contrast of at least 4.5:1, including placeholder, faded ink and the red pen on the yellow tag.
+- Reduced-motion support: the drop, list write-in and receipt animations are skipped; only the grade fades in (opacity).
+- The cart picture is hidden from assistive tech; the "In the cart" list carries the contents.
+- A polite live status line, and one summary sentence announced once the receipt is graded (not the receipt itself or its count-up).
+- A labelled guess input (its label names the currency in words, since the symbol is visual), linked to its inline error and marked invalid when there is one. Errors are scrolled into view, allowing for an open phone keyboard.
+- Managed focus: status line while the cart fills, then the guess input, then Next cart after the reveal. Visible keyboard focus throughout.

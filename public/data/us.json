@@ -298,7 +298,8 @@
    "price": 6.76,
    "emoji": "🥩",
    "category": "meat",
-   "maxQty": 2
+   "maxQty": 2,
+   "art": "art/items/ground-beef.svg"
   },
   {
    "id": "chicken-breast",
@@ -325,7 +326,8 @@
    "price": 10.98,
    "emoji": "🐟",
    "category": "meat",
-   "maxQty": 1
+   "maxQty": 1,
+   "art": "art/items/salmon.svg"
   },
   {
    "id": "shrimp",
@@ -390,7 +392,8 @@
    "price": 3.12,
    "emoji": "🌾",
    "category": "pantry",
-   "maxQty": 1
+   "maxQty": 1,
+   "art": "art/items/flour.svg"
   },
   {
    "id": "sugar",
@@ -399,7 +402,8 @@
    "price": 3.78,
    "emoji": "🧂",
    "category": "pantry",
-   "maxQty": 1
+   "maxQty": 1,
+   "art": "art/items/sugar.svg"
   },
   {
    "id": "peanut-butter",
@@ -455,7 +459,8 @@
    "price": 8.98,
    "emoji": "🫒",
    "category": "pantry",
-   "maxQty": 1
+   "maxQty": 1,
+   "art": "art/items/olive-oil.svg"
   },
   {
    "id": "coffee",
@@ -464,7 +469,8 @@
    "price": 9.48,
    "emoji": "☕",
    "category": "pantry",
-   "maxQty": 1
+   "maxQty": 1,
+   "art": "art/items/coffee.svg"
   },
   {
    "id": "pasta-sauce",
@@ -567,7 +573,8 @@
    "price": 4.48,
    "emoji": "🧃",
    "category": "drinks",
-   "maxQty": 1
+   "maxQty": 1,
+   "art": "art/items/orange-juice.svg"
   },
   {
    "id": "soda",
@@ -576,7 +583,8 @@
    "price": 8.48,
    "emoji": "🥤",
    "category": "drinks",
-   "maxQty": 1
+   "maxQty": 1,
+   "art": "art/items/soda.svg"
   },
   {
    "id": "water",
@@ -585,7 +593,8 @@
    "price": 4.98,
    "emoji": "💧",
    "category": "drinks",
-   "maxQty": 1
+   "maxQty": 1,
+   "art": "art/items/water.svg"
   },
   {
    "id": "sparkling",
@@ -604,7 +613,8 @@
    "price": 4.48,
    "emoji": "🍵",
    "category": "drinks",
-   "maxQty": 1
+   "maxQty": 1,
+   "art": "art/items/tea.svg"
   },
   {
    "id": "beer",
@@ -613,7 +623,8 @@
    "price": 9.98,
    "emoji": "🍺",
    "category": "drinks",
-   "maxQty": 1
+   "maxQty": 1,
+   "art": "art/items/beer.svg"
   },
   {
    "id": "wine",
@@ -659,7 +670,8 @@
    "price": 12.97,
    "emoji": "🧺",
    "category": "household",
-   "maxQty": 1
+   "maxQty": 1,
+   "art": "art/items/laundry.svg"
   },
   {
    "id": "trash-bags",
@@ -668,7 +680,8 @@
    "price": 9.48,
    "emoji": "🗑️",
    "category": "household",
-   "maxQty": 1
+   "maxQty": 1,
+   "art": "art/items/trash-bags.svg"
   },
   {
    "id": "toothpaste",

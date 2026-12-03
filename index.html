@@ -35,17 +35,19 @@
       <div class="checkout">
         <p class="status" id="status" aria-live="polite" tabindex="-1"></p>
         <form class="tag" id="guess-form" novalidate>
-          <label for="guess">Your guess for the whole cart</label>
+          <label for="guess">Your guess for the whole cart<span class="visually-hidden" id="currency-name"></span></label>
           <div class="tag-row">
             <span class="field">
               <span class="symbol" id="symbol" aria-hidden="true">$</span>
-              <input id="guess" name="guess" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="0.00" aria-describedby="error" disabled />
+              <input id="guess" name="guess" inputmode="decimal" enterkeyhint="go" autocomplete="off" spellcheck="false" placeholder="0.00" aria-describedby="error" disabled />
             </span>
             <button type="submit" id="check" disabled>Check</button>
           </div>
           <p class="error" id="error" role="alert"></p>
         </form>
+        <button type="button" class="link skip" id="skip">Skip this cart</button>
         <div class="receipt-slot" id="receipt-slot"></div>
+        <p class="outcome" id="outcome"></p>
         <button type="button" class="next" id="next" hidden>Next cart</button>
         <p class="visually-hidden" id="announce" aria-live="polite"></p>
       </div>

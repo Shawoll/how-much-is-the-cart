@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { generateCart, MAX_ITEMS, MIN_ITEMS, roundCents } from '../src/cart';
+import { biggestLine, generateCart, itemCount, MAX_ITEMS, MIN_ITEMS, possibleRange, roundCents, unitCount } from '../src/cart';
 import { rngFromSeed } from '../src/rng';
 import type { Category, Item } from '../src/types';
 import us from '../public/data/us.json';
@@ -70,5 +70,31 @@ describe('us catalog', () => {
       expect(i.maxQty).toBeGreaterThanOrEqual(1);
       expect(i.emoji.length).toBeGreaterThan(0);
     }
+  });
+});
+
+describe('possibleRange', () => {
+  it('always contains the real total', () => {
+    for (let s = 0; s < 500; s++) {
+      const cart = generateCart(catalog, rngFromSeed(`range-${s}`));
+      const count = cart.lines.reduce((n, l) => n + l.qty, 0);
+      const { min, max } = possibleRange(catalog, count);
+      expect(cart.total).toBeGreaterThanOrEqual(min);
+      expect(cart.total).toBeLessThanOrEqual(max);
+    }
+  });
+
+  it('spans the cheapest to the dearest unit', () => {
+    expect(possibleRange(fakeItems(3), 4)).toEqual({ min: 3.96, max: 11.96, cheapest: 0.99, dearest: 2.99 });
+  });
+});
+
+describe('counting', () => {
+  const l = (unit: string, qty: number, lineTotal: number) => ({ item: { ...fakeItems(1)[0], unit }, qty, lineTotal });
+  it('counts a weighed item once and packs by quantity', () => {
+    const lines = [l('per lb', 3, 2), l('each', 4, 3), l('1 lb', 2, 5)];
+    expect(itemCount(lines)).toBe(7);
+    expect(unitCount(lines)).toBe(9);
+    expect(biggestLine(lines)).toBe(lines[2]);
   });
 });

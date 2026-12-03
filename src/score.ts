@@ -1,23 +1,49 @@
 /**
- * Parse a typed guess. Accepts "42", "42.5", "$42.50", "1,042.50", " 42 ".
- * The locale's group and decimal separators are respected, so de-DE "1.042,50"
- * also works once other countries arrive. Returns null if it isn't a number.
+ * Parse a typed guess. Accepts "42", "42.5", "$42.50", "1,042.50", " 42 ", and
+ * the other half of the world's habits too: "42,50", "1.042,50 €", "1 042,50",
+ * "1'042.50". Returns null if it isn't a plain, non-negative amount ("1e5",
+ * "-5", "1.2.3", "12,345,67", "1,0000").
+ *
+ * Separators are read from the number itself where they can be: with both "."
+ * and "," present the last one is the decimal point; one separator followed by
+ * one or two digits is a decimal point. Only "1,042" / "1.042" (exactly three
+ * digits after a lone separator) is ambiguous, and there the locale decides.
  */
 export function parseGuess(input: string, locale = 'en-US'): number | null {
-  const parts = new Intl.NumberFormat(locale).formatToParts(1234.5);
-  const group = parts.find((p) => p.type === 'group')?.value ?? ',';
-  const decimal = parts.find((p) => p.type === 'decimal')?.value ?? '.';
+  const group = new Intl.NumberFormat(locale).formatToParts(1234.5).find((p) => p.type === 'group')?.value ?? ',';
 
-  let s = input.trim().replace(/[\s  ]/g, '');
-  // Strip currency symbols and letters (e.g. "$", "US$", "€", "kr").
-  s = s.replace(/[^\d.,\-]/g, '');
-  if (!s) return null;
+  // Spaces and apostrophes only ever group digits ("1 042", "1'042").
+  const s = input.trim().replace(/[\s'’]/g, '');
+  // A currency sign or code may sit before or after the number ("$42", "US$42",
+  // "42€", "42kr"), never inside it: that's how "1e5" is turned away.
+  const m = /^([^\d.,]*)([\d.,]*)([^\d.,]*)$/.exec(s);
+  if (!m) return null;
+  const [, before, body, after] = m;
+  if (/[-−]/.test(before + after) || !/\d/.test(body)) return null;
 
-  s = s.split(group).join('');
-  if (decimal !== '.') s = s.split(decimal).join('.');
-  if (!/^\d*\.?\d*$/.test(s) || s === '.') return null;
+  const seps = body.match(/[.,]/g) ?? [];
+  const last = Math.max(body.lastIndexOf('.'), body.lastIndexOf(','));
+  let decimalAt = -1;
+  if (seps.length > 0) {
+    const lastSep = body[last];
+    const both = new Set(seps).size === 2;
+    const digitsAfter = body.length - last - 1;
+    if (both) decimalAt = last;
+    else if (seps.length === 1 && !(digitsAfter === 3 && lastSep === group)) decimalAt = last;
+  }
 
-  const n = Number(s);
+  const whole = decimalAt < 0 ? body : body.slice(0, decimalAt);
+  const cents = decimalAt < 0 ? '' : body.slice(decimalAt + 1);
+  // "1,0000" is neither cents nor a thousands group: most likely a slip.
+  if (cents.length > 3) return null;
+  // Whatever is left in the whole part must be proper thousands groups.
+  const groups = whole.split(/[.,]/);
+  if (groups.length > 1) {
+    if (new Set(whole.match(/[.,]/g)).size > 1) return null;
+    if (groups[0] === '' || groups[0].length > 3 || groups.slice(1).some((g) => g.length !== 3)) return null;
+  }
+
+  const n = Number(`${groups.join('') || '0'}.${cents || '0'}`);
   return Number.isFinite(n) ? n : null;
 }
 

@@ -11,12 +11,38 @@ describe('parseGuess', () => {
     ['  87 ', 87],
     ['.99', 0.99],
     ['0', 0],
+    ['4,250', 4250],
+    ['1,234,567', 1234567],
+    ['42 dollars', 42],
+    ['US$42', 42],
   ])('parses %s', (input, expected) => {
     expect(parseGuess(input)).toBe(expected);
   });
 
-  it.each(['', 'abc', '$', '.', '1.2.3', '-5'])('rejects %s', (input) => {
-    expect(parseGuess(input)).toBeNull();
+  it.each(['', 'abc', '$', '.', '1.2.3', '-5', '$-5', '−5', '1e5', '4e2', '12abc34', '12,345,67', '1,2.5', '1.2,3,4', '1,0000'])(
+    'rejects %s',
+    (input) => {
+      expect(parseGuess(input)).toBeNull();
+    },
+  );
+
+  it.each([
+    ['42,50', 42.5],
+    ['42,5', 42.5],
+    ['$42,50', 42.5],
+    ['1.042,50', 1042.5],
+    ['1 042,50', 1042.5],
+    ["1'042.50", 1042.5],
+    ['42.', 42],
+  ])('reads a decimal comma or other grouping in %s', (input, expected) => {
+    expect(parseGuess(input)).toBe(expected);
+  });
+
+  it('lets the locale settle "1,042" vs "1.042"', () => {
+    expect(parseGuess('1,042', 'en-US')).toBe(1042);
+    expect(parseGuess('1.042', 'en-US')).toBe(1.042);
+    expect(parseGuess('1.042', 'de-DE')).toBe(1042);
+    expect(parseGuess('1,042', 'de-DE')).toBe(1.042);
   });
 
   it('respects other locales', () => {
