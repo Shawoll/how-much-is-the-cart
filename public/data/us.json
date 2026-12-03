@@ -32,7 +32,8 @@
    "price": 4.79,
    "emoji": "🧈",
    "category": "dairy",
-   "maxQty": 2
+   "maxQty": 2,
+   "art": "art/items/butter.svg"
   },
   {
    "id": "cheddar",
@@ -41,7 +42,8 @@
    "price": 2.98,
    "emoji": "🧀",
    "category": "dairy",
-   "maxQty": 2
+   "maxQty": 2,
+   "art": "art/items/cheddar.svg"
   },
   {
    "id": "yogurt",
@@ -180,7 +182,8 @@
    "price": 5.98,
    "emoji": "🍊",
    "category": "produce",
-   "maxQty": 1
+   "maxQty": 1,
+   "art": "art/items/oranges.svg"
   },
   {
    "id": "avocado",
@@ -189,7 +192,8 @@
    "price": 1.18,
    "emoji": "🥑",
    "category": "produce",
-   "maxQty": 4
+   "maxQty": 4,
+   "art": "art/items/avocado.svg"
   },
   {
    "id": "strawberries",
@@ -198,7 +202,8 @@
    "price": 3.48,
    "emoji": "🍓",
    "category": "produce",
-   "maxQty": 2
+   "maxQty": 2,
+   "art": "art/items/strawberries.svg"
   },
   {
    "id": "grapes",
@@ -207,7 +212,8 @@
    "price": 5.18,
    "emoji": "🍇",
    "category": "produce",
-   "maxQty": 1
+   "maxQty": 1,
+   "art": "art/items/grapes.svg"
   },
   {
    "id": "lemons",
@@ -216,7 +222,8 @@
    "price": 0.68,
    "emoji": "🍋",
    "category": "produce",
-   "maxQty": 4
+   "maxQty": 4,
+   "art": "art/items/lemons.svg"
   },
   {
    "id": "tomatoes",
@@ -225,7 +232,8 @@
    "price": 1.48,
    "emoji": "🍅",
    "category": "produce",
-   "maxQty": 2
+   "maxQty": 2,
+   "art": "art/items/tomatoes.svg"
   },
   {
    "id": "potatoes",
@@ -234,7 +242,8 @@
    "price": 4.27,
    "emoji": "🥔",
    "category": "produce",
-   "maxQty": 1
+   "maxQty": 1,
+   "art": "art/items/potatoes.svg"
   },
   {
    "id": "onions",
@@ -243,7 +252,8 @@
    "price": 3.48,
    "emoji": "🧅",
    "category": "produce",
-   "maxQty": 1
+   "maxQty": 1,
+   "art": "art/items/onions.svg"
   },
   {
    "id": "carrots",
@@ -252,7 +262,8 @@
    "price": 1.98,
    "emoji": "🥕",
    "category": "produce",
-   "maxQty": 1
+   "maxQty": 1,
+   "art": "art/items/carrots.svg"
   },
   {
    "id": "broccoli",
@@ -261,7 +272,8 @@
    "price": 2.28,
    "emoji": "🥦",
    "category": "produce",
-   "maxQty": 2
+   "maxQty": 2,
+   "art": "art/items/broccoli.svg"
   },
   {
    "id": "lettuce",
@@ -270,7 +282,8 @@
    "price": 3.97,
    "emoji": "🥬",
    "category": "produce",
-   "maxQty": 1
+   "maxQty": 1,
+   "art": "art/items/lettuce.svg"
   },
   {
    "id": "bell-pepper",
@@ -289,7 +302,8 @@
    "price": 5.98,
    "emoji": "🍉",
    "category": "produce",
-   "maxQty": 1
+   "maxQty": 1,
+   "art": "art/items/watermelon.svg"
   },
   {
    "id": "garlic",
@@ -298,7 +312,8 @@
    "price": 1.48,
    "emoji": "🧄",
    "category": "produce",
-   "maxQty": 1
+   "maxQty": 1,
+   "art": "art/items/garlic.svg"
   },
   {
    "id": "ground-beef",
@@ -357,7 +372,8 @@
    "price": 4.98,
    "emoji": "🌭",
    "category": "meat",
-   "maxQty": 1
+   "maxQty": 1,
+   "art": "art/items/hot-dogs.svg"
   },
   {
    "id": "deli-turkey",
@@ -386,7 +402,8 @@
    "price": 1.38,
    "emoji": "🍝",
    "category": "pantry",
-   "maxQty": 3
+   "maxQty": 3,
+   "art": "art/items/pasta.svg"
   },
   {
    "id": "rice",
@@ -395,7 +412,8 @@
    "price": 2.12,
    "emoji": "🍚",
    "category": "pantry",
-   "maxQty": 1
+   "maxQty": 1,
+   "art": "art/items/rice.svg"
   },
   {
    "id": "flour",
@@ -424,7 +442,8 @@
    "price": 2.68,
    "emoji": "🥜",
    "category": "pantry",
-   "maxQty": 1
+   "maxQty": 1,
+   "art": "art/items/peanut-butter.svg"
   },
   {
    "id": "honey",
@@ -433,7 +452,8 @@
    "price": 4.48,
    "emoji": "🍯",
    "category": "pantry",
-   "maxQty": 1
+   "maxQty": 1,
+   "art": "art/items/honey.svg"
   },
   {
    "id": "cereal",
@@ -452,7 +472,8 @@
    "price": 1.28,
    "emoji": "🥫",
    "category": "pantry",
-   "maxQty": 4
+   "maxQty": 4,
+   "art": "art/items/canned-soup.svg"
   },
   {
    "id": "canned-beans",
@@ -521,7 +542,8 @@
    "price": 3.68,
    "emoji": "🍿",
    "category": "snacks",
-   "maxQty": 1
+   "maxQty": 1,
+   "art": "art/items/popcorn.svg"
   },
   {
    "id": "cookies",
@@ -530,7 +552,8 @@
    "price": 4.28,
    "emoji": "🍪",
    "category": "snacks",
-   "maxQty": 2
+   "maxQty": 2,
+   "art": "art/items/cookies.svg"
   },
   {
    "id": "chocolate",
@@ -539,7 +562,8 @@
    "price": 1.68,
    "emoji": "🍫",
    "category": "snacks",
-   "maxQty": 4
+   "maxQty": 4,
+   "art": "art/items/chocolate.svg"
   },
   {
    "id": "pretzels",
@@ -558,7 +582,8 @@
    "price": 1.98,
    "emoji": "🍬",
    "category": "snacks",
-   "maxQty": 2
+   "maxQty": 2,
+   "art": "art/items/candy.svg"
   },
   {
    "id": "frozen-pizza",
@@ -567,7 +592,8 @@
    "price": 5.98,
    "emoji": "🍕",
    "category": "snacks",
-   "maxQty": 2
+   "maxQty": 2,
+   "art": "art/items/frozen-pizza.svg"
   },
   {
    "id": "granola-bars",
@@ -676,7 +702,8 @@
    "price": 3.48,
    "emoji": "🧴",
    "category": "household",
-   "maxQty": 1
+   "maxQty": 1,
+   "art": "art/items/dish-soap.svg"
   },
   {
    "id": "laundry",
@@ -715,7 +742,8 @@
    "price": 3.28,
    "emoji": "🧽",
    "category": "household",
-   "maxQty": 1
+   "maxQty": 1,
+   "art": "art/items/sponges.svg"
   },
   {
    "id": "batteries",
@@ -724,7 +752,8 @@
    "price": 8.97,
    "emoji": "🔋",
    "category": "household",
-   "maxQty": 1
+   "maxQty": 1,
+   "art": "art/items/batteries.svg"
   }
  ]
 }

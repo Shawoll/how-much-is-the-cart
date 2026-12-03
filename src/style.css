@@ -138,6 +138,18 @@ h1 {
   }
 }
 
+/* While the receipt prints down the right, the cart and its list ride along
+   beside it, so the player can hold one against the other. Only where both fit
+   on screen, or the bottom of a long list would be out of reach. */
+@media (min-width: 1100px) and (min-height: 760px) {
+  .counter > .stage,
+  .counter > .list {
+    position: sticky;
+    top: calc(var(--line) * 0.5);
+    align-self: start;
+  }
+}
+
 .stage {
   grid-area: stage;
   position: relative;

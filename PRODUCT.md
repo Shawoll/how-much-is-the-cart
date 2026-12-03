@@ -52,7 +52,7 @@ A small browser game. A shopping cart fills up with 6–14 everyday groceries. T
 ## Evidence on Hand
 
 - `public/data/us.json`: about 75 US items. Eggs, milk, white bread and ground beef come from BLS Average Price Data (October 2026). The rest are typical US big-box shelf prices, as of 2026-11.
-- Hand-drawn SVG art: `public/art/cart.svg`, plus 46 items in `public/art/items/`: apple, apple pie, bacon, bagels, bananas, beer, bell pepper, bread, butter croissants, canned beans, cereal, chicken breast, chips, coffee, cream cheese, deli turkey, eggs, flour, flour tortillas, French baguette, granola bars, ground beef, ice cream, laundry detergent, maple syrup, milk, muffins, oat milk, olive oil, orange juice, paper towels, pasta sauce, pretzels, red wine, salmon, shrimp, soda, sparkling water, steak, sugar, tea, toilet paper, toothpaste, trash bags, water, yogurt. The other 29 items fall back to emoji, inked in the cart with a navy outline so they sit with the drawings; the receipt prints no pictures. Drawn first: items whose emoji showed the wrong product or pack, then the items carts pick most often.
+- Hand-drawn SVG art: `public/art/cart.svg`, plus all 75 items in `public/art/items/`, each drawn as it is sold (the 5 lb bag, the mesh sack, the clamshell, the 8 pk card), since the price is for the pack. Items added later without art fall back to emoji, inked in the cart with a navy outline; the receipt prints no pictures.
 - There are no product photos, player counts, testimonials or press yet. Do not fabricate any, and do not invent prices or sources.
 
 ## Product Principles

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" stroke="#26315A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+<defs><filter id="w" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter></defs>
+<g filter="url(#w)">
+  <clipPath id="sack"><path d="M32 22 Q14 46 16 70 Q20 92 50 92 Q80 92 84 70 Q86 46 68 22 Z"/></clipPath>
+  <path d="M32 22 Q14 46 16 70 Q20 92 50 92 Q80 92 84 70 Q86 46 68 22 Z" fill="#FFF7E6"/>
+  <circle cx="36" cy="50" r="13" fill="#F7A63A" stroke-width="2.8"/><path d="M34 45 l2 -1 l2 1" fill="none" stroke-width="2"/><circle cx="64" cy="50" r="13" fill="#F7A63A" stroke-width="2.8"/><path d="M62 45 l2 -1 l2 1" fill="none" stroke-width="2"/><circle cx="50" cy="74" r="13" fill="#F7A63A" stroke-width="2.8"/><path d="M48 69 l2 -1 l2 1" fill="none" stroke-width="2"/><circle cx="30" cy="74" r="13" fill="#F7A63A" stroke-width="2.8"/><path d="M28 69 l2 -1 l2 1" fill="none" stroke-width="2"/><circle cx="70" cy="74" r="13" fill="#F7A63A" stroke-width="2.8"/><path d="M68 69 l2 -1 l2 1" fill="none" stroke-width="2"/>
+  <g clip-path="url(#sack)"><path d="M-60 20 L10 96 M10 20 L-60 96 M-43 20 L27 96 M27 20 L-43 96 M-26 20 L44 96 M44 20 L-26 96 M-9 20 L61 96 M61 20 L-9 96 M8 20 L78 96 M78 20 L8 96 M25 20 L95 96 M95 20 L25 96 M42 20 L112 96 M112 20 L42 96 M59 20 L129 96 M129 20 L59 96 M76 20 L146 96 M146 20 L76 96 M93 20 L163 96 M163 20 L93 96 " fill="none" stroke="#E0533F" stroke-width="1.5" stroke-opacity="0.85"/></g>
+  <path d="M32 22 Q14 46 16 70 Q20 92 50 92 Q80 92 84 70 Q86 46 68 22 Z" fill="none"/>
+  <path d="M42 12 L58 12 L58 22 L42 22 Z" fill="#E0533F" stroke-width="2.6"/>
+  <path d="M60 18 L76 18 L76 28 L60 28 Z" fill="#FFD54A" stroke-width="2.4"/>
+</g>
+</svg>

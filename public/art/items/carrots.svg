@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" stroke="#26315A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+<defs><filter id="w" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter></defs>
+<g filter="url(#w)">
+  <path d="M18 14 L82 14 L86 90 L14 90 Z" fill="#E8EEF8"/>
+  
+  <path d="M30 28 Q25 16 27 8 M34 28 L34 6 M38 28 Q43 16 41 8" fill="none" stroke="#5E9A44" stroke-width="3"/>
+  <path d="M27 28 L41 28 L34 86 Z" fill="#F7A63A" stroke-width="2.8"/>
+  <path d="M30 42 l4 1 M31 56 l4 1 M32 70 l3 1" fill="none" stroke-width="1.8"/>
+  <path d="M46 28 Q41 16 43 8 M50 28 L50 6 M54 28 Q59 16 57 8" fill="none" stroke="#5E9A44" stroke-width="3"/>
+  <path d="M43 28 L57 28 L50 86 Z" fill="#F7A63A" stroke-width="2.8"/>
+  <path d="M46 42 l4 1 M47 56 l4 1 M48 70 l3 1" fill="none" stroke-width="1.8"/>
+  <path d="M62 28 Q57 16 59 8 M66 28 L66 6 M70 28 Q75 16 73 8" fill="none" stroke="#5E9A44" stroke-width="3"/>
+  <path d="M59 28 L73 28 L66 86 Z" fill="#F7A63A" stroke-width="2.8"/>
+  <path d="M62 42 l4 1 M63 56 l4 1 M64 70 l3 1" fill="none" stroke-width="1.8"/>
+  <path d="M15.5 60 L84.5 60 L85 72 L15 72 Z" fill="#F7A63A" stroke-width="2.6"/><path d="M36 66 L64 66" stroke="#FFF7E6" stroke-width="2.4"/>
+  <path d="M18 14 L82 14 L82 21 L18 21 Z" fill="#FFF7E6" stroke-width="2.6"/>
+</g>
+</svg>

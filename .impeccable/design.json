@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-03T20:13:39+00:00",
+  "generatedAt": "2026-12-03T20:34:30+00:00",
   "title": "Design System: How much is the cart?",
   "extensions": {
     "colorMeta": {
@@ -412,7 +412,7 @@
       "**Do** treat product photos as cut-out stickers: background removed, a thin paper-white edge, and the 2px ink drop shadow.",
       "**Do** keep each animation a physical metaphor (drop, stick, write, print, count, circle, underline) and honour `prefers-reduced-motion` by skipping straight to the end state; the one exception is an opacity fade on the grade, so the reveal still lands.",
       "**Do** make the reveal teach: say how far off in money, and point at where the money went, not just a score.",
-      "**Do** give every item drawn art before relying on its emoji, starting with any emoji that shows the wrong thing or pack, then the items carts pick most often (bakery and drinks have the fewest items per category, so each is picked most).",
+      "**Do** give every new item drawn art before it ships, drawn as it's sold: the pack, bag or sack the price is for. An inked emoji is a stopgap, not a finish.",
       "**Do** keep focus somewhere meaningful when a control hides itself (Next cart and Skip park focus on the status line until the input is ready)."
     ],
     "donts": [
