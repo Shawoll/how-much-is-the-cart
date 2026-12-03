@@ -15,6 +15,11 @@ const data = <T>(file: string): T | undefined => dataFiles[`../public/data/${fil
 const registry = data<CountryEntry[]>('countries.json') ?? [];
 /** Below this a cart repeats itself too soon to be worth a country. */
 const MIN_CATALOG = 30;
+/**
+ * A cart picks a category before an item, so a category with one or two items
+ * would put them in most carts. Any category a country has needs at least this many.
+ */
+const MIN_PER_CATEGORY = 3;
 
 const wholeCents = (n: number) => Math.abs(Math.round(n * 100) - n * 100) < 1e-6;
 
@@ -86,6 +91,12 @@ for (const entry of registry) {
         expect(Number.isInteger(i.maxQty) && i.maxQty >= 1, `${where} maxQty`).toBe(true);
         expect(i.emoji.length, where).toBeGreaterThan(0);
       }
+    });
+
+    it(`has at least ${MIN_PER_CATEGORY} items in every category it uses`, () => {
+      const counts = new Map<string, number>();
+      for (const i of items) counts.set(i.category, (counts.get(i.category) ?? 0) + 1);
+      for (const [category, n] of counts) expect(n, `${entry.code}/${category}`).toBeGreaterThanOrEqual(MIN_PER_CATEGORY);
     });
 
     it('draws every item (an inked emoji is a stopgap, not a finish)', () => {

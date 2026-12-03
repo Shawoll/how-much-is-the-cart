@@ -6,26 +6,45 @@
 
 A small browser game. A shopping cart fills up with groceries, you guess the total, and the receipt tells you how close you were.
 
-- Every cart comes from a seed in the URL (`#seed=abc123`), so you can send someone the exact cart you just played.
+- Shop in the United States, Slovakia or Czechia, in dollars, euros or korunas.
+- Every cart comes from a seed in the URL (`#c=sk&seed=abc123`; a link with no country is a US cart), so you can send someone the exact cart you just played.
 - Score: 100 for an exact guess, falling to 0 at 50% off.
-- Your best and average scores are kept in this browser only.
-
-v1 has US prices only. Later versions will add other countries' carts and real product photos.
+- Your best and average scores are kept per country, in this browser only.
 
 ## Prices
 
-`public/data/us.json` holds about 75 everyday items. Eggs, milk, white bread and ground beef use BLS Average Price Data (October 2026). The rest are typical US big-box shelf prices (November 2026). The file's `sources` list, with each source's month, is printed in the page footer.
+Every price comes from a named source and month, printed in the page footer.
 
-To add a country, add `public/data/xx.json` with the same shape and a line in `public/data/countries.json`. Its `sources` list says where the prices come from and for which month (the footer prints it). `npm test` checks every country's list, including that every item has its drawing.
+| Country | File | Items | Source |
+|---|---|---|---|
+| United States | `public/data/us.json` | 75 | Eggs, milk, white bread and ground beef: [BLS Average Price Data](https://www.bls.gov/cpi/factsheets/average-prices.htm). The rest: typical US big-box shelf prices (November 2026). |
+| Slovakia | `public/data/sk.json` | 61 | [Average consumer prices of selected products](https://statdata.statistics.sk/public/ui/dc/domov/data-view/view/sp1828ms?lang=en) (STATdata `sp1828ms`), Statistical Office of the Slovak Republic, CC BY 4.0. |
+| Czechia | `public/data/cz.json` | 54 | [Average consumer prices from scanner data](https://data.csu.gov.cz/datastat/data/VYBER/CEN0101NT01) (DataStat `CEN0101NT01`), Czech Statistical Office. |
 
-Each item can have `art` (a hand-drawn SVG in `public/art/items/`) or `photo` (a product photo). All 75 US items are drawn, each as it's sold (the bag, sack or pack the price is for). An item added without either falls back to its emoji, outlined in ink to match the drawings.
+Official averages are often per kilo or litre. An item's `ref` names its series and a `factor` that turns that into the pack shown (butter at 136.36 Kč/kg × 0.25 is a 250 g pack); the footer says so. Deli goods keep their price per kilo and a cart takes one of the item's `weights` (`0,25 kg @ 7,54 €/kg` on the receipt).
+
+### Refreshing prices
+
+```sh
+npm run prices -- --dry-run   # fetch every source, print what would change
+npm run prices                # write the new prices into public/data/
+npm run prices -- sk          # one country only
+```
+
+`scripts/refresh-prices.ts` reads BLS, ŠÚ SR STATdata and ČSÚ DataStat (no API keys), moves each source to the newest month all of its series have published, and prints a table of changes. It only ever changes prices of items with a `ref`, never which items a list has, so every shared cart stays the same cart. If a source can't be read, or a series is missing, it writes nothing. Shelf prices without a `ref` are updated by hand.
+
+### Adding a country
+
+Add `public/data/xx.json` with the same shape and a line in `public/data/countries.json`. Its `sources` list says where the prices come from and for which month. `npm test` checks every country's list: well-formed items, at least 30 of them, at least 3 in every category used (a cart picks a category first, so a smaller one would turn up in most carts), and a drawing for every item.
+
+Each item can have `art` (a hand-drawn SVG in `public/art/items/`) or `photo` (a product photo). Every item is drawn, as it's sold (the bag, sack, jar or carton the price is for); Slovakia and Czechia share most of their drawings with each other and with the US list. An item added without either falls back to its emoji, outlined in ink to match the drawings.
 
 ## Develop
 
 ```sh
 npm install
 npm run dev      # http://localhost:5173/how-much-is-the-cart/
-npm test         # RNG, cart generation, guess parsing, scoring
+npm test         # RNG, carts, guess parsing, scoring, price lists, price parsing
 npm run build    # static site in dist/
 npm run preview  # serve dist/ under the Pages base path
 ```

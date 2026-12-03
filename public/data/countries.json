@@ -5,5 +5,19 @@
     "currency": "USD",
     "locale": "en-US",
     "file": "us.json"
+  },
+  {
+    "code": "sk",
+    "name": "Slovakia",
+    "currency": "EUR",
+    "locale": "sk-SK",
+    "file": "sk.json"
+  },
+  {
+    "code": "cz",
+    "name": "Czechia",
+    "currency": "CZK",
+    "locale": "cs-CZ",
+    "file": "cz.json"
   }
 ]

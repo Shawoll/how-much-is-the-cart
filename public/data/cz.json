@@ -1,0 +1,940 @@
+{
+ "country": "cz",
+ "currency": "CZK",
+ "locale": "cs-CZ",
+ "sources": [
+  {
+   "id": "datastat",
+   "label": "Average consumer prices from scanner data, Czech Statistical Office",
+   "url": "https://data.csu.gov.cz/datastat/data/VYBER/CEN0101NT01",
+   "asOf": "2026-10",
+   "note": "Prices given per kilo or litre are scaled to the pack sizes shown."
+  }
+ ],
+ "items": [
+  {
+   "id": "milk",
+   "name": "Semi-skimmed milk",
+   "localName": "Mléko polotučné pasterované",
+   "unit": "1 l",
+   "price": 21.9,
+   "emoji": "🥛",
+   "category": "dairy",
+   "maxQty": 3,
+   "art": "art/items/milk-carton.svg",
+   "ref": {
+    "src": "datastat",
+    "code": "01142001"
+   }
+  },
+  {
+   "id": "eggs",
+   "name": "Eggs",
+   "localName": "Vejce slepičí čerstvá",
+   "unit": "10 pcs",
+   "price": 42.38,
+   "emoji": "🥚",
+   "category": "dairy",
+   "maxQty": 2,
+   "art": "art/items/eggs.svg",
+   "ref": {
+    "src": "datastat",
+    "code": "01148001"
+   }
+  },
+  {
+   "id": "butter",
+   "name": "Butter",
+   "localName": "Máslo",
+   "unit": "250 g",
+   "price": 34.09,
+   "emoji": "🧈",
+   "category": "dairy",
+   "maxQty": 2,
+   "art": "art/items/butter.svg",
+   "ref": {
+    "src": "datastat",
+    "code": "01152001",
+    "factor": 0.25
+   }
+  },
+  {
+   "id": "yogurt",
+   "name": "Fruit yoghurt",
+   "localName": "Smetanový jogurt ovocný",
+   "unit": "150 g",
+   "price": 11.49,
+   "emoji": "🥣",
+   "category": "dairy",
+   "maxQty": 4,
+   "art": "art/items/yogurt-cup.svg",
+   "ref": {
+    "src": "datastat",
+    "code": "01146002"
+   }
+  },
+  {
+   "id": "curd",
+   "name": "Curd cheese (tvaroh)",
+   "localName": "Tvaroh měkký konzumní",
+   "unit": "250 g",
+   "price": 21.56,
+   "emoji": "🧀",
+   "category": "dairy",
+   "maxQty": 2,
+   "art": "art/items/cream-cheese.svg",
+   "ref": {
+    "src": "datastat",
+    "code": "01145007",
+    "factor": 0.25
+   }
+  },
+  {
+   "id": "edam",
+   "name": "Edam",
+   "localName": "Eidamská cihla",
+   "unit": "per kg",
+   "price": 171.26,
+   "emoji": "🧀",
+   "category": "dairy",
+   "maxQty": 1,
+   "weights": [
+    0.1,
+    0.2,
+    0.3
+   ],
+   "art": "art/items/deli-cheese.svg",
+   "ref": {
+    "src": "datastat",
+    "code": "01145001"
+   }
+  },
+  {
+   "id": "hermelin",
+   "name": "Hermelín",
+   "localName": "Hermelín",
+   "unit": "120 g",
+   "price": 39.81,
+   "emoji": "🧀",
+   "category": "dairy",
+   "maxQty": 1,
+   "art": "art/items/hermelin.svg",
+   "ref": {
+    "src": "datastat",
+    "code": "01145002",
+    "factor": 0.12
+   }
+  },
+  {
+   "id": "cream",
+   "name": "Whipping cream",
+   "localName": "Smetana sladká trvanlivá",
+   "unit": "250 ml",
+   "price": 30.13,
+   "emoji": "🥛",
+   "category": "dairy",
+   "maxQty": 2,
+   "art": "art/items/cream-carton.svg",
+   "ref": {
+    "src": "datastat",
+    "code": "01143002",
+    "factor": 0.25
+   }
+  },
+  {
+   "id": "bread",
+   "name": "Rye bread with caraway",
+   "localName": "Chléb konzumní kmínový",
+   "unit": "1 kg",
+   "price": 44.94,
+   "emoji": "🍞",
+   "category": "bakery",
+   "maxQty": 1,
+   "art": "art/items/rye-loaf.svg",
+   "ref": {
+    "src": "datastat",
+    "code": "01113001"
+   }
+  },
+  {
+   "id": "rolls",
+   "name": "Bread roll (rohlík)",
+   "localName": "Pečivo pšeničné bílé",
+   "unit": "43 g",
+   "price": 2.82,
+   "emoji": "🥖",
+   "category": "bakery",
+   "maxQty": 8,
+   "art": "art/items/rolls.svg",
+   "ref": {
+    "src": "datastat",
+    "code": "01113002",
+    "factor": 0.043
+   }
+  },
+  {
+   "id": "kolac",
+   "name": "Koláč",
+   "localName": "Máslový koláč z kynutého těsta",
+   "unit": "60 g",
+   "price": 10.22,
+   "emoji": "🥮",
+   "category": "bakery",
+   "maxQty": 3,
+   "art": "art/items/kolac.svg",
+   "ref": {
+    "src": "datastat",
+    "code": "01113003",
+    "factor": 0.06
+   }
+  },
+  {
+   "id": "bananas",
+   "name": "Bananas",
+   "localName": "Banány žluté",
+   "unit": "per kg",
+   "price": 29.7,
+   "emoji": "🍌",
+   "category": "produce",
+   "maxQty": 1,
+   "weights": [
+    1,
+    1.5
+   ],
+   "art": "art/items/bananas.svg",
+   "ref": {
+    "src": "datastat",
+    "code": "01161001"
+   }
+  },
+  {
+   "id": "oranges",
+   "name": "Oranges",
+   "localName": "Pomeranče",
+   "unit": "per kg",
+   "price": 38.27,
+   "emoji": "🍊",
+   "category": "produce",
+   "maxQty": 1,
+   "weights": [
+    1,
+    1.5,
+    2
+   ],
+   "art": "art/items/oranges.svg",
+   "ref": {
+    "src": "datastat",
+    "code": "01162001"
+   }
+  },
+  {
+   "id": "lemons",
+   "name": "Lemons",
+   "localName": "Citrony",
+   "unit": "per kg",
+   "price": 59.01,
+   "emoji": "🍋",
+   "category": "produce",
+   "maxQty": 1,
+   "weights": [
+    0.25,
+    0.5
+   ],
+   "art": "art/items/lemons.svg",
+   "ref": {
+    "src": "datastat",
+    "code": "01162002"
+   }
+  },
+  {
+   "id": "apples",
+   "name": "Apples",
+   "localName": "Jablka konzumní",
+   "unit": "per kg",
+   "price": 33.74,
+   "emoji": "🍎",
+   "category": "produce",
+   "maxQty": 1,
+   "weights": [
+    1,
+    1.5,
+    2
+   ],
+   "art": "art/items/apple.svg",
+   "ref": {
+    "src": "datastat",
+    "code": "01163001"
+   }
+  },
+  {
+   "id": "grapes",
+   "name": "Grapes",
+   "localName": "Hrozny stolní",
+   "unit": "per kg",
+   "price": 69.31,
+   "emoji": "🍇",
+   "category": "produce",
+   "maxQty": 1,
+   "weights": [
+    0.5,
+    1
+   ],
+   "art": "art/items/grapes.svg",
+   "ref": {
+    "src": "datastat",
+    "code": "01165001"
+   }
+  },
+  {
+   "id": "cabbage",
+   "name": "White cabbage",
+   "localName": "Zelí hlávkové bílé",
+   "unit": "per kg",
+   "price": 17.48,
+   "emoji": "🥬",
+   "category": "produce",
+   "maxQty": 1,
+   "weights": [
+    1,
+    1.5,
+    2
+   ],
+   "art": "art/items/cabbage.svg",
+   "ref": {
+    "src": "datastat",
+    "code": "01171001"
+   }
+  },
+  {
+   "id": "cauliflower",
+   "name": "Cauliflower",
+   "localName": "Květák bílý celý",
+   "unit": "each",
+   "price": 39.64,
+   "emoji": "🥦",
+   "category": "produce",
+   "maxQty": 1,
+   "art": "art/items/cauliflower.svg",
+   "ref": {
+    "src": "datastat",
+    "code": "01171002"
+   }
+  },
+  {
+   "id": "broccoli",
+   "name": "Broccoli",
+   "localName": "Brokolice",
+   "unit": "each",
+   "price": 29.89,
+   "emoji": "🥦",
+   "category": "produce",
+   "maxQty": 2,
+   "art": "art/items/broccoli.svg",
+   "ref": {
+    "src": "datastat",
+    "code": "01171003"
+   }
+  },
+  {
+   "id": "iceberg",
+   "name": "Iceberg lettuce",
+   "localName": "Salát ledový",
+   "unit": "each",
+   "price": 27.17,
+   "emoji": "🥬",
+   "category": "produce",
+   "maxQty": 1,
+   "art": "art/items/iceberg.svg",
+   "ref": {
+    "src": "datastat",
+    "code": "01171004"
+   }
+  },
+  {
+   "id": "tomatoes",
+   "name": "Tomatoes",
+   "localName": "Rajská jablka červená kulatá",
+   "unit": "per kg",
+   "price": 73.14,
+   "emoji": "🍅",
+   "category": "produce",
+   "maxQty": 1,
+   "weights": [
+    0.5,
+    1
+   ],
+   "art": "art/items/tomatoes.svg",
+   "ref": {
+    "src": "datastat",
+    "code": "01172001"
+   }
+  },
+  {
+   "id": "cucumber",
+   "name": "Cucumber",
+   "localName": "Okurky salátové",
+   "unit": "per kg",
+   "price": 42.87,
+   "emoji": "🥒",
+   "category": "produce",
+   "maxQty": 1,
+   "weights": [
+    0.4,
+    0.8
+   ],
+   "art": "art/items/cucumber.svg",
+   "ref": {
+    "src": "datastat",
+    "code": "01172002"
+   }
+  },
+  {
+   "id": "peppers",
+   "name": "Peppers",
+   "localName": "Papriky",
+   "unit": "per kg",
+   "price": 79.12,
+   "emoji": "🫑",
+   "category": "produce",
+   "maxQty": 1,
+   "weights": [
+    0.5,
+    1
+   ],
+   "art": "art/items/bell-pepper.svg",
+   "ref": {
+    "src": "datastat",
+    "code": "01172003"
+   }
+  },
+  {
+   "id": "carrots",
+   "name": "Carrots",
+   "localName": "Mrkev",
+   "unit": "per kg",
+   "price": 22.5,
+   "emoji": "🥕",
+   "category": "produce",
+   "maxQty": 1,
+   "weights": [
+    0.5,
+    1
+   ],
+   "art": "art/items/carrots.svg",
+   "ref": {
+    "src": "datastat",
+    "code": "01174001"
+   }
+  },
+  {
+   "id": "onions",
+   "name": "Onions",
+   "localName": "Cibule suchá",
+   "unit": "per kg",
+   "price": 20.2,
+   "emoji": "🧅",
+   "category": "produce",
+   "maxQty": 1,
+   "weights": [
+    0.5,
+    1,
+    2
+   ],
+   "art": "art/items/onions.svg",
+   "ref": {
+    "src": "datastat",
+    "code": "01174003"
+   }
+  },
+  {
+   "id": "garlic",
+   "name": "Garlic",
+   "localName": "Česnek suchý",
+   "unit": "per kg",
+   "price": 187.88,
+   "emoji": "🧄",
+   "category": "produce",
+   "maxQty": 1,
+   "weights": [
+    0.1,
+    0.2
+   ],
+   "art": "art/items/garlic.svg",
+   "ref": {
+    "src": "datastat",
+    "code": "01174004"
+   }
+  },
+  {
+   "id": "potatoes",
+   "name": "Potatoes",
+   "localName": "Konzumní brambory",
+   "unit": "per kg",
+   "price": 16.88,
+   "emoji": "🥔",
+   "category": "produce",
+   "maxQty": 1,
+   "weights": [
+    1,
+    2,
+    2.5,
+    5
+   ],
+   "art": "art/items/potatoes.svg",
+   "ref": {
+    "src": "datastat",
+    "code": "01175001"
+   }
+  },
+  {
+   "id": "chicken-breast",
+   "name": "Chicken breast",
+   "localName": "Kuřecí prsní řízky",
+   "unit": "per kg",
+   "price": 131.87,
+   "emoji": "🍗",
+   "category": "meat",
+   "maxQty": 1,
+   "weights": [
+    0.5,
+    0.75,
+    1
+   ],
+   "art": "art/items/chicken-breast.svg",
+   "ref": {
+    "src": "datastat",
+    "code": "01122402"
+   }
+  },
+  {
+   "id": "chicken",
+   "name": "Whole chicken",
+   "localName": "Kuřata kuchaná celá",
+   "unit": "per kg",
+   "price": 62.56,
+   "emoji": "🍗",
+   "category": "meat",
+   "maxQty": 1,
+   "weights": [
+    1.2,
+    1.5,
+    1.8
+   ],
+   "art": "art/items/whole-chicken.svg",
+   "ref": {
+    "src": "datastat",
+    "code": "01122401"
+   }
+  },
+  {
+   "id": "pork-neck",
+   "name": "Pork neck",
+   "localName": "Vepřová krkovice",
+   "unit": "per kg",
+   "price": 108.38,
+   "emoji": "🥩",
+   "category": "meat",
+   "maxQty": 1,
+   "weights": [
+    0.5,
+    1
+   ],
+   "art": "art/items/pork-neck.svg",
+   "ref": {
+    "src": "datastat",
+    "code": "01122202"
+   }
+  },
+  {
+   "id": "beef",
+   "name": "Beef round, boneless",
+   "localName": "Hovězí maso zadní bez kosti",
+   "unit": "per kg",
+   "price": 316.21,
+   "emoji": "🥩",
+   "category": "meat",
+   "maxQty": 1,
+   "weights": [
+    0.5,
+    1
+   ],
+   "art": "art/items/steak.svg",
+   "ref": {
+    "src": "datastat",
+    "code": "01122101"
+   }
+  },
+  {
+   "id": "ham",
+   "name": "Ham",
+   "localName": "Šunka vepřová",
+   "unit": "per kg",
+   "price": 255.09,
+   "emoji": "🍖",
+   "category": "meat",
+   "maxQty": 1,
+   "weights": [
+    0.1,
+    0.15,
+    0.2
+   ],
+   "art": "art/items/deli-turkey.svg",
+   "ref": {
+    "src": "datastat",
+    "code": "01123003"
+   }
+  },
+  {
+   "id": "frankfurters",
+   "name": "Frankfurters (párky)",
+   "localName": "Párky",
+   "unit": "per kg",
+   "price": 188.34,
+   "emoji": "🌭",
+   "category": "meat",
+   "maxQty": 1,
+   "weights": [
+    0.3,
+    0.5
+   ],
+   "art": "art/items/hot-dogs.svg",
+   "ref": {
+    "src": "datastat",
+    "code": "01125001"
+   }
+  },
+  {
+   "id": "salami",
+   "name": "Poličan salami",
+   "localName": "Poličan",
+   "unit": "per kg",
+   "price": 293.64,
+   "emoji": "🍖",
+   "category": "meat",
+   "maxQty": 1,
+   "weights": [
+    0.1,
+    0.2
+   ],
+   "art": "art/items/salami.svg",
+   "ref": {
+    "src": "datastat",
+    "code": "01123002"
+   }
+  },
+  {
+   "id": "salmon",
+   "name": "Salmon fillet",
+   "localName": "Losos filet",
+   "unit": "per kg",
+   "price": 356.76,
+   "emoji": "🐟",
+   "category": "meat",
+   "maxQty": 1,
+   "weights": [
+    0.25,
+    0.4
+   ],
+   "art": "art/items/salmon.svg",
+   "ref": {
+    "src": "datastat",
+    "code": "01131001"
+   }
+  },
+  {
+   "id": "fish",
+   "name": "Frozen fish fillets",
+   "localName": "Filé mražené",
+   "unit": "400 g",
+   "price": 103.51,
+   "emoji": "🐟",
+   "category": "meat",
+   "maxQty": 1,
+   "art": "art/items/fish-fillets.svg",
+   "ref": {
+    "src": "datastat",
+    "code": "01131003",
+    "factor": 0.4
+   }
+  },
+  {
+   "id": "rice",
+   "name": "Rice",
+   "localName": "Rýže loupaná dlouhozrnná",
+   "unit": "1 kg",
+   "price": 36.13,
+   "emoji": "🍚",
+   "category": "pantry",
+   "maxQty": 1,
+   "art": "art/items/rice.svg",
+   "ref": {
+    "src": "datastat",
+    "code": "01111001"
+   }
+  },
+  {
+   "id": "flour",
+   "name": "Plain flour",
+   "localName": "Pšeničná mouka hladká",
+   "unit": "1 kg",
+   "price": 12.99,
+   "emoji": "🌾",
+   "category": "pantry",
+   "maxQty": 2,
+   "art": "art/items/flour.svg",
+   "ref": {
+    "src": "datastat",
+    "code": "01112001"
+   }
+  },
+  {
+   "id": "sugar",
+   "name": "Granulated sugar",
+   "localName": "Cukr krystalový",
+   "unit": "1 kg",
+   "price": 15.62,
+   "emoji": "🍬",
+   "category": "pantry",
+   "maxQty": 2,
+   "art": "art/items/sugar.svg",
+   "ref": {
+    "src": "datastat",
+    "code": "01181001"
+   }
+  },
+  {
+   "id": "pasta",
+   "name": "Egg pasta",
+   "localName": "Těstoviny vaječné",
+   "unit": "500 g",
+   "price": 27.91,
+   "emoji": "🍝",
+   "category": "pantry",
+   "maxQty": 2,
+   "art": "art/items/pasta.svg",
+   "ref": {
+    "src": "datastat",
+    "code": "01115001",
+    "factor": 0.5
+   }
+  },
+  {
+   "id": "oil",
+   "name": "Vegetable oil",
+   "localName": "Olej rostlinný",
+   "unit": "1 l",
+   "price": 40.33,
+   "emoji": "🌻",
+   "category": "pantry",
+   "maxQty": 1,
+   "art": "art/items/sunflower-oil.svg",
+   "ref": {
+    "src": "datastat",
+    "code": "01151001"
+   }
+  },
+  {
+   "id": "margarine",
+   "name": "Margarine",
+   "localName": "Rostlinný roztíratelný tuk",
+   "unit": "250 g",
+   "price": 29.36,
+   "emoji": "🧈",
+   "category": "pantry",
+   "maxQty": 1,
+   "art": "art/items/margarine.svg",
+   "ref": {
+    "src": "datastat",
+    "code": "01153001",
+    "factor": 0.25
+   }
+  },
+  {
+   "id": "honey",
+   "name": "Honey",
+   "localName": "Pravý včelí med",
+   "unit": "500 g",
+   "price": 81.86,
+   "emoji": "🍯",
+   "category": "pantry",
+   "maxQty": 1,
+   "art": "art/items/honey-jar.svg",
+   "ref": {
+    "src": "datastat",
+    "code": "01183001",
+    "factor": 0.5
+   }
+  },
+  {
+   "id": "sauerkraut",
+   "name": "Sauerkraut",
+   "localName": "Nakládané zelí",
+   "unit": "500 g",
+   "price": 28.54,
+   "emoji": "🥬",
+   "category": "pantry",
+   "maxQty": 1,
+   "art": "art/items/sauerkraut.svg",
+   "ref": {
+    "src": "datastat",
+    "code": "01179001",
+    "factor": 0.5
+   }
+  },
+  {
+   "id": "coffee",
+   "name": "Coffee beans",
+   "localName": "Káva zrnková pražená",
+   "unit": "250 g",
+   "price": 132.18,
+   "emoji": "☕",
+   "category": "pantry",
+   "maxQty": 1,
+   "art": "art/items/coffee.svg",
+   "ref": {
+    "src": "datastat",
+    "code": "01220002",
+    "factor": 2.5
+   }
+  },
+  {
+   "id": "tea",
+   "name": "Black tea",
+   "localName": "Čaj černý porcovaný",
+   "unit": "100 g",
+   "price": 63.24,
+   "emoji": "🍵",
+   "category": "pantry",
+   "maxQty": 1,
+   "art": "art/items/tea.svg",
+   "ref": {
+    "src": "datastat",
+    "code": "01230001"
+   }
+  },
+  {
+   "id": "chocolate",
+   "name": "Milk chocolate",
+   "localName": "Čokoláda mléčná tabulková",
+   "unit": "100 g",
+   "price": 35.07,
+   "emoji": "🍫",
+   "category": "snacks",
+   "maxQty": 3,
+   "art": "art/items/chocolate.svg",
+   "ref": {
+    "src": "datastat",
+    "code": "01185001"
+   }
+  },
+  {
+   "id": "biscuits",
+   "name": "Sandwich biscuits",
+   "localName": "Sušenky slepované nemáčené",
+   "unit": "100 g",
+   "price": 23.57,
+   "emoji": "🍪",
+   "category": "snacks",
+   "maxQty": 2,
+   "art": "art/items/cookies.svg",
+   "ref": {
+    "src": "datastat",
+    "code": "01113004",
+    "factor": 0.1
+   }
+  },
+  {
+   "id": "piskoty",
+   "name": "Sponge biscuits",
+   "localName": "Piškoty dětské světlé",
+   "unit": "100 g",
+   "price": 13.41,
+   "emoji": "🍪",
+   "category": "snacks",
+   "maxQty": 1,
+   "art": "art/items/piskoty.svg",
+   "ref": {
+    "src": "datastat",
+    "code": "01113005"
+   }
+  },
+  {
+   "id": "water",
+   "name": "Mineral water",
+   "localName": "Přírodní minerální voda uhličitá",
+   "unit": "1,5 l",
+   "price": 16.19,
+   "emoji": "💧",
+   "category": "drinks",
+   "maxQty": 6,
+   "art": "art/items/water-bottle.svg",
+   "ref": {
+    "src": "datastat",
+    "code": "01250001",
+    "factor": 1.5
+   }
+  },
+  {
+   "id": "soda",
+   "name": "Fruit soda",
+   "localName": "Nealkoholický nápoj s ovocnou příchutí",
+   "unit": "1,5 l",
+   "price": 32.78,
+   "emoji": "🥤",
+   "category": "drinks",
+   "maxQty": 2,
+   "art": "art/items/soda-bottle.svg",
+   "ref": {
+    "src": "datastat",
+    "code": "01260001",
+    "factor": 1.5
+   }
+  },
+  {
+   "id": "beer",
+   "name": "Lager",
+   "localName": "Pivo výčepní, světlé, lahvové",
+   "unit": "0,5 l",
+   "price": 13.13,
+   "emoji": "🍺",
+   "category": "drinks",
+   "maxQty": 6,
+   "art": "art/items/beer-bottle.svg",
+   "ref": {
+    "src": "datastat",
+    "code": "02130001"
+   }
+  },
+  {
+   "id": "wine",
+   "name": "Red wine",
+   "localName": "Jakostní víno červené",
+   "unit": "0,75 l",
+   "price": 85.1,
+   "emoji": "🍷",
+   "category": "drinks",
+   "maxQty": 1,
+   "art": "art/items/wine.svg",
+   "ref": {
+    "src": "datastat",
+    "code": "02121001"
+   }
+  },
+  {
+   "id": "rum",
+   "name": "Tuzemák",
+   "localName": "Tuzemský tmavý (tuzemák)",
+   "unit": "0,5 l",
+   "price": 137.75,
+   "emoji": "🥃",
+   "category": "drinks",
+   "maxQty": 1,
+   "art": "art/items/rum.svg",
+   "ref": {
+    "src": "datastat",
+    "code": "02110001",
+    "factor": 0.5
+   }
+  }
+ ]
+}

@@ -7,7 +7,8 @@
    "id": "bls",
    "label": "BLS Average Price Data",
    "asOf": "2026-10",
-   "covers": "eggs, milk, white bread and ground beef"
+   "covers": "eggs, milk, white bread and ground beef",
+   "url": "https://www.bls.gov/cpi/factsheets/average-prices.htm"
   },
   {
    "id": "shelf",
@@ -25,7 +26,11 @@
    "emoji": "🥛",
    "category": "dairy",
    "maxQty": 2,
-   "art": "art/items/milk.svg"
+   "art": "art/items/milk.svg",
+   "ref": {
+    "src": "bls",
+    "code": "APU0000709112"
+   }
   },
   {
    "id": "eggs-dozen",
@@ -35,7 +40,11 @@
    "emoji": "🥚",
    "category": "dairy",
    "maxQty": 2,
-   "art": "art/items/eggs.svg"
+   "art": "art/items/eggs.svg",
+   "ref": {
+    "src": "bls",
+    "code": "APU0000708111"
+   }
   },
   {
    "id": "butter",
@@ -101,11 +110,15 @@
    "id": "bread-white",
    "name": "White bread",
    "unit": "1 lb loaf",
-   "price": 1.83,
+   "price": 1.86,
    "emoji": "🍞",
    "category": "bakery",
    "maxQty": 2,
-   "art": "art/items/bread.svg"
+   "art": "art/items/bread.svg",
+   "ref": {
+    "src": "bls",
+    "code": "APU0000702111"
+   }
   },
   {
    "id": "bagels",
@@ -335,7 +348,11 @@
    "emoji": "🥩",
    "category": "meat",
    "maxQty": 2,
-   "art": "art/items/ground-beef.svg"
+   "art": "art/items/ground-beef.svg",
+   "ref": {
+    "src": "bls",
+    "code": "APU0000703112"
+   }
   },
   {
    "id": "chicken-breast",

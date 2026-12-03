@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" stroke="#26315A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+<defs><filter id="w" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter></defs>
+<g filter="url(#w)">
+  <path d="M43 4 L57 4 L57 11 L43 11 Z" fill="#E0533F"/>
+  <path d="M44 11 L56 11 L57 18 Q70 26 70 38 L70 90 Q70 94 66 94 L34 94 Q30 94 30 90 L30 38 Q30 26 43 18 Z" fill="#6B3A2A"/>
+  <path d="M30 50 L70 50 L70 70 L30 70 Z" fill="#E0533F" stroke-width="2.6"/>
+  <path d="M36 63 Q50 52 64 59" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+  <path d="M36 30 L36 40" stroke="#FFFFFF" stroke-width="2.6"/>
+</g>
+</svg>

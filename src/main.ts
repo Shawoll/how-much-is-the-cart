@@ -251,7 +251,9 @@ function countryName(entry: CountryEntry): string {
 
 /** The "Shopping in" picker; with only one shop there's nothing to pick. */
 function renderPicker() {
-  picker.replaceChildren(...registry.map((entry) => new Option(countryName(entry), entry.code)));
+  const options = registry.map((entry) => new Option(countryName(entry), entry.code));
+  options.sort((a, b) => a.text.localeCompare(b.text, UI_LOCALE));
+  picker.replaceChildren(...options);
   shopIn.hidden = registry.length < 2;
 }
 

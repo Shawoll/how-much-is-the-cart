@@ -39,9 +39,9 @@ A small browser game. A shopping cart fills up with 6–14 everyday groceries. T
 - A cart's link is `#c=<country>&seed=<seed>`; a link with no country is a US cart, as every v1 link was.
 - Seeds must stay deterministic: the same seed always produces the same cart and pile.
 - A round must stay fast: well under a minute, with no sign-up and no tutorial.
-- v1 is US only (USD, en-US).
+- Three countries: the United States (USD), Slovakia (EUR) and Czechia (CZK), picked under the title ("Shopping in"). The UI is in English; money and quantities are written the country's way.
 - Decided direction, details open:
-  - **More countries** (e.g. EU price lists), likely with a country picker and/or cross-country comparison.
+  - **More countries**, each from an official average-price table where one exists. Cross-country comparison of the same cart is still open (it would need a sourced exchange rate).
   - **Real product photos** replacing emoji and hand-drawn art.
   - **Daily cart**: one shared cart per day that everyone plays.
 
@@ -53,8 +53,11 @@ A small browser game. A shopping cart fills up with 6–14 everyday groceries. T
 
 ## Evidence on Hand
 
-- `public/data/us.json`: about 75 US items. Eggs, milk, white bread and ground beef come from BLS Average Price Data (October 2026). The rest are typical US big-box shelf prices, as of 2026-11.
-- Hand-drawn SVG art: `public/art/cart.svg`, plus all 75 items in `public/art/items/`, each drawn as it is sold (the 5 lb bag, the mesh sack, the clamshell, the 8 pk card), since the price is for the pack. Items added later without art fall back to emoji, inked in the cart with a navy outline; the receipt prints no pictures.
+- `public/data/us.json`: 75 US items. Eggs, milk, white bread and ground beef come from BLS Average Price Data (October 2026). The rest are typical US big-box shelf prices, as of 2026-11.
+- `public/data/sk.json`: 61 Slovak items, all from the Statistical Office of the Slovak Republic's average consumer prices of selected products (STATdata `sp1828ms`, October 2026, CC BY 4.0). No household goods: the table has only two, too few for a category.
+- `public/data/cz.json`: 54 Czech items, all from the Czech Statistical Office's average consumer prices from scanner data (DataStat `CEN0101NT01`, October 2026). The table has no household goods. (ČSÚ ended its monthly field survey of food prices at the end of 2025; the scanner-data table replaced it.)
+- `npm run prices` refreshes every item with a `ref` from its source; the US shelf prices are kept by hand.
+- Hand-drawn SVG art: `public/art/cart.svg`, plus 117 item drawings in `public/art/items/`, each drawn as it is sold (the 5 lb bag, the mesh sack, the 1 l carton, the bryndza tub, the deli paper of sliced Edam), since the price is for the pack. Items added later without art fall back to emoji, inked in the cart with a navy outline; the receipt prints no pictures.
 - There are no product photos, player counts, testimonials or press yet. Do not fabricate any, and do not invent prices or sources.
 
 ## Product Principles
