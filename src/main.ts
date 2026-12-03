@@ -2,7 +2,7 @@ import './style.css';
 import type { Cart, CountryData, CountryEntry } from './types';
 import { randomSeed, rngFromSeed } from './rng';
 import { generateCart, itemCount, possibleRange, unitCount } from './cart';
-import { parseGuess, scoreGuess } from './score';
+import { readGuess, scoreGuess, type GuessProblem } from './score';
 import { money as makeMoney, type Money } from './format';
 import { dropItems, landingDelay, reducedMotion } from './drop';
 import { buildReceipt, summary } from './receipt';
@@ -24,13 +24,18 @@ const error = $<HTMLParagraphElement>('error');
 const status = $<HTMLParagraphElement>('status');
 const slot = $<HTMLDivElement>('receipt-slot');
 const next = $<HTMLButtonElement>('next');
+const afterRow = $<HTMLDivElement>('after');
+const copied = $<HTMLParagraphElement>('copied');
 const tally = $<HTMLParagraphElement>('tally');
 const cartLabel = $<HTMLSpanElement>('cart-id');
-const copy = $<HTMLButtonElement>('copy-link');
+/** Copy link: in the footer, and beside Next cart once the receipt is out. */
+const copyButtons = [...document.querySelectorAll<HTMLButtonElement>('.copy')];
+const COPY_LABEL = 'Copy link to this cart';
 const skip = $<HTMLButtonElement>('skip');
 const outcome = $<HTMLParagraphElement>('outcome');
 const currencyName = $<HTMLSpanElement>('currency-name');
 const source = $<HTMLParagraphElement>('source');
+const hint = $<HTMLParagraphElement>('hint');
 
 let country: CountryData;
 let money: Money;
@@ -91,7 +96,24 @@ function renderTally() {
   tally.textContent =
     s.count === 0
       ? 'No carts guessed yet.'
-      : `Best ${s.best}. Average ${Math.round(s.sum / s.count)} over ${s.count === 1 ? 'one cart' : `${s.count} carts`}.`;
+      : `Best ${s.best}. Average ${Math.round(s.sum / s.count)} over ${s.count === 1 ? 'one cart' : `${s.count} carts`}, in this browser.`;
+  // Until a cart has counted, the tag says how scoring works before the first guess.
+  hint.hidden = s.count > 0;
+}
+
+/** What to say when a guess doesn't read as an amount: name the slip, then show the shape. */
+function problemMessage(problem: GuessProblem): string {
+  const example = money.format(42.5);
+  switch (problem) {
+    case 'negative':
+      return `A cart can’t cost less than nothing. Type an amount, like ${example}.`;
+    case 'letters':
+      return `Just the digits, like ${example}.`;
+    case 'separators':
+      return `Check the commas and dots: an amount reads like ${money.format(1042.5)}.`;
+    default:
+      return `Type an amount, like ${example}.`;
+  }
 }
 
 const scrollBehavior = (): ScrollBehavior => (reducedMotion() ? 'auto' : 'smooth');
@@ -130,17 +152,19 @@ async function startRound(newSeed: string, push = false) {
   seed = newSeed;
   if (seedFromHash() !== seed) history[push ? 'pushState' : 'replaceState'](null, '', `#seed=${seed}`);
   cartLabel.textContent = seed;
-  copy.textContent = 'Copy link to this cart';
+  for (const b of copyButtons) b.textContent = COPY_LABEL;
+  copied.textContent = '';
 
   cart = generateCart(country.items, rngFromSeed(seed));
   phase = 'dropping';
   document.body.dataset.phase = phase;
   status.textContent = 'Filling the cart…';
-  // Next cart and Skip hide themselves; park focus on the status line so it isn't lost.
-  if (document.activeElement === next || document.activeElement === skip) status.focus({ preventScroll: true });
+  status.classList.remove('is-replay');
+  // Next cart (with its Copy link) and Skip hide themselves; park focus on the status line so it isn't lost.
+  if (afterRow.contains(document.activeElement) || document.activeElement === skip) status.focus({ preventScroll: true });
   slot.replaceChildren();
   outcome.textContent = '';
-  next.hidden = true;
+  afterRow.hidden = true;
   announce.textContent = '';
   input.value = '';
   input.disabled = true;
@@ -154,12 +178,17 @@ async function startRound(newSeed: string, push = false) {
   phase = 'guessing';
   document.body.dataset.phase = phase;
   const count = itemCount(cart.lines);
-  status.textContent = `${count} ${count === 1 ? 'item' : 'items'} in the cart. What's the total?`;
+  const items = `${count} ${count === 1 ? 'item' : 'items'} in the cart.`;
+  // Say it now, not on the receipt: a link to a cart you've played won't count.
+  const replay = loadPlayed().includes(seed);
+  status.classList.toggle('is-replay', replay);
+  status.textContent = replay ? `${items} You’ve played it before, so this guess won’t count.` : `${items} What’s the total?`;
   input.disabled = false;
   check.disabled = false;
   input.focus({ preventScroll: true });
-  // On small screens the list and tag sit below the cart: bring the tag up.
-  bringIntoView(form, 16);
+  // On small screens the list and tag sit below the cart: bring the tag up,
+  // with Skip under it, so both ways on are within reach.
+  bringIntoView(skip, 12);
 }
 
 async function reveal(guess: number) {
@@ -186,39 +215,38 @@ async function reveal(guess: number) {
   const receipt = buildReceipt({ cart, guess, result, money, locale: country.locale, seed, replay });
   slot.replaceChildren(receipt.node);
   // Keep the total and the grade in view while they play, with room for Next cart below.
-  bringIntoView(receipt.node, next.offsetHeight || 96);
+  bringIntoView(receipt.node, 96);
   await receipt.play();
   if (thisRound !== round) return;
   outcome.textContent = outcomeLine(before, after, result.score);
   announce.textContent = `${summary({ cart, guess, result, money, locale: country.locale })} ${outcome.textContent}`;
-  next.hidden = false;
+  afterRow.hidden = false;
   next.focus({ preventScroll: true });
-  bringIntoView(next, 16);
+  bringIntoView(afterRow, 16);
 }
 
 form.addEventListener('submit', (e) => {
   e.preventDefault();
   if (phase !== 'guessing') return;
-  const guess = parseGuess(input.value, country.locale);
-  if (guess === null) {
-    setError(`Type an amount, like ${money.format(42.5)}.`);
+  const read = readGuess(input.value, country.locale);
+  if ('problem' in read) {
+    setError(problemMessage(read.problem));
     input.focus();
     bringIntoView(error, 16);
     return;
   }
+  const guess = read.value;
   // A typo like an extra zero would sink the average for good, so question any
   // guess no cart this size could cost. Checking the same amount again keeps it.
   const lines = cart?.lines ?? [];
-  const range = possibleRange(country.items, unitCount(lines));
+  const range = possibleRange(country.items, lines.length, unitCount(lines));
   const count = itemCount(lines);
   const outside = guess > range.max || guess < range.min;
   if (outside && warnedFor !== input.value) {
     warnedFor = input.value;
-    const limit =
-      guess > range.max ? `over ${money.format(range.dearest)}` : `under ${money.format(range.cheapest)}`;
-    setError(
-      `${money.format(guess)} for ${count} ${count === 1 ? 'item' : 'items'}? Nothing here is ${limit}. Check again to keep it.`,
-    );
+    const bound =
+      guess > range.max ? `Even the dearest cart this size is ${money.format(range.max)}.` : `Even the cheapest cart this size is ${money.format(range.min)}.`;
+    setError(`${money.format(guess)} for ${count} ${count === 1 ? 'item' : 'items'}? ${bound} Check again to keep it.`);
     input.focus();
     bringIntoView(error, 16);
     return;
@@ -243,17 +271,28 @@ skip.addEventListener('click', () => {
   void startRound(randomSeed(), true);
 });
 
-copy.addEventListener('click', async () => {
-  try {
-    await navigator.clipboard.writeText(shareUrl());
-    copy.textContent = 'Link copied';
-    const copiedFor = seed;
-    setTimeout(() => {
-      if (seed === copiedFor) copy.textContent = 'Copy link to this cart';
-    }, 2500);
-  } catch {
-    copy.textContent = shareUrl();
-  }
+for (const button of copyButtons) {
+  button.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(shareUrl());
+      button.textContent = 'Link copied';
+      // A label change on a focused button isn't reliably read out; say it in a status region.
+      copied.textContent = 'Link copied.';
+      const copiedFor = seed;
+      setTimeout(() => {
+        if (seed !== copiedFor) return;
+        button.textContent = COPY_LABEL;
+        copied.textContent = '';
+      }, 2500);
+    } catch {
+      button.textContent = shareUrl();
+    }
+  });
+}
+
+// Another tab finished a cart: keep this tab's tally in step with it.
+window.addEventListener('storage', (e) => {
+  if (country && e.key === statsKey()) renderTally();
 });
 
 window.addEventListener('hashchange', () => {

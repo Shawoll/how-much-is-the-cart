@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseGuess, scoreGuess, tierFor } from '../src/score';
+import { parseGuess, readGuess, scoreGuess, tierFor, TIER_FLOORS } from '../src/score';
 
 describe('parseGuess', () => {
   it.each([
@@ -50,6 +50,31 @@ describe('parseGuess', () => {
   });
 });
 
+describe('readGuess', () => {
+  it.each([
+    ['', 'empty'],
+    ['abc', 'empty'],
+    ['$', 'empty'],
+    ['.', 'empty'],
+    ['-5', 'negative'],
+    ['$-5', 'negative'],
+    ['−5', 'negative'],
+    ['-1e5', 'negative'],
+    ['1e5', 'letters'],
+    ['12abc34', 'letters'],
+    ['1,0000', 'separators'],
+    ['1.2.3', 'separators'],
+    ['12,345,67', 'separators'],
+    ['1,2.5', 'separators'],
+  ])('says what is wrong with %s', (input, problem) => {
+    expect(readGuess(input)).toEqual({ problem });
+  });
+
+  it('returns the value when it reads', () => {
+    expect(readGuess('$42.50')).toEqual({ value: 42.5 });
+  });
+});
+
 describe('scoreGuess', () => {
   it('gives 100 for an exact guess', () => {
     expect(scoreGuess(50, 50)).toEqual({ score: 100, diff: 0, tier: 'Bullseye' });
@@ -73,6 +98,14 @@ describe('scoreGuess', () => {
   it('floors at 0 for a guess of 0 and for huge guesses', () => {
     expect(scoreGuess(0, 50).score).toBe(0);
     expect(scoreGuess(1e9, 50).score).toBe(0);
+  });
+
+  it('lists the tier floors the receipt prints, highest first', () => {
+    expect(TIER_FLOORS.map(([, f]) => f)).toEqual([95, 80, 50]);
+    for (const [name, floor] of TIER_FLOORS) {
+      expect(tierFor(floor)).toBe(name);
+      expect(tierFor(floor - 1)).not.toBe(name);
+    }
   });
 
   it('maps scores to tiers', () => {

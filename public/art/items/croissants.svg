@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" stroke="#26315A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+<defs><filter id="w" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter></defs>
+<g filter="url(#w)">
+  <path d="M10 36 L90 36 L86 88 L14 88 Z" fill="#E8EEF8"/>
+  <g transform="translate(50 54) scale(1)">
+  <path d="M-34 12 Q-34 2 -24 -4 Q-12 -13 0 -13 Q12 -13 24 -4 Q34 2 34 12 Q28 8 22 8 Q12 1 0 1 Q-12 1 -22 8 Q-28 8 -34 12 Z" fill="#E9B26A"/>
+  <path d="M-22 8 Q-23 -1 -18 -8 M-9 2 Q-10 -6 -6 -12 M9 2 Q10 -6 6 -12 M22 8 Q23 -1 18 -8" fill="none" stroke-width="2.2"/></g>
+  <g transform="translate(50 74) scale(1.05)">
+  <path d="M-34 12 Q-34 2 -24 -4 Q-12 -13 0 -13 Q12 -13 24 -4 Q34 2 34 12 Q28 8 22 8 Q12 1 0 1 Q-12 1 -22 8 Q-28 8 -34 12 Z" fill="#E9B26A"/>
+  <path d="M-22 8 Q-23 -1 -18 -8 M-9 2 Q-10 -6 -6 -12 M9 2 Q10 -6 6 -12 M22 8 Q23 -1 18 -8" fill="none" stroke-width="2.2"/></g>
+  <path d="M8 36 L92 36" stroke-width="3.5"/>
+  <path d="M62 80 L80 80 L79 88 L62 88 Z" fill="#FFD54A" stroke-width="2.2"/>
+</g>
+</svg>

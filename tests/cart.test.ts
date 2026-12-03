@@ -77,15 +77,25 @@ describe('possibleRange', () => {
   it('always contains the real total', () => {
     for (let s = 0; s < 500; s++) {
       const cart = generateCart(catalog, rngFromSeed(`range-${s}`));
-      const count = cart.lines.reduce((n, l) => n + l.qty, 0);
-      const { min, max } = possibleRange(catalog, count);
+      const { min, max } = possibleRange(catalog, cart.lines.length, unitCount(cart.lines));
       expect(cart.total).toBeGreaterThanOrEqual(min);
       expect(cart.total).toBeLessThanOrEqual(max);
     }
   });
 
-  it('spans the cheapest to the dearest unit', () => {
-    expect(possibleRange(fakeItems(3), 4)).toEqual({ min: 3.96, max: 11.96, cheapest: 0.99, dearest: 2.99 });
+  it('counts distinct items from each end, extra units at the extreme price', () => {
+    // Prices 0.99, 1.99, 2.99, 3.99: two items, four units.
+    expect(possibleRange(fakeItems(4), 2, 4)).toEqual({ min: 4.96, max: 14.96 });
+  });
+
+  it('is tighter than cheapest-times-units for a real cart', () => {
+    const prices = catalog.map((i) => i.price);
+    const { min } = possibleRange(catalog, 12, 12);
+    expect(min).toBeGreaterThan(Math.min(...prices) * 12);
+  });
+
+  it('copes with more items than the list has', () => {
+    expect(possibleRange(fakeItems(2), 5, 5)).toEqual({ min: 5.95, max: 8.95 });
   });
 });
 

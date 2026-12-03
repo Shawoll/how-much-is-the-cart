@@ -50,7 +50,8 @@
    "price": 5.48,
    "emoji": "🥣",
    "category": "dairy",
-   "maxQty": 2
+   "maxQty": 2,
+   "art": "art/items/yogurt.svg"
   },
   {
    "id": "ice-cream",
@@ -59,7 +60,8 @@
    "price": 4.98,
    "emoji": "🍨",
    "category": "dairy",
-   "maxQty": 1
+   "maxQty": 1,
+   "art": "art/items/ice-cream.svg"
   },
   {
    "id": "cream-cheese",
@@ -98,7 +100,8 @@
    "price": 3.48,
    "emoji": "🥯",
    "category": "bakery",
-   "maxQty": 1
+   "maxQty": 1,
+   "art": "art/items/bagels.svg"
   },
   {
    "id": "croissants",
@@ -107,7 +110,8 @@
    "price": 4.98,
    "emoji": "🥐",
    "category": "bakery",
-   "maxQty": 1
+   "maxQty": 1,
+   "art": "art/items/croissants.svg"
   },
   {
    "id": "tortillas",
@@ -116,7 +120,8 @@
    "price": 2.78,
    "emoji": "🫓",
    "category": "bakery",
-   "maxQty": 1
+   "maxQty": 1,
+   "art": "art/items/tortillas.svg"
   },
   {
    "id": "baguette",
@@ -125,7 +130,8 @@
    "price": 2.49,
    "emoji": "🥖",
    "category": "bakery",
-   "maxQty": 2
+   "maxQty": 2,
+   "art": "art/items/baguette.svg"
   },
   {
    "id": "muffins",
@@ -134,7 +140,8 @@
    "price": 4.48,
    "emoji": "🧁",
    "category": "bakery",
-   "maxQty": 1
+   "maxQty": 1,
+   "art": "art/items/muffins.svg"
   },
   {
    "id": "pie",
@@ -143,7 +150,8 @@
    "price": 7.98,
    "emoji": "🥧",
    "category": "bakery",
-   "maxQty": 1
+   "maxQty": 1,
+   "art": "art/items/pie.svg"
   },
   {
    "id": "bananas",
@@ -271,7 +279,8 @@
    "price": 1.48,
    "emoji": "🫑",
    "category": "produce",
-   "maxQty": 3
+   "maxQty": 3,
+   "art": "art/items/bell-pepper.svg"
   },
   {
    "id": "watermelon",
@@ -308,7 +317,8 @@
    "price": 4.18,
    "emoji": "🍗",
    "category": "meat",
-   "maxQty": 3
+   "maxQty": 3,
+   "art": "art/items/chicken-breast.svg"
   },
   {
    "id": "bacon",
@@ -317,7 +327,8 @@
    "price": 7.28,
    "emoji": "🥓",
    "category": "meat",
-   "maxQty": 1
+   "maxQty": 1,
+   "art": "art/items/bacon.svg"
   },
   {
    "id": "salmon",
@@ -336,7 +347,8 @@
    "price": 12.97,
    "emoji": "🍤",
    "category": "meat",
-   "maxQty": 1
+   "maxQty": 1,
+   "art": "art/items/shrimp.svg"
   },
   {
    "id": "hot-dogs",
@@ -536,7 +548,8 @@
    "price": 3.98,
    "emoji": "🥨",
    "category": "snacks",
-   "maxQty": 1
+   "maxQty": 1,
+   "art": "art/items/pretzels.svg"
   },
   {
    "id": "candy",
@@ -633,7 +646,8 @@
    "price": 11.98,
    "emoji": "🍷",
    "category": "drinks",
-   "maxQty": 1
+   "maxQty": 1,
+   "art": "art/items/wine.svg"
   },
   {
    "id": "paper-towels",
@@ -652,7 +666,8 @@
    "price": 13.98,
    "emoji": "🧻",
    "category": "household",
-   "maxQty": 1
+   "maxQty": 1,
+   "art": "art/items/toilet-paper.svg"
   },
   {
    "id": "dish-soap",

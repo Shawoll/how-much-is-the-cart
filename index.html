@@ -14,6 +14,21 @@
     />
   </head>
   <body data-phase="dropping">
+    <!-- Inks an emoji like the drawn items: a wobbly navy outline, the gloss toned down. -->
+    <svg class="filters" aria-hidden="true" focusable="false">
+      <filter id="inked" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+        <feColorMatrix in="SourceGraphic" type="saturate" values="0.85" result="flat" />
+        <feMorphology in="SourceAlpha" operator="dilate" radius="2" result="grown" />
+        <feFlood flood-color="#26315a" />
+        <feComposite in2="grown" operator="in" result="outline" />
+        <feMerge result="drawn">
+          <feMergeNode in="outline" />
+          <feMergeNode in="flat" />
+        </feMerge>
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" />
+        <feDisplacementMap in="drawn" scale="3" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </svg>
     <header class="masthead">
       <h1>How much is the cart?</h1>
       <p class="lede">Watch what lands in the cart, then guess the total.</p>
@@ -39,23 +54,28 @@
           <div class="tag-row">
             <span class="field">
               <span class="symbol" id="symbol" aria-hidden="true">$</span>
-              <input id="guess" name="guess" inputmode="decimal" enterkeyhint="go" autocomplete="off" spellcheck="false" placeholder="0.00" aria-describedby="error" disabled />
+              <input id="guess" name="guess" inputmode="decimal" enterkeyhint="go" autocomplete="off" spellcheck="false" placeholder="0.00" aria-describedby="hint error" disabled />
             </span>
             <button type="submit" id="check" disabled>Check</button>
+            <p class="hint" id="hint" hidden>Score: 100 if exact, 0 at 50% off.</p>
           </div>
           <p class="error" id="error" role="alert"></p>
         </form>
         <button type="button" class="link skip" id="skip">Skip this cart</button>
         <div class="receipt-slot" id="receipt-slot"></div>
         <p class="outcome" id="outcome"></p>
-        <button type="button" class="next" id="next" hidden>Next cart</button>
+        <div class="after" id="after" hidden>
+          <button type="button" class="next" id="next">Next cart</button>
+          <button type="button" class="link copy" id="copy-after">Copy link to this cart</button>
+        </div>
         <p class="visually-hidden" id="announce" aria-live="polite"></p>
+        <p class="visually-hidden" id="copied" role="status"></p>
       </div>
     </main>
 
     <footer class="colophon">
       <p class="source" id="source"></p>
-      <p class="share">Cart <span id="cart-id"></span>. <button type="button" class="link" id="copy-link">Copy link to this cart</button></p>
+      <p class="share">Cart <span id="cart-id"></span>. <button type="button" class="link copy" id="copy-link">Copy link to this cart</button></p>
     </footer>
 
     <script type="module" src="/src/main.ts"></script>

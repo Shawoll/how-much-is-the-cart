@@ -63,16 +63,23 @@ export function generateCart(items: Item[], rng: Rng): Cart {
 }
 
 /**
- * The cheapest and dearest any cart of `count` units could be, from the price
- * list alone: every unit costs at least the cheapest item and at most the
- * dearest. It says nothing about this cart's real total, so it can sanity-check
- * a guess without giving the answer away.
+ * The cheapest and dearest any cart of `lines` different items and `units`
+ * units could be, from the price list alone. A cart never holds the same item
+ * twice, so the floor is the `lines` cheapest items, one each, plus every extra
+ * unit at the cheapest price; the ceiling is the same from the dear end. It
+ * uses only what the player can see (how many items, how many units), so it can
+ * question a guess without hinting at this cart's real total.
  */
-export function possibleRange(items: Item[], count: number): { min: number; max: number; cheapest: number; dearest: number } {
-  const prices = items.map((i) => i.price);
-  const cheapest = Math.min(...prices);
-  const dearest = Math.max(...prices);
-  return { min: roundCents(cheapest * count), max: roundCents(dearest * count), cheapest, dearest };
+export function possibleRange(items: Item[], lines: number, units: number): { min: number; max: number } {
+  const prices = items.map((i) => i.price).sort((a, b) => a - b);
+  if (prices.length === 0) return { min: 0, max: 0 };
+  const k = Math.min(lines, prices.length);
+  const extra = Math.max(0, units - k);
+  const sum = (ps: number[]) => ps.reduce((s, p) => s + p, 0);
+  return {
+    min: roundCents(sum(prices.slice(0, k)) + extra * prices[0]),
+    max: roundCents(sum(prices.slice(-k)) + extra * prices[prices.length - 1]),
+  };
 }
 
 /** Units bought: pounds for "per lb" items, pieces or packs otherwise. This is what prices multiply by. */

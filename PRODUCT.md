@@ -24,12 +24,12 @@ A small browser game. A shopping cart fills up with 6–14 everyday groceries. T
 
 ## Operating Context
 
-- One round: items drop into the cart (a handwritten list names them) → the player types a guess in the local currency → a receipt prints with the total count-up, a score out of 100, a tier (Bullseye / Close / Ballpark / Way off), the gap in money and percent ("$5.59 under, 12% off."), and a note on where the money went (the dearest line, underlined) → a pencil line says what the round did to the stats → Next cart. "Skip this cart" is available until the reveal and records nothing. Next and Skip add a history entry, so Back returns to the previous cart.
-- Score is 100 for an exact guess, falling linearly to 0 at 50% off. The receipt's fine print says so.
-- Best and average scores are kept per country in this browser only (localStorage). Only the first guess at a cart counts: a replayed seed is graded but marked "Reprint" and not counted.
+- One round: items drop into the cart (a handwritten list names them) → the player types a guess in the local currency → a receipt prints with the total count-up, a score out of 100, a tier (Bullseye / Close / Ballpark / Way off), the gap in money and percent ("$5.59 under, 12% off."), and a note on where the money went (the dearest line, underlined) → a pencil line says what the round did to the stats → Next cart, with "Copy link to this cart" beside it. "Skip this cart" is available until the reveal and records nothing. Next and Skip add a history entry, so Back returns to the previous cart.
+- Score is 100 for an exact guess, falling linearly to 0 at 50% off. Tiers: Bullseye 95+, Close 80+, Ballpark 50+, Way off below. The receipt's fine print prints both, and until a first cart has counted the tag shows the scoring rule before the guess.
+- Best and average scores are kept per country in this browser only (localStorage). The tally says "in this browser" and stays in step across open tabs. Only the first guess at a cart counts: a replayed seed says so in the status line before the guess, then is graded, marked "Reprint" and not counted.
 - "Copy link to this cart" shares the seeded URL.
-- Played on desktop and mobile browsers. The guess input accepts "42", "$42.50", "1,042.50", "42,50", "1.042,50" and "1 042,50"; only a lone separator before exactly three digits ("1,042") is settled by the locale. Exponents, negatives and malformed groups are rejected.
-- A guess no cart of that size could cost (above every unit at the dearest price, or below every unit at the cheapest) gets a warning first; checking the same amount again keeps it. The bound comes from the price list alone, so it never hints at the real total.
+- Played on desktop and mobile browsers. The guess input accepts "42", "$42.50", "1,042.50", "42,50", "1.042,50" and "1 042,50"; only a lone separator before exactly three digits ("1,042") is settled by the locale. Exponents, negatives and malformed groups are rejected, each with its own message (a minus sign, letters inside the number, or commas and dots that don't make an amount).
+- A guess no cart of that size could cost gets a warning first ("Even the cheapest cart this size is $19.42."); checking the same amount again keeps it. A cart never holds the same item twice, so the floor is the N cheapest items in the price list, one each, plus any extra units at the cheapest price, and the ceiling is the same from the dear end. It uses only the price list and what the player can see (how many items and units), so it never hints at the real total.
 
 ## Capabilities and Constraints
 
@@ -52,7 +52,7 @@ A small browser game. A shopping cart fills up with 6–14 everyday groceries. T
 ## Evidence on Hand
 
 - `public/data/us.json`: about 75 US items. Eggs, milk, white bread and ground beef come from BLS Average Price Data (October 2026). The rest are typical US big-box shelf prices, as of 2026-11.
-- Hand-drawn SVG art: `public/art/cart.svg`, plus 31 items in `public/art/items/`: apple, bananas, beer, bread, canned beans, cereal, chips, coffee, cream cheese, deli turkey, eggs, flour, granola bars, ground beef, laundry detergent, maple syrup, milk, oat milk, olive oil, orange juice, paper towels, pasta sauce, salmon, soda, sparkling water, steak, sugar, tea, toothpaste, trash bags, water. The other 44 items fall back to emoji, which the receipt prints in thermal grey. Drawn first: items whose emoji showed the wrong product or pack.
+- Hand-drawn SVG art: `public/art/cart.svg`, plus 46 items in `public/art/items/`: apple, apple pie, bacon, bagels, bananas, beer, bell pepper, bread, butter croissants, canned beans, cereal, chicken breast, chips, coffee, cream cheese, deli turkey, eggs, flour, flour tortillas, French baguette, granola bars, ground beef, ice cream, laundry detergent, maple syrup, milk, muffins, oat milk, olive oil, orange juice, paper towels, pasta sauce, pretzels, red wine, salmon, shrimp, soda, sparkling water, steak, sugar, tea, toilet paper, toothpaste, trash bags, water, yogurt. The other 29 items fall back to emoji, inked in the cart with a navy outline so they sit with the drawings; the receipt prints no pictures. Drawn first: items whose emoji showed the wrong product or pack, then the items carts pick most often.
 - There are no product photos, player counts, testimonials or press yet. Do not fabricate any, and do not invent prices or sources.
 
 ## Product Principles
@@ -71,5 +71,6 @@ No formal standard was set. The shipped baseline, which future work should keep:
 - Reduced-motion support: the drop, list write-in and receipt animations are skipped; only the grade fades in (opacity).
 - The cart picture is hidden from assistive tech; the "In the cart" list carries the contents.
 - A polite live status line, and one summary sentence announced once the receipt is graded (not the receipt itself or its count-up).
-- A labelled guess input (its label names the currency in words, since the symbol is visual), linked to its inline error and marked invalid when there is one. Errors are scrolled into view, allowing for an open phone keyboard.
+- A labelled guess input (its label names the currency in words, since the symbol is visual), linked to its scoring hint and inline error and marked invalid when there is one. Errors are scrolled into view, allowing for an open phone keyboard.
+- "Link copied" is announced through a status region, not only by the button's label changing.
 - Managed focus: status line while the cart fills, then the guess input, then Next cart after the reveal. Visible keyboard focus throughout.

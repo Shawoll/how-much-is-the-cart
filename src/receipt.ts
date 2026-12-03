@@ -2,7 +2,7 @@ import type { Cart } from './types';
 import { biggestLine, itemCount } from './cart';
 import type { Money } from './format';
 import { percent } from './format';
-import type { ScoreResult } from './score';
+import { TIER_FLOORS, type ScoreResult } from './score';
 import { reducedMotion } from './drop';
 
 export interface ReceiptInput {
@@ -99,14 +99,18 @@ export function buildReceipt(input: ReceiptInput): { node: HTMLElement; play: ()
   for (const line of cart.lines) {
     const li = el('li', 'r-line');
     const name = el('span', 'r-name');
-    name.append(
-      el('span', 'r-emoji', line.item.emoji),
-      document.createTextNode(` ${line.item.name} `),
-      el('span', 'r-unit', line.item.unit),
-    );
+    // A till prints words, not pictures; "each" goes without saying, as on the list.
+    const per = /^per\s+(.+)$/.exec(line.item.unit);
+    name.append(document.createTextNode(line.item.name));
+    if (line.item.unit !== 'each' && !per) name.append(' ', el('span', 'r-unit', line.item.unit));
     li.append(name, el('span', 'r-price', money.format(line.lineTotal)));
-    // Like a real till: the quantity line only prints for multiples.
-    if (line.qty > 1) li.append(el('span', 'r-detail', `${line.qty} @ ${money.format(line.item.price)}`));
+    // Like a real till: weighed items always print the weight and rate; packs
+    // and pieces print a quantity line only for multiples.
+    if (per) {
+      li.append(el('span', 'r-detail', `${line.qty} ${per[1]} @ ${money.format(line.item.price)}/${per[1]}`));
+    } else if (line.qty > 1) {
+      li.append(el('span', 'r-detail', `${line.qty} @ ${money.format(line.item.price)}`));
+    }
     // The pen underlines where the money went.
     if (line === top) {
       li.classList.add('is-top');
@@ -146,7 +150,11 @@ export function buildReceipt(input: ReceiptInput): { node: HTMLElement; play: ()
   paper.append(grade);
 
   const foot = el('footer', 'r-foot');
-  foot.append(el('p', undefined, 'Score: 100 if exact, 0 at 50% off.'), el('p', undefined, 'Thank you for shopping'));
+  foot.append(
+    el('p', undefined, 'Score: 100 if exact, 0 at 50% off.'),
+    el('p', undefined, TIER_FLOORS.map(([name, floor]) => `${name}\u00a0${floor}+`).join(', ')),
+    el('p', 'r-thanks', 'Thank you for shopping'),
+  );
   paper.append(foot);
 
   const play = async () => {
