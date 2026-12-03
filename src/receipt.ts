@@ -1,7 +1,7 @@
 import type { Cart } from './types';
 import { biggestLine, itemCount } from './cart';
 import type { Money } from './format';
-import { percent } from './format';
+import { percent, quantity } from './format';
 import { TIER_FLOORS, type ScoreResult } from './score';
 import { reducedMotion } from './drop';
 import { copy } from './copy';
@@ -113,7 +113,8 @@ export function buildReceipt(input: ReceiptInput): { node: HTMLElement; play: ()
     // Like a real till: weighed items always print the weight and rate; packs
     // and pieces print a quantity line only for multiples.
     if (per) {
-      li.append(el('span', 'r-detail', `${line.qty} ${per[1]} @ ${money.format(line.item.price)}/${per[1]}`));
+      const qty = quantity(line.qty, money.locale);
+      li.append(el('span', 'r-detail', `${qty} ${per[1]} @ ${money.format(line.item.price)}/${per[1]}`));
     } else if (line.qty > 1) {
       li.append(el('span', 'r-detail', `${line.qty} @ ${money.format(line.item.price)}`));
     }

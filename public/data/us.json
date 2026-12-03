@@ -2,8 +2,20 @@
  "country": "us",
  "currency": "USD",
  "locale": "en-US",
- "asOf": "2026-11",
- "source": "BLS Average Price Data (Oct 2026) for eggs, milk, bread and ground beef; typical US big-box shelf prices for the rest",
+ "sources": [
+  {
+   "id": "bls",
+   "label": "BLS Average Price Data",
+   "asOf": "2026-10",
+   "covers": "eggs, milk, white bread and ground beef"
+  },
+  {
+   "id": "shelf",
+   "label": "typical US big-box shelf prices",
+   "asOf": "2026-11",
+   "covers": "the rest"
+  }
+ ],
  "items": [
   {
    "id": "milk-gal",

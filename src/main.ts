@@ -1,7 +1,7 @@
 import './style.css';
 import type { Cart, CountryData, CountryEntry } from './types';
 import { randomSeed, rngFromSeed } from './rng';
-import { generateCart, itemCount, possibleRange, unitCount } from './cart';
+import { generateCart, itemCount, possibleRange, shapeOf } from './cart';
 import { readGuess, scoreGuess, type GuessProblem } from './score';
 import { money as makeMoney, type Money } from './format';
 import { dropItems, landingDelay, reducedMotion } from './drop';
@@ -9,8 +9,9 @@ import { buildReceipt, summary } from './receipt';
 import { renderList } from './list';
 import { outcomeLine, type Stats } from './stats';
 import { applyPageCopy, copy, UI_LOCALE } from './copy';
-import { loadPlayed, loadStats, markPlayed, saveStats, statsKey } from './storage';
+import { loadCountryPref, loadPlayed, loadStats, markPlayed, saveCountryPref, saveStats, statsKey } from './storage';
 import { formatHash, parseHash } from './route';
+import { loadCountry, loadRegistry, pickCountry } from './country';
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -39,7 +40,10 @@ const outcome = $<HTMLParagraphElement>('outcome');
 const currencyName = $<HTMLSpanElement>('currency-name');
 const source = $<HTMLParagraphElement>('source');
 const hint = $<HTMLParagraphElement>('hint');
+const shopIn = $<HTMLParagraphElement>('shop-in');
+const picker = $<HTMLSelectElement>('country');
 
+let registry: CountryEntry[] = [];
 let country: CountryData;
 let money: Money;
 let seed = '';
@@ -113,9 +117,9 @@ async function startRound(newSeed: string, push = false) {
   input.disabled = true;
   check.disabled = true;
   setError('');
-  renderList(list, cart.lines, reducedMotion() ? undefined : landingDelay);
+  renderList(list, cart.lines, country.locale, reducedMotion() ? undefined : landingDelay);
 
-  await dropItems(pile, stickers, cart.lines, rngFromSeed(`${seed}:pile`), BASE);
+  await dropItems(pile, stickers, cart.lines, rngFromSeed(`${seed}:pile`), BASE, country.locale);
   if (thisRound !== round) return;
 
   phase = 'guessing';
@@ -181,7 +185,7 @@ form.addEventListener('submit', (e) => {
   // A typo like an extra zero would sink the average for good, so question any
   // guess no cart this size could cost. Checking the same amount again keeps it.
   const lines = cart?.lines ?? [];
-  const range = possibleRange(country.items, lines.length, unitCount(lines));
+  const range = possibleRange(country.items, shapeOf(lines));
   const count = itemCount(lines);
   const outside = guess > range.max || guess < range.min;
   if (outside && warnedFor !== input.value) {
@@ -236,21 +240,47 @@ window.addEventListener('storage', (e) => {
   if (country && e.key === statsKey(country.country)) renderTally();
 });
 
-window.addEventListener('hashchange', () => {
-  const route = parseHash(location.hash);
-  if (route && route.seed !== seed) void startRound(route.seed);
-});
-
-async function boot() {
-  applyPageCopy();
+/** "Slovakia", from the browser's own region names in the UI language, else the registry's name. */
+function countryName(entry: CountryEntry): string {
   try {
-    const registry = (await (await fetch(`${BASE}data/countries.json`)).json()) as CountryEntry[];
-    const entry = registry.find((c) => c.code === 'us') ?? registry[0];
-    country = (await (await fetch(`${BASE}data/${entry.file}`)).json()) as CountryData;
+    return new Intl.DisplayNames(UI_LOCALE, { type: 'region' }).of(entry.code.toUpperCase()) ?? entry.name;
   } catch {
-    status.textContent = copy.status.loadFailed;
-    return;
+    return entry.name;
   }
+}
+
+/** The "Shopping in" picker; with only one shop there's nothing to pick. */
+function renderPicker() {
+  picker.replaceChildren(...registry.map((entry) => new Option(countryName(entry), entry.code)));
+  shopIn.hidden = registry.length < 2;
+}
+
+const monthOf = (asOf: string) =>
+  new Date(`${asOf}-01T00:00:00`).toLocaleDateString(UI_LOCALE, { month: 'long', year: 'numeric' });
+
+/** The footer's credit, one source after another, each with its month (and licence, where it asks for credit). */
+function renderSources() {
+  const say = copy.sources;
+  const parts: (Node | string)[] = [say.lead];
+  country.sources.forEach((s, i) => {
+    if (i > 0) parts.push(say.between);
+    if (s.url) {
+      const a = document.createElement('a');
+      a.href = s.url;
+      a.textContent = s.label;
+      parts.push(a);
+    } else {
+      parts.push(s.label);
+    }
+    parts.push(say.detail(monthOf(s.asOf), s.covers) + (s.license ? say.license(s.license) : ''));
+  });
+  parts.push(say.end, ...country.sources.flatMap((s) => (s.note ? [` ${s.note}`] : [])));
+  source.replaceChildren(...parts);
+}
+
+/** Set the page up for a country's shop: its currency on the tag, its sources, its tally. */
+function applyCountry(data: CountryData) {
+  country = data;
   money = makeMoney(country.locale, country.currency);
   symbol.textContent = money.symbol;
   // The placeholder is written the country's way: "0.00" in the US, "0,00" in Slovakia.
@@ -261,13 +291,64 @@ async function boot() {
     .find((p) => p.type === 'currency')?.value;
   currencyName.textContent = name ? copy.currencyName(name) : '';
   document.body.classList.toggle('symbol-after', !money.symbolFirst);
-  const asOf = new Date(`${country.asOf}-01T00:00:00`).toLocaleDateString(UI_LOCALE, {
-    month: 'long',
-    year: 'numeric',
-  });
-  source.textContent = copy.sources(asOf, country.source);
+  document.body.dataset.country = country.country;
+  picker.value = country.country;
+  renderSources();
   renderTally();
-  void startRound(parseHash(location.hash)?.seed ?? randomSeed());
+}
+
+let opening = 0;
+/** Switch to another country's shop. False if its price list didn't load, or another switch overtook this one. */
+async function openCountry(entry: CountryEntry): Promise<boolean> {
+  if (country?.country === entry.code) return true;
+  const ticket = ++opening;
+  try {
+    const data = await loadCountry(BASE, entry);
+    if (ticket !== opening) return false;
+    applyCountry(data);
+    return true;
+  } catch {
+    if (ticket === opening) status.textContent = copy.status.loadFailed;
+    return false;
+  }
+}
+
+picker.addEventListener('change', async () => {
+  const entry = registry.find((c) => c.code === picker.value);
+  if (!entry) return;
+  saveCountryPref(entry.code);
+  if (await openCountry(entry)) void startRound(randomSeed(), true);
+  else if (country) picker.value = country.country;
+});
+
+// Back, Forward, or a pasted link: open that cart, in its country.
+window.addEventListener('hashchange', async () => {
+  const route = parseHash(location.hash);
+  if (!route || !country) return;
+  // A link to a country this shop doesn't have yet plays its seed here, where we are.
+  const entry = registry.find((c) => c.code === route.country);
+  const moved = !!entry && entry.code !== country.country;
+  if (moved && !(await openCountry(entry))) return;
+  if (moved || route.seed !== seed) void startRound(route.seed);
+});
+
+async function boot() {
+  applyPageCopy();
+  try {
+    registry = await loadRegistry(BASE);
+  } catch {
+    status.textContent = copy.status.loadFailed;
+    return;
+  }
+  renderPicker();
+  const route = parseHash(location.hash);
+  const entry = pickCountry(registry, {
+    route,
+    saved: loadCountryPref(),
+    languages: navigator.languages?.length ? navigator.languages : [navigator.language],
+  });
+  if (!(await openCountry(entry))) return;
+  void startRound(route?.seed ?? randomSeed());
 }
 
 void boot();

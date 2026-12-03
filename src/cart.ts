@@ -8,6 +8,18 @@ export function roundCents(n: number): number {
   return Math.round(n * 100) / 100;
 }
 
+/** A weighed good, sold by the kilo (or pound) at the counter. */
+export const isWeighed = (item: Item): boolean => !!item.weights?.length;
+
+/**
+ * What a line costs. A weighed line is worked in whole cents and grams, like a
+ * deli scale, so 0.25 kg at 7.54/kg is 1.89 and not a float's 1.88.
+ */
+export function lineTotal(item: Item, qty: number): number {
+  if (!isWeighed(item)) return roundCents(item.price * qty);
+  return Math.round((Math.round(item.price * 100) * Math.round(qty * 1000)) / 1000) / 100;
+}
+
 /**
  * Pick 6–14 distinct items. Each pick first chooses a category (weighted
  * towards categories not yet in the cart, so carts feel like a real shop),
@@ -50,12 +62,18 @@ export function generateCart(items: Item[], rng: Rng): Cart {
     used.add(item.id);
     catCount.set(cat, (catCount.get(cat) ?? 0) + 1);
 
-    // Most items come singly; extra units get rarer.
-    const max = Math.max(1, item.maxQty);
     let qty = 1;
-    while (qty < max && rng() < 0.35) qty++;
+    if (isWeighed(item)) {
+      // Weighed goods: one of the weights a shopper asks for at the counter.
+      const weights = item.weights!;
+      qty = weights[Math.floor(rng() * weights.length)];
+    } else {
+      // Most items come singly; extra units get rarer.
+      const max = Math.max(1, item.maxQty);
+      while (qty < max && rng() < 0.35) qty++;
+    }
 
-    lines.push({ item, qty, lineTotal: roundCents(item.price * qty) });
+    lines.push({ item, qty, lineTotal: lineTotal(item, qty) });
   }
 
   const total = roundCents(lines.reduce((s, l) => s + l.lineTotal, 0));
@@ -63,28 +81,50 @@ export function generateCart(items: Item[], rng: Rng): Cart {
 }
 
 /**
- * The cheapest and dearest any cart of `lines` different items and `units`
- * units could be, from the price list alone. A cart never holds the same item
- * twice, so the floor is the `lines` cheapest items, one each, plus every extra
- * unit at the cheapest price; the ceiling is the same from the dear end. It
- * uses only what the player can see (how many items, how many units), so it can
- * question a guess without hinting at this cart's real total.
+ * What the player can see of a line: how much of something, and whether it was
+ * weighed. Not which item it is, so a bound built from it can't give the total away.
  */
-export function possibleRange(items: Item[], lines: number, units: number): { min: number; max: number } {
-  const prices = items.map((i) => i.price).sort((a, b) => a - b);
-  if (prices.length === 0) return { min: 0, max: 0 };
-  const k = Math.min(lines, prices.length);
-  const extra = Math.max(0, units - k);
-  const sum = (ps: number[]) => ps.reduce((s, p) => s + p, 0);
-  return {
-    min: roundCents(sum(prices.slice(0, k)) + extra * prices[0]),
-    max: roundCents(sum(prices.slice(-k)) + extra * prices[prices.length - 1]),
-  };
+export interface LineShape {
+  qty: number;
+  weighed: boolean;
 }
 
-/** Units bought: pounds for "per lb" items, pieces or packs otherwise. This is what prices multiply by. */
-export function unitCount(lines: CartLine[]): number {
-  return lines.reduce((n, l) => n + l.qty, 0);
+export const shapeOf = (lines: CartLine[]): LineShape[] => lines.map((l) => ({ qty: l.qty, weighed: isWeighed(l.item) }));
+
+/**
+ * The cheapest and dearest any cart of this shape could be, from the price
+ * list alone, so a guess can be questioned without hinting at the real total.
+ *
+ * Counted lines: a cart never holds the same item twice, so the floor is the
+ * k cheapest items, one each, plus every extra unit at the cheapest price; the
+ * ceiling is the same from the dear end. Weighed lines: each weight at the
+ * cheapest or dearest price per kilo, worked like the scale works it.
+ */
+export function possibleRange(items: Item[], shape: LineShape[]): { min: number; max: number } {
+  const counted = shape.filter((l) => !l.weighed);
+  const weighed = shape.filter((l) => l.weighed);
+  let min = 0;
+  let max = 0;
+
+  const prices = items.filter((i) => !isWeighed(i)).map((i) => i.price).sort((a, b) => a - b);
+  if (counted.length > 0 && prices.length > 0) {
+    const k = Math.min(counted.length, prices.length);
+    const extra = Math.max(0, counted.reduce((n, l) => n + l.qty, 0) - k);
+    const sum = (ps: number[]) => ps.reduce((s, p) => s + p, 0);
+    min += sum(prices.slice(0, k)) + extra * prices[0];
+    max += sum(prices.slice(-k)) + extra * prices[prices.length - 1];
+  }
+
+  const byKilo = items.filter(isWeighed).sort((a, b) => a.price - b.price);
+  if (weighed.length > 0 && byKilo.length > 0) {
+    const [cheapest, dearest] = [byKilo[0], byKilo[byKilo.length - 1]];
+    for (const l of weighed) {
+      min += lineTotal(cheapest, l.qty);
+      max += lineTotal(dearest, l.qty);
+    }
+  }
+
+  return { min: roundCents(min), max: roundCents(max) };
 }
 
 /** Things in the cart as a shopper counts them: 3 lb of bananas is one item, four lemons are four. */

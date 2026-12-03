@@ -1,5 +1,7 @@
 import type { CartLine } from './types';
 import type { Rng } from './rng';
+import { isWeighed } from './cart';
+import { amountLabel } from './list';
 
 /** Item size as a fraction of the stage width. The stage is 4:3, like cart.svg. */
 export const ITEM_SIZE = 0.16;
@@ -63,13 +65,14 @@ export function pileSlots(n: number, rng: Rng): Slot[] {
   return slots;
 }
 
-function renderItem(line: CartLine, slot: Slot, base: string): HTMLElement {
+function renderItem(line: CartLine, slot: Slot, base: string, locale: string): HTMLElement {
   const el = document.createElement('div');
   el.className = 'item';
   el.style.left = `${slot.x * 100}%`;
   el.style.top = `${slot.y * 100}%`;
   el.style.setProperty('--rot', `${slot.rot.toFixed(1)}deg`);
-  const label = line.qty > 1 ? `${line.item.name}, ${line.qty}` : line.item.name;
+  const amount = amountLabel(line, locale);
+  const label = amount ? `${line.item.name}, ${amount}` : line.item.name;
   el.setAttribute('role', 'img');
   el.setAttribute('aria-label', label);
   el.title = label;
@@ -127,13 +130,15 @@ export async function dropItems(
   lines: CartLine[],
   rng: Rng,
   base: string,
+  locale: string,
 ): Promise<void> {
   pile.replaceChildren();
   const slots = pileSlots(lines.length, rng);
-  const els = lines.map((line, i) => renderItem(line, slots[i], base));
+  const els = lines.map((line, i) => renderItem(line, slots[i], base, locale));
   pile.append(...els);
+  // A ×N sticker counts packs and pieces; a weighed line is one bag off the counter.
   stickers.replaceChildren(
-    ...lines.flatMap((line, i) => (line.qty > 1 ? [renderSticker(line, slots[i], i)] : [])),
+    ...lines.flatMap((line, i) => (!isWeighed(line.item) && line.qty > 1 ? [renderSticker(line, slots[i], i)] : [])),
   );
   if (reducedMotion()) return;
 

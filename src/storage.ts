@@ -8,6 +8,7 @@ import type { Stats } from './stats';
 const PREFIX = 'how-much-is-the-cart';
 
 export const statsKey = (country: string) => `${PREFIX}:stats:${country}`;
+const countryKey = `${PREFIX}:country`;
 export const playedKey = (country: string) => `${PREFIX}:played:${country}`;
 
 /** How many played carts to remember. Older ones may count again, which is harmless. */
@@ -27,6 +28,16 @@ function write(key: string, value: unknown): void {
   } catch {
     /* storage blocked or full: it just won't persist */
   }
+}
+
+/** The country the player picked last, if they ever did. */
+export function loadCountryPref(): string | null {
+  const code = read(countryKey);
+  return typeof code === 'string' ? code : null;
+}
+
+export function saveCountryPref(code: string): void {
+  write(countryKey, code);
 }
 
 export function loadStats(country: string): Stats {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { generateCart, MAX_ITEMS, MIN_ITEMS, possibleRange, unitCount } from '../src/cart';
+import { generateCart, MAX_ITEMS, MIN_ITEMS, possibleRange, shapeOf } from '../src/cart';
 import { rngFromSeed } from '../src/rng';
 import { CATEGORIES, type CountryData, type CountryEntry, type Item } from '../src/types';
 
@@ -40,8 +40,36 @@ for (const entry of registry) {
       expect(country.locale).toBe(entry.locale);
       expect(Intl.supportedValuesOf('currency')).toContain(country.currency);
       expect(Intl.NumberFormat.supportedLocalesOf([country.locale])).toEqual([country.locale]);
-      expect(country.asOf).toMatch(/^\d{4}-(0[1-9]|1[0-2])$/);
-      expect(country.source.length).toBeGreaterThan(0);
+    });
+
+    it('credits its sources, each with a month', () => {
+      const sources = country.sources;
+      expect(sources.length).toBeGreaterThan(0);
+      expect(new Set(sources.map((s) => s.id)).size).toBe(sources.length);
+      for (const s of sources) {
+        expect(s.label.trim(), s.id).not.toBe('');
+        expect(s.asOf, s.id).toMatch(/^\d{4}-(0[1-9]|1[0-2])$/);
+        if (s.url) expect(s.url, s.id).toMatch(/^https:\/\//);
+        // With more than one source, the footer has to say which items each one covers.
+        if (sources.length > 1) expect(s.covers, s.id).toBeTruthy();
+      }
+    });
+
+    it('ties every refreshable price to a source, and weighs only per-unit goods', () => {
+      const ids = new Set(country.sources.map((s) => s.id));
+      for (const i of items) {
+        const where = `${entry.code}/${i.id}`;
+        if (i.ref) {
+          expect(ids, `${where} ref.src`).toContain(i.ref.src);
+          expect(i.ref.code.trim(), where).not.toBe('');
+          if (i.ref.factor !== undefined) expect(i.ref.factor, where).toBeGreaterThan(0);
+        }
+        if (i.weights) {
+          expect(i.unit, where).toMatch(/^per \S+$/);
+          expect(i.weights.length, where).toBeGreaterThan(0);
+          for (const w of i.weights) expect(w > 0 && Number.isFinite(w), `${where} weight ${w}`).toBe(true);
+        }
+      }
     });
 
     it(`has at least ${MIN_CATALOG} well-formed items with unique ids`, () => {
@@ -73,7 +101,7 @@ for (const entry of registry) {
         const cart = generateCart(items, rngFromSeed(`${entry.code}-${s}`));
         expect(cart.lines.length).toBeGreaterThanOrEqual(MIN_ITEMS);
         expect(cart.lines.length).toBeLessThanOrEqual(MAX_ITEMS);
-        const { min, max } = possibleRange(items, cart.lines.length, unitCount(cart.lines));
+        const { min, max } = possibleRange(items, shapeOf(cart.lines));
         expect(cart.total).toBeGreaterThanOrEqual(min);
         expect(cart.total).toBeLessThanOrEqual(max);
       }

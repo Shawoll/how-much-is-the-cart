@@ -14,9 +14,9 @@ v1 has US prices only. Later versions will add other countries' carts and real p
 
 ## Prices
 
-`public/data/us.json` holds about 75 everyday items. Eggs, milk, white bread and ground beef use BLS Average Price Data (October 2026). The rest are typical US big-box shelf prices. The `asOf` and `source` fields show in the page footer.
+`public/data/us.json` holds about 75 everyday items. Eggs, milk, white bread and ground beef use BLS Average Price Data (October 2026). The rest are typical US big-box shelf prices (November 2026). The file's `sources` list, with each source's month, is printed in the page footer.
 
-To add a country, add `public/data/xx.json` with the same shape and a line in `public/data/countries.json`.
+To add a country, add `public/data/xx.json` with the same shape and a line in `public/data/countries.json`. Its `sources` list says where the prices come from and for which month (the footer prints it). `npm test` checks every country's list, including that every item has its drawing.
 
 Each item can have `art` (a hand-drawn SVG in `public/art/items/`) or `photo` (a product photo). All 75 US items are drawn, each as it's sold (the bag, sack or pack the price is for). An item added without either falls back to its emoji, outlined in ink to match the drawings.
 

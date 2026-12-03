@@ -21,6 +21,7 @@ export const copy = {
     title: 'How much is the cart?',
     heading: 'How much is the cart?',
     lede: 'Watch what lands in the cart, then guess the total.',
+    shopIn: 'Shopping in',
     listTitle: 'In the cart',
     guessLabel: 'Your guess for the whole cart',
     check: 'Check',
@@ -62,7 +63,14 @@ export const copy = {
   linkCopied: 'Link copied',
   linkCopiedAnnounce: 'Link copied.',
 
-  sources: (asOf: string, source: string) => `Prices as of ${asOf}. ${source}.`,
+  /** The footer's credit: "Prices: BLS Average Price Data, October 2026, for eggs…; typical US shelf prices, November 2026, for the rest." */
+  sources: {
+    lead: 'Prices: ',
+    detail: (month: string, covers?: string) => (covers ? `, ${month}, for ${covers}` : `, ${month}`),
+    license: (license: string) => ` (${license})`,
+    between: '; ',
+    end: '.',
+  },
 
   receipt: {
     label: 'Receipt',

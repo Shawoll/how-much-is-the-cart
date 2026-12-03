@@ -34,7 +34,9 @@ A small browser game. A shopping cart fills up with 6–14 everyday groceries. T
 ## Capabilities and Constraints
 
 - Static site: Vite + plain TypeScript, no runtime dependencies, deployed to GitHub Pages under `/how-much-is-the-cart/` by `.github/workflows/deploy.yml`. There is no backend, no accounts and no tracking, and future work must keep it that way.
-- Price data lives in `public/data/<country>.json` (country, currency, locale, asOf, source, items). `public/data/countries.json` is the registry. Items carry `unit`, `price`, `emoji`, `category`, `maxQty` and optional `art` (hand-drawn SVG) or `photo` (takes priority).
+- Price data lives in `public/data/<country>.json` (country, currency, locale, sources, items). `public/data/countries.json` is the registry. Each source has a label, the month its prices are for (`asOf`), and optionally a URL, a licence, which items it covers, and a note. Items carry `unit`, `price`, `emoji`, `category`, `maxQty` and optional `art` (hand-drawn SVG) or `photo` (takes priority). Weighed goods ("per kg") carry `weights`, the amounts a shopper asks for at the counter (one is picked per cart). An item can carry `ref` (source id, series code, and a `factor` that turns a per-kg or per-litre price into the pack price) so its price can be refreshed from that source, and `localName`, the source's own name for it.
+- Money is written the way the cart's country writes it ("5,59 €"); everything said in words (sentences, percents, dates) is in the UI language, English, from one strings table (`src/copy.ts`).
+- A cart's link is `#c=<country>&seed=<seed>`; a link with no country is a US cart, as every v1 link was.
 - Seeds must stay deterministic: the same seed always produces the same cart and pile.
 - A round must stay fast: well under a minute, with no sign-up and no tutorial.
 - v1 is US only (USD, en-US).
