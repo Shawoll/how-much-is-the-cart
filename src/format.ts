@@ -1,3 +1,5 @@
+import { UI_LOCALE } from './copy';
+
 export interface Money {
   format(n: number): string;
   /** Currency symbol on its own, e.g. "$". */
@@ -18,6 +20,7 @@ export function money(locale: string, currency: string): Money {
   };
 }
 
-export function percent(fraction: number, locale: string): string {
+/** A share in words, so in the UI language ("12%"), whatever country the cart is from. */
+export function percent(fraction: number, locale = UI_LOCALE): string {
   return new Intl.NumberFormat(locale, { style: 'percent', maximumFractionDigits: 0 }).format(fraction);
 }

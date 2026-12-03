@@ -1,0 +1,121 @@
+/**
+ * Every word the page says, in one place, so a translation is a new table
+ * rather than a hunt through the code.
+ *
+ * Two locales are in play. Money is written the way the cart's country writes
+ * it (`country.locale`: "5,59 €", "1 042,50 Kč"), because that's how the player
+ * reads prices and types a guess. Everything said in words (sentences, percents,
+ * dates, the currency's name) is in the UI language below.
+ */
+export const UI_LOCALE = 'en';
+
+const plurals = new Intl.PluralRules(UI_LOCALE);
+const plural = (n: number, one: string, other: string) => (plurals.select(n) === 'one' ? one : other);
+
+/** "1 item", "12 items". */
+const items = (n: number) => `${n} ${plural(n, 'item', 'items')}`;
+
+export const copy = {
+  /** Static page text, keyed by the `data-copy` attribute in index.html. */
+  page: {
+    title: 'How much is the cart?',
+    heading: 'How much is the cart?',
+    lede: 'Watch what lands in the cart, then guess the total.',
+    listTitle: 'In the cart',
+    guessLabel: 'Your guess for the whole cart',
+    check: 'Check',
+    hint: 'Score: 100 if exact, 0 at 50% off.',
+    skip: 'Skip this cart',
+    next: 'Next cart',
+    copyLink: 'Copy link to this cart',
+    cartLabel: 'Cart',
+  },
+
+  /** Beside the guess, read out but not shown: the currency's name in words. */
+  currencyName: (name: string) => `, in ${name}`,
+
+  tally: {
+    none: 'No carts guessed yet.',
+    summary: (best: number, average: number, count: number) =>
+      `Best ${best}. Average ${average} over ${count === 1 ? 'one cart' : `${count} carts`}, in this browser.`,
+  },
+
+  status: {
+    filling: 'Filling the cart…',
+    loadFailed: 'The price list didn’t load. Reload the page to try again.',
+    ready: (count: number) => `${items(count)} in the cart. What’s the total?`,
+    replay: (count: number) => `${items(count)} in the cart. You’ve played it before, so this guess won’t count.`,
+  },
+
+  /** What to say when a guess doesn't read as an amount: name the slip, then show the shape. */
+  problem: {
+    negative: (example: string) => `A cart can’t cost less than nothing. Type an amount, like ${example}.`,
+    letters: (example: string) => `Just the digits, like ${example}.`,
+    separators: (example: string) => `Check the commas and dots: an amount reads like ${example}.`,
+    empty: (example: string) => `Type an amount, like ${example}.`,
+  },
+
+  /** A guess no cart of this size could cost. */
+  outOfRange: (guess: string, count: number, bound: string, tooHigh: boolean) =>
+    `${guess} for ${items(count)}? ${tooHigh ? `Even the dearest cart this size is ${bound}.` : `Even the cheapest cart this size is ${bound}.`} Check again to keep it.`,
+
+  linkCopied: 'Link copied',
+  linkCopiedAnnounce: 'Link copied.',
+
+  sources: (asOf: string, source: string) => `Prices as of ${asOf}. ${source}.`,
+
+  receipt: {
+    label: 'Receipt',
+    store: 'The Cart Market',
+    cart: (seed: string) => `Cart ${seed}`,
+    reprint: '** Reprint **',
+    reprintNote: 'Played before, not counted',
+    count: items,
+    total: 'Total',
+    guess: 'Your guess',
+    rule: 'Score: 100 if exact, 0 at 50% off.',
+    thanks: 'Thank you for shopping',
+  },
+
+  tiers: {
+    Bullseye: 'Bullseye',
+    Close: 'Close',
+    Ballpark: 'Ballpark',
+    'Way off': 'Way off',
+  },
+
+  /** How far off, in money first (that's what you'd feel at the till), then as a share. */
+  verdict: {
+    exact: 'Right on the money.',
+    tiny: (gap: string, under: boolean) => `Just ${gap} ${under ? 'under' : 'over'}.`,
+    off: (gap: string, under: boolean, percent: string) => `${gap} ${under ? 'under' : 'over'}, ${percent} off.`,
+  },
+
+  /** The pen's margin note: which line the money went on. */
+  lesson: (name: string, amount: string, share: string) => `${name} took the biggest bite: ${amount}, ${share} of the cart.`,
+
+  /** One sentence for screen readers once the receipt is graded. */
+  summary: (total: string, guess: string, score: number, tier: string, verdict: string, lesson: string) =>
+    `Total ${total}. You guessed ${guess}. ${score} out of 100, ${tier}. ${verdict} ${lesson}`.trim(),
+
+  /** What the round did to the tally, in pencil under the receipt. */
+  outcome: {
+    notCounted: 'Played before, so this one doesn’t count.',
+    first: (score: number) => `Your first cart: ${score}. Every first guess at a cart counts.`,
+    newBest: (score: number) => `New best: ${score}. `,
+    holds: (now: number) => `Average holds at ${now}`,
+    moved: (was: number, now: number) => `Average ${now > was ? 'up' : 'down'} from ${was} to ${now}`,
+    over: (average: string, count: number) => `${average} over ${count} carts.`,
+  },
+};
+
+export type PageKey = keyof typeof copy.page;
+
+/** Fill the page's static text from the table (index.html keeps the English as its no-JS fallback). */
+export function applyPageCopy(root: ParentNode = document): void {
+  document.title = copy.page.title;
+  for (const node of root.querySelectorAll<HTMLElement>('[data-copy]')) {
+    const key = node.dataset.copy as PageKey;
+    if (key in copy.page) node.textContent = copy.page[key];
+  }
+}

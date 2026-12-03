@@ -30,8 +30,8 @@
       </filter>
     </svg>
     <header class="masthead">
-      <h1>How much is the cart?</h1>
-      <p class="lede">Watch what lands in the cart, then guess the total.</p>
+      <h1 data-copy="heading">How much is the cart?</h1>
+      <p class="lede" data-copy="lede">Watch what lands in the cart, then guess the total.</p>
       <p class="tally" id="tally"></p>
     </header>
 
@@ -43,30 +43,30 @@
       </div>
 
       <section class="list" aria-labelledby="list-title">
-        <h2 class="list-title" id="list-title">In the cart</h2>
+        <h2 class="list-title" id="list-title" data-copy="listTitle">In the cart</h2>
         <ul class="list-lines" id="list"></ul>
       </section>
 
       <div class="checkout">
         <p class="status" id="status" aria-live="polite" tabindex="-1"></p>
         <form class="tag" id="guess-form" novalidate>
-          <label for="guess">Your guess for the whole cart<span class="visually-hidden" id="currency-name"></span></label>
+          <label for="guess"><span data-copy="guessLabel">Your guess for the whole cart</span><span class="visually-hidden" id="currency-name"></span></label>
           <div class="tag-row">
             <span class="field">
               <span class="symbol" id="symbol" aria-hidden="true">$</span>
               <input id="guess" name="guess" inputmode="decimal" enterkeyhint="go" autocomplete="off" spellcheck="false" placeholder="0.00" aria-describedby="hint error" disabled />
             </span>
-            <button type="submit" id="check" disabled>Check</button>
-            <p class="hint" id="hint" hidden>Score: 100 if exact, 0 at 50% off.</p>
+            <button type="submit" id="check" data-copy="check" disabled>Check</button>
+            <p class="hint" id="hint" data-copy="hint" hidden>Score: 100 if exact, 0 at 50% off.</p>
           </div>
           <p class="error" id="error" role="alert"></p>
         </form>
-        <button type="button" class="link skip" id="skip">Skip this cart</button>
+        <button type="button" class="link skip" id="skip" data-copy="skip">Skip this cart</button>
         <div class="receipt-slot" id="receipt-slot"></div>
         <p class="outcome" id="outcome"></p>
         <div class="after" id="after" hidden>
-          <button type="button" class="next" id="next">Next cart</button>
-          <button type="button" class="link copy" id="copy-after">Copy link to this cart</button>
+          <button type="button" class="next" id="next" data-copy="next">Next cart</button>
+          <button type="button" class="link copy" id="copy-after" data-copy="copyLink">Copy link to this cart</button>
         </div>
         <p class="visually-hidden" id="announce" aria-live="polite"></p>
         <p class="visually-hidden" id="copied" role="status"></p>
@@ -75,7 +75,7 @@
 
     <footer class="colophon">
       <p class="source" id="source"></p>
-      <p class="share">Cart <span id="cart-id"></span>. <button type="button" class="link copy" id="copy-link">Copy link to this cart</button></p>
+      <p class="share"><span data-copy="cartLabel">Cart</span> <span id="cart-id"></span>. <button type="button" class="link copy" id="copy-link" data-copy="copyLink">Copy link to this cart</button></p>
     </footer>
 
     <script type="module" src="/src/main.ts"></script>

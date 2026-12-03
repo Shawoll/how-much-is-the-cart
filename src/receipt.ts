@@ -4,13 +4,13 @@ import type { Money } from './format';
 import { percent } from './format';
 import { TIER_FLOORS, type ScoreResult } from './score';
 import { reducedMotion } from './drop';
+import { copy } from './copy';
 
 export interface ReceiptInput {
   cart: Cart;
   guess: number;
   result: ScoreResult;
   money: Money;
-  locale: string;
   seed: string;
   /** Played this cart before: graded, but not counted in the stats. */
   replay?: boolean;
@@ -28,27 +28,33 @@ function el<K extends keyof HTMLElementTagNameMap>(
 }
 
 /** One sentence for screen readers once the receipt is graded. */
-export function summary(input: Pick<ReceiptInput, 'cart' | 'guess' | 'result' | 'money' | 'locale'>): string {
-  const { cart, guess, result, money, locale } = input;
-  return `Total ${money.format(cart.total)}. You guessed ${money.format(guess)}. ${result.score} out of 100, ${result.tier}. ${verdict(result, cart.total, guess, money, locale)} ${lesson(cart, money, locale)}`.trim();
+export function summary(input: Pick<ReceiptInput, 'cart' | 'guess' | 'result' | 'money'>): string {
+  const { cart, guess, result, money } = input;
+  return copy.summary(
+    money.format(cart.total),
+    money.format(guess),
+    result.score,
+    copy.tiers[result.tier],
+    verdict(result, cart.total, guess, money),
+    lesson(cart, money),
+  );
 }
 
 /** How far off, in money first (that's what you'd feel at the till), then as a share. */
-export function verdict(result: ScoreResult, total: number, guess: number, money: Money, locale: string): string {
+export function verdict(result: ScoreResult, total: number, guess: number, money: Money): string {
   const gap = Math.abs(guess - total);
-  if (gap < 0.005) return 'Right on the money.';
-  const side = guess < total ? 'under' : 'over';
+  if (gap < 0.005) return copy.verdict.exact;
+  const under = guess < total;
   const off = Math.abs(result.diff);
-  if (off < 0.005) return `Just ${money.format(gap)} ${side}.`;
-  return `${money.format(gap)} ${side}, ${percent(off, locale)} off.`;
+  if (off < 0.005) return copy.verdict.tiny(money.format(gap), under);
+  return copy.verdict.off(money.format(gap), under, percent(off));
 }
 
 /** The pen's margin note: which line the money went on. Empty for a one-line cart. */
-export function lesson(cart: Cart, money: Money, locale: string): string {
+export function lesson(cart: Cart, money: Money): string {
   const top = biggestLine(cart.lines);
   if (!top || cart.lines.length < 2 || cart.total <= 0) return '';
-  const share = percent(top.lineTotal / cart.total, locale);
-  return `${top.item.name} took the biggest bite: ${money.format(top.lineTotal)}, ${share} of the cart.`;
+  return copy.lesson(top.item.name, money.format(top.lineTotal), percent(top.lineTotal / cart.total));
 }
 
 const TIER_CLASS: Record<ScoreResult['tier'], string> = {
@@ -84,14 +90,14 @@ function stroke(className: string, d: string, viewBox: string, stretch = false):
 
 /** Build the receipt; returns it plus a function that plays the reveal. */
 export function buildReceipt(input: ReceiptInput): { node: HTMLElement; play: () => Promise<void> } {
-  const { cart, guess, result, money, locale, seed, replay } = input;
+  const { cart, guess, result, money, seed, replay } = input;
   const paper = el('article', 'receipt');
-  paper.setAttribute('aria-label', 'Receipt');
+  paper.setAttribute('aria-label', copy.receipt.label);
 
   const head = el('header', 'r-head');
-  head.append(el('p', 'r-store', 'The Cart Market'), el('p', 'r-meta', `Cart ${seed}`));
+  head.append(el('p', 'r-store', copy.receipt.store), el('p', 'r-meta', copy.receipt.cart(seed)));
   // Like a till's reprint: graded, but not counted.
-  if (replay) head.append(el('p', 'r-meta', '** Reprint **'), el('p', 'r-meta', 'Played before, not counted'));
+  if (replay) head.append(el('p', 'r-meta', copy.receipt.reprint), el('p', 'r-meta', copy.receipt.reprintNote));
   paper.append(head);
 
   const top = cart.lines.length > 1 ? biggestLine(cart.lines) : undefined;
@@ -123,11 +129,11 @@ export function buildReceipt(input: ReceiptInput): { node: HTMLElement; play: ()
   const totals = el('dl', 'r-totals');
   const totalValue = el('dd', 'r-total', money.format(0));
   totals.append(
-    el('dt', 'r-count', countLabel(itemCount(cart.lines))),
+    el('dt', 'r-count', copy.receipt.count(itemCount(cart.lines))),
     el('dd', 'r-count-gap'),
-    el('dt', 'r-total-label', 'Total'),
+    el('dt', 'r-total-label', copy.receipt.total),
     totalValue,
-    el('dt', undefined, 'Your guess'),
+    el('dt', undefined, copy.receipt.guess),
     el('dd', undefined, money.format(guess)),
   );
   paper.append(totals);
@@ -143,17 +149,17 @@ export function buildReceipt(input: ReceiptInput): { node: HTMLElement; play: ()
   }
   mark.append(ring, el('span', 'r-outof', '/100'));
   const words = el('div', 'r-words');
-  words.append(el('p', 'r-tier', result.tier), el('p', 'r-verdict', verdict(result, cart.total, guess, money, locale)));
-  const note = lesson(cart, money, locale);
+  words.append(el('p', 'r-tier', copy.tiers[result.tier]), el('p', 'r-verdict', verdict(result, cart.total, guess, money)));
+  const note = lesson(cart, money);
   if (note) words.append(el('p', 'r-note', note));
   grade.append(mark, words);
   paper.append(grade);
 
   const foot = el('footer', 'r-foot');
   foot.append(
-    el('p', undefined, 'Score: 100 if exact, 0 at 50% off.'),
-    el('p', undefined, TIER_FLOORS.map(([name, floor]) => `${name}\u00a0${floor}+`).join(', ')),
-    el('p', 'r-thanks', 'Thank you for shopping'),
+    el('p', undefined, copy.receipt.rule),
+    el('p', undefined, TIER_FLOORS.map(([tier, floor]) => `${copy.tiers[tier]}\u00a0${floor}+`).join(', ')),
+    el('p', 'r-thanks', copy.receipt.thanks),
   );
   paper.append(foot);
 
@@ -173,10 +179,6 @@ export function buildReceipt(input: ReceiptInput): { node: HTMLElement; play: ()
     paper.classList.add('is-graded');
   };
   return { node: paper, play };
-}
-
-function countLabel(n: number): string {
-  return n === 1 ? '1 item' : `${n} items`;
 }
 
 function countUp(node: HTMLElement, to: number, money: Money, ms: number): Promise<void> {

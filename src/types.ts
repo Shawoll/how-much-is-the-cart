@@ -1,12 +1,6 @@
-export type Category =
-  | 'dairy'
-  | 'bakery'
-  | 'produce'
-  | 'meat'
-  | 'pantry'
-  | 'snacks'
-  | 'drinks'
-  | 'household';
+export const CATEGORIES = ['dairy', 'bakery', 'produce', 'meat', 'pantry', 'snacks', 'drinks', 'household'] as const;
+
+export type Category = (typeof CATEGORIES)[number];
 
 export interface Item {
   id: string;

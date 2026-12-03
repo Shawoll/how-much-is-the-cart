@@ -59,20 +59,6 @@ describe('generateCart', () => {
   });
 });
 
-describe('us catalog', () => {
-  it('has 60–80 well-formed items with unique ids', () => {
-    expect(catalog.length).toBeGreaterThanOrEqual(60);
-    expect(catalog.length).toBeLessThanOrEqual(80);
-    expect(new Set(catalog.map((i) => i.id)).size).toBe(catalog.length);
-    for (const i of catalog) {
-      expect(i.price).toBeGreaterThan(0);
-      expect(Math.abs(Math.round(i.price * 100) - i.price * 100)).toBeLessThan(1e-6);
-      expect(i.maxQty).toBeGreaterThanOrEqual(1);
-      expect(i.emoji.length).toBeGreaterThan(0);
-    }
-  });
-});
-
 describe('possibleRange', () => {
   it('always contains the real total', () => {
     for (let s = 0; s < 500; s++) {

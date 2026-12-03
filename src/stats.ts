@@ -1,3 +1,5 @@
+import { copy } from './copy';
+
 /** Best and average scores, kept per country in this browser. */
 export interface Stats {
   best: number;
@@ -12,12 +14,12 @@ const average = (s: Stats) => Math.round(s.sum / s.count);
  * `after` is null when the round didn't count (a cart played before).
  */
 export function outcomeLine(before: Stats, after: Stats | null, score: number): string {
-  if (!after) return 'Played before, so this one doesn’t count.';
-  if (after.count === 1) return `Your first cart: ${score}. Every first guess at a cart counts.`;
+  const say = copy.outcome;
+  if (!after) return say.notCounted;
+  if (after.count === 1) return say.first(score);
   const was = average(before);
   const now = average(after);
-  const avg =
-    now === was ? `Average holds at ${now}` : `Average ${now > was ? 'up' : 'down'} from ${was} to ${now}`;
-  const best = score > before.best ? `New best: ${score}. ` : '';
-  return `${best}${avg} over ${after.count} carts.`;
+  const avg = now === was ? say.holds(now) : say.moved(was, now);
+  const best = score > before.best ? say.newBest(score) : '';
+  return `${best}${say.over(avg, after.count)}`;
 }
