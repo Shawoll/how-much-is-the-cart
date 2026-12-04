@@ -307,7 +307,7 @@ todayButton.addEventListener('click', () => {
 shareButton.addEventListener('click', async () => {
   if (!lastResult) return;
   const entry = registry.find((c) => c.code === country.country);
-  const text = shareText({ seed, country: entry ? countryName(entry) : country.country, result: lastResult });
+  const text = shareText({ seed, code: country.country, country: entry ? countryName(entry) : country.country, result: lastResult });
   try {
     if ((await shareResult(text, shareUrl())) !== 'copied') return;
     shareButton.textContent = copy.share.copied;
@@ -346,9 +346,20 @@ function countryName(entry: CountryEntry): string {
   }
 }
 
-/** The "Shopping in" picker; with only one shop there's nothing to pick. */
+/**
+ * The "Shopping in" picker; with only one shop there's nothing to pick. Each
+ * country carries its flag: where the browser lets a select's list be styled,
+ * the list shows them; elsewhere the picture is ignored and the list is names.
+ */
 function renderPicker() {
-  const options = registry.map((entry) => new Option(countryName(entry), entry.code));
+  const options = registry.map((entry) => {
+    const option = new Option(countryName(entry), entry.code);
+    const flag = new Image();
+    flag.src = BASE + entry.flag;
+    flag.alt = '';
+    option.prepend(flag);
+    return option;
+  });
   options.sort((a, b) => a.text.localeCompare(b.text, UI_LOCALE));
   picker.replaceChildren(...options);
   pickerWrap.hidden = registry.length < 2;

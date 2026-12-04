@@ -308,6 +308,79 @@ h1 {
   }
 }
 
+/* Where the browser lets a select's list be styled, it opens as a slip of the
+   pad: ruled, inked, each country on its own line beside its flag, the one
+   you're in written in ink weight. Elsewhere it's the system's list of names. */
+@supports (appearance: base-select) {
+  .shop-in select,
+  .shop-in select::picker(select) {
+    appearance: base-select;
+  }
+
+  /* One ruled line per country, on the pad's 2rem, or a fingertip's 44px on touch screens. */
+  .shop-in select {
+    --slip-line: var(--line);
+  }
+
+  /* The chevron is already drawn into the select's background. */
+  .shop-in select::picker-icon {
+    display: none;
+  }
+
+  .shop-in select::picker(select) {
+    margin-block: 0.4rem;
+    padding: 0;
+    border: 2.5px solid var(--ink);
+    border-radius: 0.5rem 0.7rem 0.45rem 0.65rem;
+    color: var(--ink);
+    background-color: var(--paper);
+    background-image: repeating-linear-gradient(180deg, transparent 0 calc(var(--slip-line) - 1px), var(--rule) calc(var(--slip-line) - 1px) var(--slip-line));
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+
+  .shop-in option {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    height: var(--slip-line);
+    padding: 0 1.1rem 0 0.6rem;
+    font-weight: 400;
+    line-height: var(--line);
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .shop-in option img {
+    flex: none;
+    width: 1.7rem;
+    height: auto;
+  }
+
+  .shop-in option:checked {
+    font-weight: 700;
+  }
+
+  .shop-in option::checkmark {
+    display: none;
+  }
+
+  /* The pointer gets the picker's own wash; the keyboard's place, the full tag yellow. */
+  .shop-in option:hover {
+    background-color: rgb(255 213 74 / 0.45);
+  }
+
+  .shop-in option:focus-visible {
+    background-color: var(--tag);
+    outline: none;
+  }
+
+  @media (pointer: coarse) {
+    .shop-in select {
+      --slip-line: 44px;
+    }
+  }
+}
+
 /* ---------- Counter: cart + checkout ---------- */
 
 /* Cart, then the list of what's in it, then the tag: read left to right on
