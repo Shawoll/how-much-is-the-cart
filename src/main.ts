@@ -3,21 +3,26 @@ import type { Cart, CountryData, CountryEntry } from './types';
 import { randomSeed, rngFromSeed } from './rng';
 import { generateCart, itemCount, possibleRange, shapeOf } from './cart';
 import { readGuess, scoreGuess, type GuessProblem, type ScoreResult } from './score';
-import { longDate, monthDay, money as makeMoney, type Money } from './format';
+import { longDate, monthDay, money as makeMoney, percent, type Money } from './format';
 import { dropItems, landingDelay, reducedMotion } from './drop';
 import { buildReceipt, summary } from './receipt';
 import { renderList } from './list';
 import { outcomeLine, type Stats } from './stats';
+import { appendHistory, lean, recentScores } from './history';
+import { renderTrend } from './trend';
 import { applyPageCopy, copy, UI_LOCALE } from './copy';
 import {
   dailyKey,
+  historyKey,
   loadCountryPref,
   loadDaily,
+  loadHistory,
   loadPlayed,
   loadStats,
   markPlayed,
   saveCountryPref,
   saveDaily,
+  saveHistory,
   saveStats,
   statsKey,
 } from './storage';
@@ -44,6 +49,7 @@ const next = $<HTMLButtonElement>('next');
 const afterRow = $<HTMLDivElement>('after');
 const copied = $<HTMLParagraphElement>('copied');
 const tally = $<HTMLParagraphElement>('tally');
+const trend = $<HTMLParagraphElement>('trend');
 const cartLabel = $<HTMLSpanElement>('cart-id');
 /** Copy link: in the footer, and beside Next cart once the receipt is out. */
 const copyButtons = [...document.querySelectorAll<HTMLButtonElement>('.copy')];
@@ -73,9 +79,14 @@ let lastResult: ScoreResult | null = null;
 function renderTally() {
   const s = loadStats(country.country);
   const days = streak(loadDaily(country.country), localDate());
-  tally.textContent =
-    (s.count === 0 ? copy.tally.none : copy.tally.summary(s.best, Math.round(s.sum / s.count), s.count)) +
-    (days > 0 ? ` ${copy.tally.streak(days)}` : '');
+  const history = loadHistory(country.country);
+  const leaning = lean(history);
+  const parts = [s.count === 0 ? copy.tally.none : copy.tally.summary(s.best, Math.round(s.sum / s.count), s.count)];
+  if (days > 0) parts.push(copy.tally.streak(days));
+  // Last, so it sits over the trend line it describes.
+  if (leaning) parts.push(leaning.way === 'none' ? copy.tally.noLean : copy.tally.lean(percent(leaning.by), leaning.way === 'high'));
+  tally.textContent = parts.join(' ');
+  renderTrend(trend, recentScores(history));
   // Until a cart has counted, the tag says how scoring works before the first guess.
   hint.hidden = s.count > 0;
 }
@@ -197,6 +208,7 @@ async function reveal(guess: number) {
   if (!replay) {
     after = { best: Math.max(before.best, result.score), sum: before.sum + result.score, count: before.count + 1 };
     saveStats(country.country, after);
+    saveHistory(country.country, appendHistory(loadHistory(country.country), { seed, score: result.score, diff: result.diff }));
     if (day && day === localDate()) {
       const records = recordDaily(loadDaily(country.country), day, result.score);
       saveDaily(country.country, records);
@@ -318,7 +330,8 @@ document.addEventListener('visibilitychange', () => {
 
 // Another tab finished a cart: keep this tab's tally in step with it.
 window.addEventListener('storage', (e) => {
-  if (country && (e.key === statsKey(country.country) || e.key === dailyKey(country.country))) {
+  const watched = country ? [statsKey, dailyKey, historyKey].map((key) => key(country.country)) : [];
+  if (e.key !== null && watched.includes(e.key)) {
     renderTally();
     renderToday();
   }
@@ -439,3 +452,13 @@ async function boot() {
 }
 
 void boot();
+
+// Once the game has loaded, it plays offline and installs like an app. Only in a
+// production build: in development a worker would serve stale files.
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register(`${BASE}sw.js`).catch(() => {
+      /* no worker (private mode, blocked): the game still plays online */
+    });
+  });
+}

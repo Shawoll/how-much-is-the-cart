@@ -5,13 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>How much is the cart?</title>
     <meta name="description" content="Watch a shopping cart fill up, then guess the total at the register." />
+    <meta name="theme-color" content="#f4f5ef" />
     <link rel="icon" href="/art/cart.svg" type="image/svg+xml" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Kalam:wght@300;400;700&display=swap"
-    />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="preload" href="/fonts/kalam-400-latin.woff2" as="font" type="font/woff2" crossorigin />
   </head>
   <body data-phase="dropping">
     <!-- Inks an emoji like the drawn items: a wobbly navy outline, the gloss toned down. -->
@@ -39,7 +37,10 @@
         </span>
         <button type="button" class="link today" id="today" data-copy="today">Today’s cart</button>
       </p>
-      <p class="tally" id="tally"></p>
+      <div class="tally">
+        <p id="tally"></p>
+        <p class="trend" id="trend" hidden></p>
+      </div>
     </header>
 
     <main class="counter">

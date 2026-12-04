@@ -15,6 +15,8 @@ const plural = (n: number, one: string, other: string) => (plurals.select(n) ===
 /** "1 item", "12 items". */
 const items = (n: number) => `${n} ${plural(n, 'item', 'items')}`;
 
+const lists = new Intl.ListFormat(UI_LOCALE, { type: 'conjunction' });
+
 export const copy = {
   /** Static page text, keyed by the `data-copy` attribute in index.html. */
   page: {
@@ -41,7 +43,16 @@ export const copy = {
     none: 'No carts guessed yet.',
     summary: (best: number, average: number, count: number) =>
       `Best ${best}. Average ${average} over ${count === 1 ? 'one cart' : `${count} carts`}, in this browser.`,
-    streak: (days: number) => `Daily streak: ${days} ${plural(days, 'day', 'days')}.`,
+    streak: (days: number) => `Daily streak: ${days}\u00a0${plural(days, 'day', 'days')}.`,
+    /** Which way the player's latest guesses tend to miss. */
+    lean: (percent: string, high: boolean) => `You tend to guess ${percent} ${high ? 'high' : 'low'}.`,
+    noLean: 'Your guesses don’t lean high or low.',
+  },
+  /** The trend line under the tally. */
+  trend: {
+    label: (count: number) => `Last ${count} scores`,
+    /** The line's name, read out and shown on hover. */
+    values: (scores: number[]) => `Oldest first: ${lists.format(scores.map(String))}.`,
   },
 
   /** The masthead's way to the daily cart, and what it says once it's played. */

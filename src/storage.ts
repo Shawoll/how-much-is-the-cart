@@ -1,5 +1,6 @@
 import type { Stats } from './stats';
 import type { DailyRecords } from './daily';
+import type { HistoryEntry } from './history';
 
 /**
  * Everything the game remembers lives in this browser's localStorage, per
@@ -12,6 +13,7 @@ export const statsKey = (country: string) => `${PREFIX}:stats:${country}`;
 const countryKey = `${PREFIX}:country`;
 export const playedKey = (country: string) => `${PREFIX}:played:${country}`;
 export const dailyKey = (country: string) => `${PREFIX}:daily:${country}`;
+export const historyKey = (country: string) => `${PREFIX}:history:${country}`;
 
 /** How many played carts to remember. Older ones may count again, which is harmless. */
 export const PLAYED_LIMIT = 500;
@@ -43,6 +45,20 @@ export function loadDaily(country: string): DailyRecords {
 
 export function saveDaily(country: string, records: DailyRecords): void {
   write(dailyKey(country), records);
+}
+
+/** Counted guesses in a country, oldest first. Entries that don't hold a seed, a score and a miss are dropped. */
+export function loadHistory(country: string): HistoryEntry[] {
+  const list = read(historyKey(country));
+  if (!Array.isArray(list)) return [];
+  const num = (n: unknown): n is number => typeof n === 'number' && Number.isFinite(n);
+  return list
+    .filter((e): e is HistoryEntry => !!e && typeof e === 'object' && typeof e.seed === 'string' && num(e.score) && num(e.diff))
+    .map(({ seed, score, diff }) => ({ seed, score, diff }));
+}
+
+export function saveHistory(country: string, history: HistoryEntry[]): void {
+  write(historyKey(country), history);
 }
 
 /** The country the player picked last, if they ever did. */

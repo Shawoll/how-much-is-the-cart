@@ -10,7 +10,8 @@ A small browser game. A shopping cart fills up with groceries, you guess the tot
 - Every cart comes from a seed in the URL (`#c=sk&seed=abc123`; a link with no country is a US cart), so you can send someone the exact cart you just played.
 - **Today's cart**: one cart per country per day that everyone gets, with a daily streak. Its link is the date (`#c=sk&seed=d-2026-12-04`).
 - Score: 100 for an exact guess, falling to 0 at 50% off. **Share result** sends your score without giving the total away.
-- Your best and average scores and your streak are kept per country, in this browser only.
+- Your best and average scores and your streak are kept per country, in this browser only. After five carts the tally tells you whether you tend to guess high or low, with a line of your latest scores.
+- Once it has loaded, it plays offline, and it installs like an app ("Add to Home Screen", or the install button in the address bar).
 
 ## Prices
 
@@ -34,6 +35,8 @@ npm run prices -- sk          # one country only
 
 `scripts/refresh-prices.ts` reads BLS, ŠÚ SR STATdata and ČSÚ DataStat (no API keys), moves each source to the newest month all of its series have published, and prints a table of changes. It only ever changes prices of items with a `ref`, never which items a list has, so every shared cart stays the same cart. If a source can't be read, or a series is missing, it writes nothing. Shelf prices without a `ref` are updated by hand.
 
+On the 25th of every month `.github/workflows/prices.yml` does this on GitHub: it runs the refresh and the tests and, if a price changed, opens (or updates) a `prices/YYYY-MM` pull request with the change table. Merging it deploys the new prices. It can also be run by hand from the Actions tab. For it to open pull requests, turn on **Allow GitHub Actions to create and approve pull requests** once (Settings → Actions → General → Workflow permissions). A failed run (a source down, a series gone) opens nothing, and GitHub emails the repo owner. GitHub pauses scheduled workflows in a public repo after 60 days without activity; re-enable it from the Actions tab.
+
 ### Adding a country
 
 Add `public/data/xx.json` with the same shape and a line in `public/data/countries.json`. Its `sources` list says where the prices come from and for which month. `npm test` checks every country's list: well-formed items, at least 30 of them, at least 3 in every category used (a cart picks a category first, so a smaller one would turn up in most carts), and a drawing for every item.
@@ -50,7 +53,13 @@ npm run build    # static site in dist/
 npm run preview  # serve dist/ under the Pages base path
 ```
 
-Built with Vite and plain TypeScript, with no runtime dependencies.
+Built with Vite and plain TypeScript, with no runtime dependencies. The fonts (Kalam and Courier Prime, SIL Open Font License) are served from `public/fonts/`, so the page asks nothing of any other site.
+
+### Offline and install
+
+`public/sw.js` is a hand-written service worker, registered only in production builds. The last step of `npm run build` (`scripts/precache.ts`) writes the list of every file in `dist/` into it, with a version taken from their contents, so the first visit keeps the whole game, every country included, and a deploy replaces it. The page and the price lists come from the network first (the stored copy after 3 s or offline); everything else from the stored copy. To try it, `npm run build && npm run preview`, load the page, stop the server and reload.
+
+`public/manifest.webmanifest` names the icons in `public/icons/`. The PNGs are rendered from `icon.svg` and `icon-maskable.svg` (the same drawing, kept inside the middle 80% for launchers that crop to a circle) by `sh scripts/icons.sh`, which uses headless Chrome.
 
 ## Deploy
 

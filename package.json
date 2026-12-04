@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build && node scripts/precache.ts",
     "preview": "vite preview",
     "test": "vitest run",
     "prices": "node scripts/refresh-prices.ts"

@@ -204,7 +204,7 @@ A cool, near-monochrome notebook (off-white paper, pale-blue rules, navy ink) wi
 ### Neutral
 - **Pad Paper** (`paper`): the page background, warm off-white. It is also the fill behind the cart's wheels and inside the tag's punch hole, so the paper shows through.
 - **Ruled Blue** (`rule`): the 1px horizontal ruling every 2rem across the page.
-- **Faded Ink** (`ink-soft`): secondary text such as the lede, tally, status line, footer, pack sizes in the cart list and the disabled button. It holds 4.5:1 even where text crosses a ruled line.
+- **Faded Ink** (`ink-soft`): secondary text such as the lede, tally, status line, footer, pack sizes in the cart list and the disabled button, and the trend line under the tally. It holds 4.5:1 even where text crosses a ruled line.
 - **Thermal White** (`thermal`): the receipt paper, a touch brighter than the pad so it reads as a separate sheet.
 - **Thermal Grey** (`thermal-ink`): receipt print, a faded violet-grey like real thermal ink, never full navy.
 
@@ -223,6 +223,8 @@ A cool, near-monochrome notebook (off-white paper, pale-blue rules, navy ink) wi
 **Body Font:** Kalam
 **Label/Mono Font:** Courier Prime (with Courier New, monospace)
 **Emoji:** the system colour-emoji stack (`--emoji`: Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji). It is only a fallback for items without drawn art, never a typeface for words, and it never appears on the receipt.
+
+Both are served from the site (`public/fonts/`, woff2, latin and latin-ext subsets for Slovak and Czech), so they load offline and with no third-party request. `font-display: swap`: the fallback shows until the face arrives, and Kalam 400 is preloaded.
 
 **Character:** Kalam is a confident felt-tip hand that stays legible at body size. Courier Prime is a typewriter face with real weight, standing in for a till printer. Together they are the North Star's two sides.
 
@@ -244,7 +246,7 @@ A cool, near-monochrome notebook (off-white paper, pale-blue rules, navy ink) wi
 
 The page is a sheet of ruled notepad. The body draws the ruling itself (a repeating 1px line every `line`, 2rem) plus a red margin line 2.75rem from the left edge (1.75rem on mobile). The left padding (`gutter-margin`) keeps content to the right of that margin. Vertical spacing is in whole or half lines (`line`, `half-line`) so text sits on the rules. Prefer multiples of `line` to arbitrary rem values.
 
-The structure is a three-row grid: masthead, counter, colophon. The masthead puts the title and lede on the left and the tally on the right, aligned to the bottom. Under the lede, one line holds the "Shopping in" picker (when there's more than one country) and "Today's cart" (see Country picker and Today's cart); on a phone it wraps, Today's cart under the picker. The tally ("Best 100. Average 46 over 12 carts, in this browser. Daily streak: 3 days.") says where it's kept, adds the daily streak once there is one, and stays in step when another tab finishes a cart. The counter holds three areas that read in order: the cart stage, the cart list, then checkout (status, tag, receipt).
+The structure is a three-row grid: masthead, counter, colophon. The masthead puts the title and lede on the left and the tally on the right, aligned to the bottom. Under the lede, one line holds the "Shopping in" picker (when there's more than one country) and "Today's cart" (see Country picker and Today's cart); on a phone it wraps, Today's cart under the picker. The tally ("Best 100. Average 46 over 12 carts, in this browser. Daily streak: 3 days. You tend to guess 8% low.") says where it's kept, adds the daily streak once there is one and, after five counted carts, which way you lean, with the trend line under it (see Trend line). It stays in step when another tab finishes a cart. The counter holds three areas that read in order: the cart stage, the cart list, then checkout (status, tag, receipt).
 
 - **1100px and up:** three columns, `minmax(0, 1.3fr)` cart, `minmax(11rem, 0.62fr)` list, `minmax(19rem, 1fr)` checkout. Cart, list and tag are all visible together. Where the window is at least 760px tall, the cart and the list are sticky (half a line from the top), so while the receipt prints down the right they ride along beside it and the player can hold the list against the receipt instead of facing empty pad.
 - **761–1099px:** two columns. The list sits under the cart (two text columns where they fit), and checkout spans the right.
@@ -325,8 +327,16 @@ The reveal: the receipt prints down out of its slot in 18 steps over 1400ms; at 
 ### Status line
 Faded Ink pencil above the tag: "Filling the cart…", then "14 items in the cart. What's the total?". A daily cart says which day first: "Today's cart, December 4. 14 items…", or "The daily cart for December 1, 2026." from another day's link. For a cart you've played before it says so before you guess, in full ink: "14 items in the cart. You've played it before, so this guess won't count." It's a polite live region and parks focus while controls hide.
 
+### Trend line
+After five counted carts the tally says which way the player tends to miss, then pencils their scores across the ruled line under it. The lean is the median miss of the latest 20 guesses, so one wild guess can't tip it, rounded to a whole percent: "You tend to guess 8% low.", "…6% high.", or under 3% either way "Your guesses don't lean high or low."
+
+The line is "Last 14 scores" in Faded Ink, then the latest scores (up to 20), oldest on the left, on a fixed 0–100 scale so a climbing line means better guesses. It's one ruled line high (2rem), a 2px Faded Ink line with round caps and joins, 7px a cart, so it grows as you play. The newest score is a dot in ink (r 4) ringed 2px in Pad Paper where it crosses the ruling. It has no axis, grid or labels: the tally above carries the numbers. The drawing is an image named by its scores ("Oldest first: 36, 64, and 80."), which a pointer also gets on hover. It's right-aligned under the tally, and left-aligned on a phone. It isn't roughened like the illustrations, because a wobble would misstate the scores.
+
 ### Outcome line
 What the round did to the tally, in pencil (Kalam, ink, body size) just under the receipt and above Next cart, so it's on screen at the reveal: "New best: 90. Average up from 60 to 70 over 3 carts.", "Average holds at 60 over 3 carts.", "Your first cart: 70. Every first guess at a cart counts." or "Played before, so this one doesn't count." When today's daily cart counts it adds the streak: "Today's cart is in: 3 days in a row." It's the player's own record, so it's handwritten, not printed.
+
+### App icon
+The cart, drawn in the house style with heavier strokes so it holds at 48px, on Pad Paper with the ruling and the red margin line, and a Shelf-Tag Yellow tag with an inked "?" resting on its rim. The maskable version is the same drawing shrunk into the middle 80%. The browser tab keeps the plain cart (`art/cart.svg`).
 
 ### Navigation
 There is none: one page, one loop. The footer colophon holds the price sources and the cart's share link in Faded Ink. Each source gets its own month and, if there's more than one, the items it covers ("Prices: BLS Average Price Data, October 2026, for eggs, milk, white bread and ground beef; typical US big-box shelf prices, November 2026, for the rest."). A source with a page is linked (inherited colour, 3px underline offset), and a licence that asks for credit is printed after it ("(CC BY 4.0)"). The cart id is set in Courier Prime.
