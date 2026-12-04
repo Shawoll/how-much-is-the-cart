@@ -5,6 +5,7 @@ import { percent, quantity } from './format';
 import { TIER_FLOORS, type ScoreResult } from './score';
 import { reducedMotion } from './drop';
 import { copy } from './copy';
+import { dailyDate } from './daily';
 
 export interface ReceiptInput {
   cart: Cart;
@@ -95,7 +96,8 @@ export function buildReceipt(input: ReceiptInput): { node: HTMLElement; play: ()
   paper.setAttribute('aria-label', copy.receipt.label);
 
   const head = el('header', 'r-head');
-  head.append(el('p', 'r-store', copy.receipt.store), el('p', 'r-meta', copy.receipt.cart(seed)));
+  const day = dailyDate(seed);
+  head.append(el('p', 'r-store', copy.receipt.store), el('p', 'r-meta', day ? copy.receipt.daily(day) : copy.receipt.cart(seed)));
   // Like a till's reprint: graded, but not counted.
   if (replay) head.append(el('p', 'r-meta', copy.receipt.reprint), el('p', 'r-meta', copy.receipt.reprintNote));
   paper.append(head);

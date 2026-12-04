@@ -1,4 +1,5 @@
 import type { Stats } from './stats';
+import type { DailyRecords } from './daily';
 
 /**
  * Everything the game remembers lives in this browser's localStorage, per
@@ -10,6 +11,7 @@ const PREFIX = 'how-much-is-the-cart';
 export const statsKey = (country: string) => `${PREFIX}:stats:${country}`;
 const countryKey = `${PREFIX}:country`;
 export const playedKey = (country: string) => `${PREFIX}:played:${country}`;
+export const dailyKey = (country: string) => `${PREFIX}:daily:${country}`;
 
 /** How many played carts to remember. Older ones may count again, which is harmless. */
 export const PLAYED_LIMIT = 500;
@@ -28,6 +30,19 @@ function write(key: string, value: unknown): void {
   } catch {
     /* storage blocked or full: it just won't persist */
   }
+}
+
+/** Daily cart scores in a country, by day. Anything that isn't a day and a score is dropped. */
+export function loadDaily(country: string): DailyRecords {
+  const raw = read(dailyKey(country));
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
+  return Object.fromEntries(
+    Object.entries(raw).filter(([day, score]) => /^\d{4}-\d{2}-\d{2}$/.test(day) && typeof score === 'number' && Number.isFinite(score)),
+  );
+}
+
+export function saveDaily(country: string, records: DailyRecords): void {
+  write(dailyKey(country), records);
 }
 
 /** The country the player picked last, if they ever did. */

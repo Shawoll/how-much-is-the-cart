@@ -115,17 +115,26 @@ h1 {
   text-wrap: balance;
 }
 
-/* Which shop: the player's choice, so it's written in ink on a dotted line,
-   like the guess. A native select underneath, so it works everywhere. */
+/* Which shop, then today's cart. The shop is the player's choice, so it's
+   written in ink on a dotted line, like the guess; a native select underneath,
+   so it works everywhere. */
 .shop-in {
   grid-column: 1;
   margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 1.25rem;
   font-weight: 300;
   color: var(--ink-soft);
 }
 
-.shop-in[hidden] {
-  display: none;
+/* Today's daily cart: a pencil link; while you're on it, it says where you are. */
+.today[aria-current] {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+  cursor: default;
 }
 
 .shop-in select {

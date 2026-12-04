@@ -38,6 +38,14 @@ export function quantity(qty: number, locale: string): string {
   return new Intl.NumberFormat(locale, { maximumFractionDigits: 3 }).format(qty);
 }
 
+/** "December 4, 2026", in the UI language. */
+export const longDate = (date: string): string =>
+  new Date(`${date}T00:00:00`).toLocaleDateString(UI_LOCALE, { day: 'numeric', month: 'long', year: 'numeric' });
+
+/** "December 4", in the UI language. */
+export const monthDay = (date: string): string =>
+  new Date(`${date}T00:00:00`).toLocaleDateString(UI_LOCALE, { day: 'numeric', month: 'long' });
+
 /** A share in words, so in the UI language ("12%"), whatever country the cart is from. */
 export function percent(fraction: number, locale = UI_LOCALE): string {
   return new Intl.NumberFormat(locale, { style: 'percent', maximumFractionDigits: 0 }).format(fraction);

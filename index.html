@@ -32,9 +32,12 @@
     <header class="masthead">
       <h1 data-copy="heading">How much is the cart?</h1>
       <p class="lede" data-copy="lede">Watch what lands in the cart, then guess the total.</p>
-      <p class="shop-in" id="shop-in" hidden>
-        <label for="country" data-copy="shopIn">Shopping in</label>
-        <select id="country"></select>
+      <p class="shop-in">
+        <span class="picker" id="picker" hidden>
+          <label for="country" data-copy="shopIn">Shopping in</label>
+          <select id="country"></select>
+        </span>
+        <button type="button" class="link today" id="today" data-copy="today">Today’s cart</button>
       </p>
       <p class="tally" id="tally"></p>
     </header>
@@ -71,6 +74,7 @@
         <div class="after" id="after" hidden>
           <button type="button" class="next" id="next" data-copy="next">Next cart</button>
           <button type="button" class="link copy" id="copy-after" data-copy="copyLink">Copy link to this cart</button>
+          <button type="button" class="link share-result" id="share" data-copy="share">Share result</button>
         </div>
         <p class="visually-hidden" id="announce" aria-live="polite"></p>
         <p class="visually-hidden" id="copied" role="status"></p>

@@ -22,6 +22,8 @@ export const copy = {
     heading: 'How much is the cart?',
     lede: 'Watch what lands in the cart, then guess the total.',
     shopIn: 'Shopping in',
+    today: 'Today’s cart',
+    share: 'Share result',
     listTitle: 'In the cart',
     guessLabel: 'Your guess for the whole cart',
     check: 'Check',
@@ -39,6 +41,13 @@ export const copy = {
     none: 'No carts guessed yet.',
     summary: (best: number, average: number, count: number) =>
       `Best ${best}. Average ${average} over ${count === 1 ? 'one cart' : `${count} carts`}, in this browser.`,
+    streak: (days: number) => `Daily streak: ${days} ${plural(days, 'day', 'days')}.`,
+  },
+
+  /** The masthead's way to the daily cart, and what it says once it's played. */
+  today: {
+    label: 'Today’s cart',
+    done: (score: number) => `Today’s cart: ${score}`,
   },
 
   status: {
@@ -46,6 +55,9 @@ export const copy = {
     loadFailed: 'The price list didn’t load. Reload the page to try again.',
     ready: (count: number) => `${items(count)} in the cart. What’s the total?`,
     replay: (count: number) => `${items(count)} in the cart. You’ve played it before, so this guess won’t count.`,
+    /** Said before the count on a daily cart: today's, or another day's from a link. */
+    today: (date: string) => `Today’s cart, ${date}.`,
+    otherDay: (date: string) => `The daily cart for ${date}.`,
   },
 
   /** What to say when a guess doesn't read as an amount: name the slip, then show the shape. */
@@ -76,6 +88,7 @@ export const copy = {
     label: 'Receipt',
     store: 'The Cart Market',
     cart: (seed: string) => `Cart ${seed}`,
+    daily: (date: string) => `Daily cart ${date}`,
     reprint: '** Reprint **',
     reprintNote: 'Played before, not counted',
     count: items,
@@ -114,6 +127,20 @@ export const copy = {
     holds: (now: number) => `Average holds at ${now}`,
     moved: (was: number, now: number) => `Average ${now > was ? 'up' : 'down'} from ${was} to ${now}`,
     over: (average: string, count: number) => `${average} over ${count} carts.`,
+    /** Added when today's daily cart counted. */
+    daily: (days: number) => (days > 1 ? ` Today’s cart is in: ${days} days in a row.` : ' Today’s cart is in.'),
+  },
+
+  /** The result as a line to send a friend: never the total, so they still have a cart to guess. */
+  share: {
+    title: 'How much is the cart?',
+    daily: (date: string, country: string) => `Daily cart, ${date}, ${country}.`,
+    cart: (seed: string, country: string) => `Cart ${seed}, ${country}.`,
+    score: (score: number, tier: string) => `${score}/100, ${tier}.`,
+    exact: 'Right on the money.',
+    off: (percent: string, high: boolean) => `Guessed ${percent} ${high ? 'high' : 'low'}.`,
+    copied: 'Result copied',
+    copiedAnnounce: 'Result copied.',
   },
 };
 

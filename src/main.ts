@@ -2,14 +2,27 @@ import './style.css';
 import type { Cart, CountryData, CountryEntry } from './types';
 import { randomSeed, rngFromSeed } from './rng';
 import { generateCart, itemCount, possibleRange, shapeOf } from './cart';
-import { readGuess, scoreGuess, type GuessProblem } from './score';
-import { money as makeMoney, type Money } from './format';
+import { readGuess, scoreGuess, type GuessProblem, type ScoreResult } from './score';
+import { longDate, monthDay, money as makeMoney, type Money } from './format';
 import { dropItems, landingDelay, reducedMotion } from './drop';
 import { buildReceipt, summary } from './receipt';
 import { renderList } from './list';
 import { outcomeLine, type Stats } from './stats';
 import { applyPageCopy, copy, UI_LOCALE } from './copy';
-import { loadCountryPref, loadPlayed, loadStats, markPlayed, saveCountryPref, saveStats, statsKey } from './storage';
+import {
+  dailyKey,
+  loadCountryPref,
+  loadDaily,
+  loadPlayed,
+  loadStats,
+  markPlayed,
+  saveCountryPref,
+  saveDaily,
+  saveStats,
+  statsKey,
+} from './storage';
+import { dailyDate, dailySeed, localDate, recordDaily, streak } from './daily';
+import { shareResult, shareText } from './share';
 import { formatHash, parseHash } from './route';
 import { loadCountry, loadRegistry, pickCountry } from './country';
 
@@ -40,8 +53,10 @@ const outcome = $<HTMLParagraphElement>('outcome');
 const currencyName = $<HTMLSpanElement>('currency-name');
 const source = $<HTMLParagraphElement>('source');
 const hint = $<HTMLParagraphElement>('hint');
-const shopIn = $<HTMLParagraphElement>('shop-in');
+const pickerWrap = $<HTMLSpanElement>('picker');
 const picker = $<HTMLSelectElement>('country');
+const todayButton = $<HTMLButtonElement>('today');
+const shareButton = $<HTMLButtonElement>('share');
 
 let registry: CountryEntry[] = [];
 let country: CountryData;
@@ -52,12 +67,34 @@ let phase: 'dropping' | 'guessing' | 'revealed' = 'dropping';
 let round = 0;
 /** The out-of-range guess the player was warned about; checking it again keeps it. */
 let warnedFor = '';
+/** This cart's graded result, for Share result. */
+let lastResult: ScoreResult | null = null;
 
 function renderTally() {
   const s = loadStats(country.country);
-  tally.textContent = s.count === 0 ? copy.tally.none : copy.tally.summary(s.best, Math.round(s.sum / s.count), s.count);
+  const days = streak(loadDaily(country.country), localDate());
+  tally.textContent =
+    (s.count === 0 ? copy.tally.none : copy.tally.summary(s.best, Math.round(s.sum / s.count), s.count)) +
+    (days > 0 ? ` ${copy.tally.streak(days)}` : '');
   // Until a cart has counted, the tag says how scoring works before the first guess.
   hint.hidden = s.count > 0;
+}
+
+/** The masthead's way to today's cart: with its score once it's played, marked while you're on it. */
+function renderToday() {
+  if (!country) return;
+  const today = localDate();
+  const score = loadDaily(country.country)[today];
+  todayButton.textContent = score === undefined ? copy.today.label : copy.today.done(score);
+  if (seed === dailySeed(today)) todayButton.setAttribute('aria-current', 'true');
+  else todayButton.removeAttribute('aria-current');
+}
+
+/** Before the item count on a daily cart: which day's it is. Empty for any other cart. */
+function dayPrefix(): string {
+  const day = dailyDate(seed);
+  if (!day) return '';
+  return `${day === localDate() ? copy.status.today(monthDay(day)) : copy.status.otherDay(longDate(day))} `;
 }
 
 /** What to say when a guess doesn't read as an amount: name the slip, then show the shape. */
@@ -100,7 +137,10 @@ async function startRound(newSeed: string, push = false) {
   if (location.hash !== here()) history[push ? 'pushState' : 'replaceState'](null, '', here());
   cartLabel.textContent = seed;
   for (const b of copyButtons) b.textContent = COPY_LABEL;
+  shareButton.textContent = copy.page.share;
   copied.textContent = '';
+  lastResult = null;
+  renderToday();
 
   cart = generateCart(country.items, rngFromSeed(seed));
   phase = 'dropping';
@@ -128,7 +168,7 @@ async function startRound(newSeed: string, push = false) {
   // Say it now, not on the receipt: a link to a cart you've played won't count.
   const replay = loadPlayed(country.country).includes(seed);
   status.classList.toggle('is-replay', replay);
-  status.textContent = replay ? copy.status.replay(count) : copy.status.ready(count);
+  status.textContent = dayPrefix() + (replay ? copy.status.replay(count) : copy.status.ready(count));
   input.disabled = false;
   check.disabled = false;
   input.focus({ preventScroll: true });
@@ -151,11 +191,20 @@ async function reveal(guess: number) {
   const replay = markPlayed(country.country, seed);
   const before = loadStats(country.country);
   let after: Stats | null = null;
+  // Today's daily cart, played today and counted, keeps the streak going.
+  const day = dailyDate(seed);
+  let dailyStreak = 0;
   if (!replay) {
     after = { best: Math.max(before.best, result.score), sum: before.sum + result.score, count: before.count + 1 };
     saveStats(country.country, after);
+    if (day && day === localDate()) {
+      const records = recordDaily(loadDaily(country.country), day, result.score);
+      saveDaily(country.country, records);
+      dailyStreak = streak(records, day);
+    }
     renderTally();
   }
+  lastResult = result;
 
   const thisRound = round;
   const receipt = buildReceipt({ cart, guess, result, money, seed, replay });
@@ -164,7 +213,8 @@ async function reveal(guess: number) {
   bringIntoView(receipt.node, 96);
   await receipt.play();
   if (thisRound !== round) return;
-  outcome.textContent = outcomeLine(before, after, result.score);
+  outcome.textContent = outcomeLine(before, after, result.score) + (dailyStreak ? copy.outcome.daily(dailyStreak) : '');
+  renderToday();
   announce.textContent = `${summary({ cart, guess, result, money })} ${outcome.textContent}`;
   afterRow.hidden = false;
   next.focus({ preventScroll: true });
@@ -235,9 +285,43 @@ for (const button of copyButtons) {
   });
 }
 
+todayButton.addEventListener('click', () => {
+  const todays = dailySeed(localDate());
+  if (seed === todays) return;
+  window.scrollTo({ top: 0, behavior: scrollBehavior() });
+  void startRound(todays, true);
+});
+
+shareButton.addEventListener('click', async () => {
+  if (!lastResult) return;
+  const entry = registry.find((c) => c.code === country.country);
+  const text = shareText({ seed, country: entry ? countryName(entry) : country.country, result: lastResult });
+  try {
+    if ((await shareResult(text, shareUrl())) !== 'copied') return;
+    shareButton.textContent = copy.share.copied;
+    copied.textContent = copy.share.copiedAnnounce;
+    const copiedFor = seed;
+    setTimeout(() => {
+      if (seed !== copiedFor) return;
+      shareButton.textContent = copy.page.share;
+      copied.textContent = '';
+    }, 2500);
+  } catch {
+    /* no share sheet and no clipboard: nothing else to try */
+  }
+});
+
+// Back from another tab, perhaps after midnight: today's cart may be a new one.
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') renderToday();
+});
+
 // Another tab finished a cart: keep this tab's tally in step with it.
 window.addEventListener('storage', (e) => {
-  if (country && e.key === statsKey(country.country)) renderTally();
+  if (country && (e.key === statsKey(country.country) || e.key === dailyKey(country.country))) {
+    renderTally();
+    renderToday();
+  }
 });
 
 /** "Slovakia", from the browser's own region names in the UI language, else the registry's name. */
@@ -254,7 +338,7 @@ function renderPicker() {
   const options = registry.map((entry) => new Option(countryName(entry), entry.code));
   options.sort((a, b) => a.text.localeCompare(b.text, UI_LOCALE));
   picker.replaceChildren(...options);
-  shopIn.hidden = registry.length < 2;
+  pickerWrap.hidden = registry.length < 2;
 }
 
 const monthOf = (asOf: string) =>
@@ -297,6 +381,7 @@ function applyCountry(data: CountryData) {
   picker.value = country.country;
   renderSources();
   renderTally();
+  renderToday();
 }
 
 let opening = 0;

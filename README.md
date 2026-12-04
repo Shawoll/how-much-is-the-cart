@@ -8,8 +8,9 @@ A small browser game. A shopping cart fills up with groceries, you guess the tot
 
 - Shop in the United States, Slovakia or Czechia, in dollars, euros or korunas.
 - Every cart comes from a seed in the URL (`#c=sk&seed=abc123`; a link with no country is a US cart), so you can send someone the exact cart you just played.
-- Score: 100 for an exact guess, falling to 0 at 50% off.
-- Your best and average scores are kept per country, in this browser only.
+- **Today's cart**: one cart per country per day that everyone gets, with a daily streak. Its link is the date (`#c=sk&seed=d-2026-12-04`).
+- Score: 100 for an exact guess, falling to 0 at 50% off. **Share result** sends your score without giving the total away.
+- Your best and average scores and your streak are kept per country, in this browser only.
 
 ## Prices
 
