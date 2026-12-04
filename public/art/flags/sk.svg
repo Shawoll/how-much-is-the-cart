@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 42" stroke="#26315A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<defs><filter id="w" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter><clipPath id="f"><path d="M4 4 C21.33 2 38.67 6 56 4 L56 38 C38.67 40 21.33 36 4 38 Z"/></clipPath></defs>
+<g filter="url(#w)">
+  <g clip-path="url(#f)" stroke="none">
+    <path d="M4 4 C21.33 2 38.67 6 56 4 L56 38 C38.67 40 21.33 36 4 38 Z" fill="#FFFFFF"/>
+    <path d="M4 15.33 C21.33 13.33 38.67 17.33 56 15.33 L56 26.67 C38.67 28.67 21.33 24.67 4 26.67 Z" fill="#0B4EA2"/>
+    <path d="M4 26.67 C21.33 24.67 38.67 28.67 56 26.67 L56 38 C38.67 40 21.33 36 4 38 Z" fill="#EE1C25"/>
+    <clipPath id="s"><path d="M14.18 11.57 L29.18 11.57 L29.18 21.47 C29.18 26.87 23.68 28.67 21.68 29.57 C19.68 28.67 14.18 26.87 14.18 21.47 Z"/></clipPath>
+    <path d="M14.18 11.57 L29.18 11.57 L29.18 21.47 C29.18 26.87 23.68 28.67 21.68 29.57 C19.68 28.67 14.18 26.87 14.18 21.47 Z" fill="#EE1C25"/>
+    <path d="M14.18 25.97 Q16.38 24.05 19.08 25.85 Q21.68 22.05 24.28 25.85 Q26.98 24.05 29.18 25.97 L29.18 29.21 L14.18 29.21 Z" fill="#0B4EA2" clip-path="url(#s)"/>
+    <path d="M21.68 13.97 L21.68 24.05 M18.58 17.57 L24.78 17.57 M17.28 21.17 L26.08 21.17" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="butt"/>
+    <path d="M14.18 11.57 L29.18 11.57 L29.18 21.47 C29.18 26.87 23.68 28.67 21.68 29.57 C19.68 28.67 14.18 26.87 14.18 21.47 Z" fill="none" stroke="#FFFFFF" stroke-width="1.6"/>
+  </g>
+  <path d="M4 4 C21.33 2 38.67 6 56 4 L56 38 C38.67 40 21.33 36 4 38 Z" fill="none"/>
+</g>
+</svg>

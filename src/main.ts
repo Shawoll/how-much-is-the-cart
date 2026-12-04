@@ -392,6 +392,9 @@ function applyCountry(data: CountryData) {
   document.body.classList.toggle('symbol-after', !money.symbolFirst);
   document.body.dataset.country = country.country;
   picker.value = country.country;
+  // The flag is drawn into the picker itself, so it opens the list just as the name does.
+  const flag = registry.find((c) => c.code === country.country)?.flag;
+  picker.style.setProperty('--flag', flag ? `url("${BASE}${flag}")` : 'none');
   renderSources();
   renderTally();
   renderToday();

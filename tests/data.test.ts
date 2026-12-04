@@ -32,6 +32,10 @@ describe('country registry', () => {
       expect(data(c.file), c.file).toBeDefined();
     }
   });
+
+  it('draws every flag', () => {
+    for (const c of registry) expect(pictures.has(c.flag), `${c.code}: ${c.flag} is missing`).toBe(true);
+  });
 });
 
 for (const entry of registry) {

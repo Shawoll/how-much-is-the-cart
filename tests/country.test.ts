@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { pickCountry } from '../src/country';
 import type { CountryEntry } from '../src/types';
 
-const entry = (code: string, locale: string): CountryEntry => ({ code, name: code, currency: 'EUR', locale, file: `${code}.json` });
+const entry = (code: string, locale: string): CountryEntry => ({ code, name: code, currency: 'EUR', locale, file: `${code}.json`, flag: `art/flags/${code}.svg` });
 const registry = [entry('us', 'en-US'), entry('sk', 'sk-SK'), entry('cz', 'cs-CZ')];
 const pick = (hints: Partial<Parameters<typeof pickCountry>[1]>) =>
   pickCountry(registry, { route: null, saved: null, languages: [], ...hints }).code;

@@ -70,6 +70,8 @@ export interface CountryEntry {
   currency: string;
   locale: string;
   file: string;
+  /** Its flag, drawn like the items, beside its name in the picker: "art/flags/sk.svg". */
+  flag: string;
 }
 
 export interface CartLine {

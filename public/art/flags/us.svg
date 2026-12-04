@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 42" stroke="#26315A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<defs><filter id="w" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter><clipPath id="f"><path d="M4 4 C21.33 2 38.67 6 56 4 L56 38 C38.67 40 21.33 36 4 38 Z"/></clipPath></defs>
+<g filter="url(#w)">
+  <g clip-path="url(#f)" stroke="none">
+    <path d="M4 4 C21.33 2 38.67 6 56 4 L56 38 C38.67 40 21.33 36 4 38 Z" fill="#FFFFFF"/>
+    <path d="M4 4 C21.33 2 38.67 6 56 4 L56 6.62 C38.67 8.62 21.33 4.62 4 6.62 Z" fill="#B22234"/>
+    <path d="M4 9.23 C21.33 7.23 38.67 11.23 56 9.23 L56 11.85 C38.67 13.85 21.33 9.85 4 11.85 Z" fill="#B22234"/>
+    <path d="M4 14.46 C21.33 12.46 38.67 16.46 56 14.46 L56 17.08 C38.67 19.08 21.33 15.08 4 17.08 Z" fill="#B22234"/>
+    <path d="M4 19.69 C21.33 17.69 38.67 21.69 56 19.69 L56 22.31 C38.67 24.31 21.33 20.31 4 22.31 Z" fill="#B22234"/>
+    <path d="M4 24.92 C21.33 22.92 38.67 26.92 56 24.92 L56 27.54 C38.67 29.54 21.33 25.54 4 27.54 Z" fill="#B22234"/>
+    <path d="M4 30.15 C21.33 28.15 38.67 32.15 56 30.15 L56 32.77 C38.67 34.77 21.33 30.77 4 32.77 Z" fill="#B22234"/>
+    <path d="M4 35.38 C21.33 33.38 38.67 37.38 56 35.38 L56 38 C38.67 40 21.33 36 4 38 Z" fill="#B22234"/>
+    <clipPath id="c"><rect x="0" y="0" width="24.8" height="42"/></clipPath>
+    <path d="M4 0 C21.33 -2 38.67 2 56 0 L56 22.31 C38.67 24.31 21.33 20.31 4 22.31 Z" fill="#3C3B6E" clip-path="url(#c)"/>
+    <circle cx="6.9" cy="6.77" r="0.95" fill="#FFFFFF"/>
+    <circle cx="12.1" cy="6.51" r="0.95" fill="#FFFFFF"/>
+    <circle cx="17.3" cy="6.49" r="0.95" fill="#FFFFFF"/>
+    <circle cx="22.5" cy="6.65" r="0.95" fill="#FFFFFF"/>
+    <circle cx="9.5" cy="9.66" r="0.95" fill="#FFFFFF"/>
+    <circle cx="14.7" cy="9.53" r="0.95" fill="#FFFFFF"/>
+    <circle cx="19.9" cy="9.61" r="0.95" fill="#FFFFFF"/>
+    <circle cx="6.9" cy="12.87" r="0.95" fill="#FFFFFF"/>
+    <circle cx="12.1" cy="12.61" r="0.95" fill="#FFFFFF"/>
+    <circle cx="17.3" cy="12.6" r="0.95" fill="#FFFFFF"/>
+    <circle cx="22.5" cy="12.76" r="0.95" fill="#FFFFFF"/>
+    <circle cx="9.5" cy="15.76" r="0.95" fill="#FFFFFF"/>
+    <circle cx="14.7" cy="15.63" r="0.95" fill="#FFFFFF"/>
+    <circle cx="19.9" cy="15.71" r="0.95" fill="#FFFFFF"/>
+    <circle cx="6.9" cy="18.98" r="0.95" fill="#FFFFFF"/>
+    <circle cx="12.1" cy="18.71" r="0.95" fill="#FFFFFF"/>
+    <circle cx="17.3" cy="18.7" r="0.95" fill="#FFFFFF"/>
+    <circle cx="22.5" cy="18.86" r="0.95" fill="#FFFFFF"/>
+  </g>
+  <path d="M4 4 C21.33 2 38.67 6 56 4 L56 38 C38.67 40 21.33 36 4 38 Z" fill="none"/>
+</g>
+</svg>

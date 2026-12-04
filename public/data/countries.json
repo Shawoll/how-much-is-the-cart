@@ -4,20 +4,23 @@
     "name": "United States",
     "currency": "USD",
     "locale": "en-US",
-    "file": "us.json"
+    "file": "us.json",
+    "flag": "art/flags/us.svg"
   },
   {
     "code": "sk",
     "name": "Slovakia",
     "currency": "EUR",
     "locale": "sk-SK",
-    "file": "sk.json"
+    "file": "sk.json",
+    "flag": "art/flags/sk.svg"
   },
   {
     "code": "cz",
     "name": "Czechia",
     "currency": "CZK",
     "locale": "cs-CZ",
-    "file": "cz.json"
+    "file": "cz.json",
+    "flag": "art/flags/cz.svg"
   }
 ]
